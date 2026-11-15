@@ -2,12 +2,14 @@
 
 A model *declares* its computation (graph, Walks, state) and adapts raw requests
 to tensors. The runtime owns execution, batching and request lifetimes. Concrete
-graph types arrive with Stage 2 and state handling with Stage 3; Stage 1 fixes
-the shape of the contract so those stages plug in without touching models.
+graph types live in ``runtime.graph``; state ownership arrives with Stage 3.
 """
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Mapping, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Dict, List, Mapping, Optional, Tuple
+
+if TYPE_CHECKING:
+    from .graph import Graph
 
 from .bundle import TensorBundle
 from .component import Component
@@ -67,8 +69,8 @@ class Model(ABC):
         """Names of the graph nodes (components) this model uses."""
 
     @abstractmethod
-    def declare_graph(self) -> Any:
-        """Return the model's graph declaration (concrete type defined in Stage 2)."""
+    def declare_graph(self) -> "Graph":
+        """Return immutable named Walks using the Stage 2 Graph declarations."""
 
     def declare_state(self) -> List[StateSpec]:
         """Per-request / shared state this model needs. Default: none."""

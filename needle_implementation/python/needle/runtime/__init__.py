@@ -1,4 +1,4 @@
-"""Generic composite-model serving runtime on Needle (Stage 1: interfaces)."""
+"""Composite-model interfaces, immutable graphs and request-local interpretation."""
 from .bundle import TensorBundle
 from .component import Component, ComponentInputs
 from .device import (
@@ -14,8 +14,24 @@ from .device import (
 from .loading import ComponentStore
 from .model import Model, ModelConfig, StateSpec, WalkStep
 from .request import GenerationSettings, InputPart, Request
+from .graph import Graph, GraphEdge, GraphNode, Loop, Parallel, Sequential, Walk
+from .interpreter import (
+    ExecutionCursor, ExecutionLimitError, InputNotReady, ReadyNode, SerialExecutor,
+)
 
 __all__ = [
+    "Graph",
+    "GraphEdge",
+    "GraphNode",
+    "Loop",
+    "Parallel",
+    "Sequential",
+    "Walk",
+    "ExecutionCursor",
+    "ExecutionLimitError",
+    "InputNotReady",
+    "ReadyNode",
+    "SerialExecutor",
     "TensorBundle",
     "Component",
     "ComponentInputs",
