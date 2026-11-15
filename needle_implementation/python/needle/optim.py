@@ -25,12 +25,34 @@ class SGD(Optimizer):
 
     def step(self):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        for p in self.params:
+          if p.grad is None:
+              continue
+
+          grad = p.grad.data
+
+          # Weight decay
+          if self.weight_decay != 0:
+              grad = grad + self.weight_decay * p.data
+
+          # Initialize momentum buffer to zero
+          if id(p) not in self.u:
+              self.u[id(p)] = np.zeros_like(p.data)
+
+          # u_{t+1} = beta*u_t + (1-beta)*grad
+          self.u[id(p)] = (
+              self.momentum * self.u[id(p)]
+              + (1 - self.momentum) * grad
+          )
+
+          # theta_{t+1} = theta_t - lr*u_{t+1}
+          p.data = p.data - self.lr * self.u[id(p)]
         ### END YOUR SOLUTION
 
     def clip_grad_norm(self, max_norm=0.25):
         """
         Clips gradient norm of parameters.
+        Note: This does not need to be implemented for HW2 and can be skipped.
         """
         ### BEGIN YOUR SOLUTION
         raise NotImplementedError()
@@ -60,5 +82,45 @@ class Adam(Optimizer):
 
     def step(self):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        self.t += 1
+
+        for p in self.params:
+            if p.grad is None:
+                continue
+
+            # Directly access the underlying NumPy arrays.
+            # Avoid p.data / Tensor operations because they create Tensors.
+            grad = p.grad.cached_data
+            data = p.cached_data
+
+            # Weight decay
+            if self.weight_decay != 0:
+                grad = grad + self.weight_decay * data
+
+            # Initialize moment estimates
+            if id(p) not in self.m:
+                self.m[id(p)] = np.zeros_like(grad)
+                self.v[id(p)] = np.zeros_like(grad)
+
+            # First moment
+            self.m[id(p)] = (
+                self.beta1 * self.m[id(p)]
+                + (1 - self.beta1) * grad
+            )
+
+            # Second moment
+            self.v[id(p)] = (
+                self.beta2 * self.v[id(p)]
+                + (1 - self.beta2) * (grad ** 2)
+            )
+
+            # Bias correction
+            m_hat = self.m[id(p)] / (1 - self.beta1 ** self.t)
+            v_hat = self.v[id(p)] / (1 - self.beta2 ** self.t)
+
+            # Adam update
+            update = self.lr * m_hat / (np.sqrt(v_hat) + self.eps)
+
+            # Update raw parameter data directly.
+            p.cached_data = data - update
         ### END YOUR SOLUTION

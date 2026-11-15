@@ -11,8 +11,8 @@ import numpy
 # NOTE: we will import numpy as the array_api
 # as the backend for our computations, this line will change in later homeworks
 
+BACKEND = "np"
 import numpy as array_api
-
 
 class EWiseAdd(TensorOp):
     def compute(self, a: NDArray, b: NDArray):
@@ -74,14 +74,17 @@ class EWisePow(TensorOp):
 
     def compute(self, a: NDArray, b: NDArray) -> NDArray:
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.power(a,b)
         ### END YOUR SOLUTION
-
+        
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+        b = node.inputs[1]
+        grad_a = out_grad * b * (a ** (b - 1))
+        grad_b = out_grad * (a ** b) * log(a)
+        return grad_a,grad_b
         ### END YOUR SOLUTION
-
 
 def power(a, b):
     return EWisePow()(a, b)
@@ -95,12 +98,13 @@ class PowerScalar(TensorOp):
 
     def compute(self, a: NDArray) -> NDArray:
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.power(a,self.scalar)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+        return out_grad*self.scalar*(a**(self.scalar-1))
         ### END YOUR SOLUTION
 
 
@@ -113,12 +117,16 @@ class EWiseDiv(TensorOp):
 
     def compute(self, a, b):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.divide(a,b)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+        b = node.inputs[1]
+        grad_a = out_grad * 1/b
+        grad_b = -out_grad * (a/(b**2))
+        return grad_a,grad_b
         ### END YOUR SOLUTION
 
 
@@ -132,12 +140,12 @@ class DivScalar(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.divide(a,self.scalar)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return out_grad*(1/self.scalar)
         ### END YOUR SOLUTION
 
 
@@ -151,12 +159,23 @@ class Transpose(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        axes = list(range(len(a.shape)))
+        if self.axes is None:
+            axes[-1], axes[-2] = axes[-2], axes[-1]
+        else:
+            axes[self.axes[0]], axes[self.axes[1]] = (
+                axes[self.axes[1]],
+                axes[self.axes[0]],
+            )
+        return array_api.transpose(a, axes)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        if self.axes is None:
+          return transpose(out_grad)
+
+        return transpose(out_grad, axes=self.axes)
         ### END YOUR SOLUTION
 
 
@@ -170,12 +189,13 @@ class Reshape(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.reshape(a, self.shape)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+        return reshape(out_grad, a.shape)
         ### END YOUR SOLUTION
 
 
@@ -189,12 +209,25 @@ class BroadcastTo(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.broadcast_to(a, self.shape)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+        # number of dimensions added by broadcasting
+        ndim_added = len(self.shape) - len(a.shape)
+
+        # dimensions where a had size 1
+        axes = tuple(range(ndim_added))
+
+        for i, dim in enumerate(a.shape):
+          if dim == 1:
+            axes += (ndim_added + i,)
+
+        grad = summation(out_grad, axes=axes)
+
+        return reshape(grad, a.shape)
         ### END YOUR SOLUTION
 
 
@@ -208,12 +241,26 @@ class Summation(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.sum(a, axis=self.axes)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+
+        if self.axes is None:
+            return broadcast_to(out_grad, a.shape)
+
+        axes = self.axes
+        if isinstance(axes, int):
+             axes = (axes,)
+
+        shape = list(out_grad.shape)
+
+        for axis in sorted(axes):
+             shape.insert(axis, 1)
+
+        return broadcast_to(reshape(out_grad, tuple(shape)), a.shape)
         ### END YOUR SOLUTION
 
 
@@ -224,12 +271,27 @@ def summation(a, axes=None):
 class MatMul(TensorOp):
     def compute(self, a, b):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.matmul(a, b)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+        b = node.inputs[1]
+        a_grad = matmul(out_grad, transpose(b))
+        b_grad = matmul(transpose(a), out_grad)
+
+        if a_grad.shape != a.shape:
+          a_grad = summation(a_grad, axes=tuple(
+              range(len(a_grad.shape) - len(a.shape))
+          ))
+
+        if b_grad.shape != b.shape:
+          b_grad = summation(b_grad, axes=tuple(
+              range(len(b_grad.shape) - len(b.shape))
+          ))
+
+        return a_grad, b_grad
         ### END YOUR SOLUTION
 
 
@@ -240,12 +302,13 @@ def matmul(a, b):
 class Negate(TensorOp):
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+         return -a
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+        return - out_grad
         ### END YOUR SOLUTION
 
 
@@ -256,12 +319,13 @@ def negate(a):
 class Log(TensorOp):
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.log(a)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+        return out_grad/a
         ### END YOUR SOLUTION
 
 
@@ -272,12 +336,13 @@ def log(a):
 class Exp(TensorOp):
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.exp(a)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        a = node.inputs[0]
+        return out_grad*exp(a)
         ### END YOUR SOLUTION
 
 
@@ -288,16 +353,19 @@ def exp(a):
 class ReLU(TensorOp):
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        return array_api.maximum(a, 0)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
+        a = node.inputs[0]
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        mask = Tensor.make_const(
+            (a.realize_cached_data() > 0).astype(a.dtype)
+        )
+        return out_grad * mask
         ### END YOUR SOLUTION
 
 
 def relu(a):
     return ReLU()(a)
-
 
