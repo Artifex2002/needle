@@ -55,7 +55,15 @@ class SGD(Optimizer):
         Note: This does not need to be implemented for HW2 and can be skipped.
         """
         ### BEGIN YOUR SOLUTION
-        raise NotImplementedError()
+        grads = [p.grad for p in self.params if p.grad is not None]
+        if not grads:
+            return
+        total_norm = np.sqrt(sum(float((g.numpy() ** 2).sum()) for g in grads))
+        clip_coef = max_norm / (total_norm + 1e-6)
+        if clip_coef < 1:
+            for p in self.params:
+                if p.grad is not None:
+                    p.grad = p.grad.data * clip_coef
         ### END YOUR SOLUTION
 
 
