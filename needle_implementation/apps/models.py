@@ -47,7 +47,7 @@ class LanguageModel(nn.Module):
         output_size: Size of dictionary
         embedding_size: Size of embeddings
         hidden_size: The number of features in the hidden state of LSTM or RNN
-        seq_model: 'rnn' or 'lstm', whether to use RNN or LSTM
+        seq_model: 'rnn', 'lstm' or 'transformer'
         num_layers: Number of layers in RNN or LSTM
         """
         super(LanguageModel, self).__init__()
@@ -57,10 +57,15 @@ class LanguageModel(nn.Module):
             self.seq_model = nn.RNN(embedding_size, hidden_size, num_layers, device=device, dtype=dtype)
         elif seq_model == 'lstm':
             self.seq_model = nn.LSTM(embedding_size, hidden_size, num_layers, device=device, dtype=dtype)
+        elif seq_model == 'transformer':
+            # hidden_size is the transformer MLP width; its output stays embedding_size wide
+            self.seq_model = nn.Transformer(embedding_size, hidden_size, num_layers,
+                                            device=device, dtype=dtype, sequence_len=seq_len)
         else:
             raise ValueError(f"unknown seq_model {seq_model}")
         self.hidden_size = hidden_size
-        self.linear = nn.Linear(hidden_size, output_size, device=device, dtype=dtype)
+        self.out_dim = embedding_size if seq_model == 'transformer' else hidden_size
+        self.linear = nn.Linear(self.out_dim, output_size, device=device, dtype=dtype)
         ### END YOUR SOLUTION
 
     def forward(self, x, h=None):
@@ -80,7 +85,7 @@ class LanguageModel(nn.Module):
         seq_len, bs = x.shape
         emb = self.embedding(x)                       # (seq_len, bs, embedding_size)
         out, h = self.seq_model(emb, h)               # (seq_len, bs, hidden_size)
-        out = self.linear(out.reshape((seq_len * bs, self.hidden_size)))
+        out = self.linear(out.reshape((seq_len * bs, self.out_dim)))
         return out, h
         ### END YOUR SOLUTION
 
