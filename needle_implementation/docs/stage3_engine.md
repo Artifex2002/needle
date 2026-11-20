@@ -104,21 +104,25 @@ The scheduler also calls `engine.admit()` between steps to let arrivals in. It n
 
 Everyone: `git pull` first. Stage 3 changed `Component.execute` and `Model` (backward compatible) and made the compiled backend optional, so `tests/runtime` runs without `make`.
 
-### Varun: Stages 4–5
+### Akshita: Stages 4–5
 
-1. **Check the engine boundary before building on it.** Read the "Scheduler boundary" section above. If `ready_tasks()` / `execute(tasks)` / `admit()` don't give the scheduler what it needs, raise it now; changing them later means touching Stage 3 and Stage 4 together.
-2. **Stage 4 scheduler.** Replace `Engine.step()` with a real scheduler that, each round:
-   - calls `admit()` so new arrivals get in between steps;
-   - groups `ready_tasks()` by `Task.node` and the component's `batch_key`;
-   - picks a group fairly across nodes/queues, caps it at `max_batch_rows`, and calls `execute(group)`.
-   
-   Keep the scheduler outside `engine.py` (e.g. `runtime/scheduler.py`) so the engine stays policy-free.
-3. **Native concat.** `runtime/device.py` `concat_rows` / `split_rows` copy through NumPy on every batched forward. Replace them with a Needle op before any Stage 9 timing.
-4. **Tracing.** Record queue wait, chosen node, batch membership and execution time per round (`on_event` already reports `step`, `declined`, etc.).
-5. **Stage 4 exit test.** Requests on different graph paths and loop iterations batch together when compatible and finish independently; batched results equal `step()`-driven results.
-6. **Stage 5.** Wrap the engine as the serving layer: `submit` → `Engine.submit`, `poll` → `Engine.status`, `result` → `Engine.result`, `cancel` → `Engine.cancel`; output events from `on_event`. Then the registry, config YAML and the three demos.
+1. **Stage 4 scheduler** in `runtime/scheduler.py`, replacing `Engine.step()`. Each round: `admit()` new arrivals, group `ready_tasks()` by `Task.node` and the component's `batch_key`, pick a group fairly across queues, cap at `max_batch_rows`, call `execute(group)`. The engine stays policy-free.
+2. **Native concat/split** to replace the NumPy `concat_rows` / `split_rows` in `runtime/device.py` before any timing.
+3. **Tracing** (queue wait, chosen group, batch membership, execution time) in the format Varun's benchmark harness reads; agree it with him first.
+4. **Stage 3 follow-up:** free cursor intermediates after their last consumer within a Walk (today they live until the Walk ends).
+5. **Stage 4 exit test:** requests on different paths and loop iterations batch when compatible and finish independently; results equal the serial `step()` results.
+6. **Stage 5:** serving layer (`submit` / `poll` / `result` / `cancel` over the engine, output events from `on_event`), registry, config YAML, the three demos.
 
-### Ashutosh: DIAMOND (Track A in `docs/plan.md`)
+### Varun: Stages 8–9 (tooling starts now)
+
+Build against the existing engine and toy models now; rerun on DIAMOND when it lands.
+
+1. **Validation harness:** reusable checks for any `Model`: batched = isolated, row reordering preserves results, mixed loop limits and arrivals, cancellation/failure cleanup, no retained autograd history, bounded memory. Run it on Stage 3 today; it becomes the acceptance gate for Stage 4 and Stage 7.
+2. **Benchmark harness:** workload generator (equal, staggered, mixed horizons/budgets, bursts), metrics (p50/p95 latency incl. admission wait, time to first output, throughput, evals/s, batch occupancy, queue wait, scheduling overhead, peak memory), warmup and device-sync handling, saved configs/results/traces.
+3. **Baselines:** handwritten serial Needle, `SerialExecutor`, fixed-cohort batched Needle. Continuous batching is added when Stage 4 lands.
+4. **CUDA check on a Colab GPU:** build the CUDA backend and run `tests/hw4` and `tests/runtime` with `NEEDLE_BACKEND=nd`. Nobody has validated CUDA yet.
+
+### Ashutosh: Stages 6–7, DIAMOND (Track A in `docs/plan.md`)
 
 1. **A0 inventory and fixtures.** Pin one DIAMOND commit and Atari checkpoint, hook every module during one denoiser call and one 3-step frame, and save the inventory and fixtures.
 2. **Missing operators.** Build them with PyTorch parity tests (GroupNorm, adaptive GroupNorm, SiLU, sin/cos, concat, nearest upsampling, softmax/attention, clamp/floor, faster batched matmul). The hw4 conv, flip, pad and dilate ops are on `main`.
@@ -136,6 +140,6 @@ Everyone: `git pull` first. Stage 3 changed `Component.execute` and `Model` (bac
 4. **First sync point.** Once one denoiser call matches the fixture, wrap it as a `Component` (stateful parts in `forward_with_state`, one `StateHandle` per batch row) and run it through `Engine` with a one-node graph. Report anything the component or state interface can't express.
 
 ## Not in this stage
-- Batching policy, fairness across queues, refill and tracing (Stage 4, Varun).
-- Serving API, registry, config (Stage 5, Varun).
+- Batching policy, fairness across queues, refill and tracing (Stage 4, Akshita).
+- Serving API, registry, config (Stage 5, Akshita).
 - Growing caches and recurrent state beyond bounded histories: the `StateSpec` / `StateHandle` interface leaves room for them.

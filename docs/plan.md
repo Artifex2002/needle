@@ -6,24 +6,23 @@
 - **Done — Stage 1** (Varun, `ff0e708`): `Request`, `TensorBundle`, `Model`, `Component`, device/inference helpers, `ComponentStore`.
 - **Done — Stage 2** (Ashutosh, `b9dab1b`): `Graph`/`Walk`/`Sequential`/`Parallel`/`Loop`, request-local `ExecutionCursor`, `SerialExecutor`. See `docs/stage2_graphs.md`.
 - **Verified:** `tests/runtime` (58 tests) passes on both `NEEDLE_BACKEND=np` and `nd`; `apps/stage2_graphs.py` shows all four Stage 2 patterns.
-- **Done — Stage 3** (Akshita, `beb5b15`): `Engine`, runtime-owned `RequestState` / `StateHandle`, lifecycle, bounds. See `needle_implementation/docs/stage3_engine.md` (includes next steps for Varun and Ashutosh).
+- **Done — Stage 3** (Akshita, `beb5b15`): `Engine`, runtime-owned `RequestState` / `StateHandle`, lifecycle, bounds. See `needle_implementation/docs/stage3_engine.md` (includes next steps for everyone).
 - **Not started:** Stages 4–5 (batching, serving) and Stages 6–7 (DIAMOND).
 
 ### Known gaps carried forward
 - `runtime/device.py` `concat_rows` / `split_rows` round-trip through NumPy (host copies on every batched forward). Replace with a native Needle concat before Stage 9 benchmarks.
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
-- `concat_rows` note above is now Varun's Stage 4 task; the compiled-backend import issue from the hw4 push is fixed.
+- `concat_rows` note above is now part of Akshita's Stage 4; the compiled-backend import issue from the hw4 push is fixed.
 
 ## Who does what
 
 | Person | Track | Stages |
 |---|---|---|
-| **Ashutosh** | Track A: DIAMOND components in Needle | 6, then leads 7 |
-| **Akshita** | Track B1: engine, state ownership, request lifecycle | 3 |
-| **Varun** | Track B2: batching, scheduling, serving | 4, 5 |
-| **All three** | Integration, validation, benchmarks | 7, 8, 9 |
+| **Ashutosh** | Track A: DIAMOND in Needle, then DIAMOND through the runtime | 6, 7 |
+| **Akshita** | Track B: engine, batching/scheduling, serving | 3 ✅, 4, 5 |
+| **Varun** | Track C: validation and benchmarks | 8, 9 (tooling starts now) |
 
-All three tracks run **in parallel from day one**. The biggest risk is that the real model needs operators Needle doesn't have, and we only find out after the runtime is built. Ashutosh's track exists to surface that early.
+Every stage has one owner; others review. All three tracks run **in parallel**. The biggest risk is that the real model needs operators Needle doesn't have, and we only find out after the runtime is built. Ashutosh's track exists to surface that early.
 
 ---
 
@@ -89,38 +88,35 @@ Each new op gets forward + backward + a PyTorch parity test, written the same wa
 
 ---
 
-## Track B — General runtime (Varun & Akshita)
+## Track B — General runtime (Akshita)
 
-The model declares computation and state; the runtime manages execution, batching and request lifetimes. No DIAMOND-specific logic goes in the runtime.
+The model declares computation and state; the runtime manages execution, batching and request lifetimes. No DIAMOND-specific logic goes in the runtime. Stages 1–3 are done; Akshita owns 4 and 5.
 
-### B0. Engine ↔ scheduler contract (Akshita + Varun together, 1 day)
+### Stage 4 work list (Akshita)
+- Scheduler in `runtime/scheduler.py` driving `Engine.admit()` / `ready_tasks()` / `execute()`; the engine stays policy-free.
+- Ready queues by node and `batch_key`; fair selection; `max_batch_rows` caps; refill freed capacity each round.
+- Native Needle concat/split to replace the NumPy `concat_rows` / `split_rows`.
+- Tracing hooks (queue wait, chosen group, batch membership, execution time) **in the format Varun's benchmark harness consumes** — agree the format with him first.
+- Stage 3 follow-up: release cursor intermediates after their last consumer within a Walk (currently held until the Walk ends).
 
-Stages 1–2 already fixed `Component` (`prepare_inputs` / `batch_key` / `can_batch` / `collate` / `forward` / `split_outputs`) and the cursor (`ready()` / `complete()` / `stop_loop()`). The only new interface to agree on is the boundary between Akshita's engine and Varun's scheduler:
+### Stage 5 work list (Akshita)
+- Serving layer over the engine: `submit` / `poll` / `result` / `cancel`, bounded output events from `on_event`.
+- Registry, config YAML, the three generality demos.
 
-- How the engine exposes ready work across all active requests (e.g. `engine.ready_tasks() -> [(request_id, ReadyNode)]`).
-- How the scheduler hands back a batched result (e.g. `engine.commit(request_id, token, bundle)` / `engine.fail(request_id, token, error)`).
-- State handle API components will use: `declare`, `read`, `write`, `commit`, `release`.
-- Request lifecycle events the serving layer listens to: admitted, step done, completed, failed, cancelled.
+## Track C — Validation and benchmarks (Varun), starting now
+Varun does not wait for DIAMOND. He builds the tooling against the existing engine and toy models, then reruns it on DIAMOND.
 
-**Exit:** stub `runtime/engine_api.py` with docstrings merged; both sign off.
+1. **Validation harness (Stage 8 groundwork):** reusable checks that take any `Model`: batched = isolated, batch-row reordering preserves results, mixed loop limits and arrival times, cancellation/failure cleanup, no retained autograd history, bounded memory over long runs. Run it against Stage 3 now; it becomes the Stage 4 and Stage 7 acceptance gate.
+2. **Benchmark harness (Stage 9 groundwork):** workload generator (equal, staggered, mixed horizons, mixed loop budgets, bursts), metric collection (p50/p95 latency incl. admission wait, time to first output, outputs/s, requests/s, evals/s, batch occupancy, queue wait, scheduling overhead, peak memory), warmup and device-sync handling, result/trace saving.
+3. **Baselines:** handwritten serial Needle, serial graph executor (`SerialExecutor`), fixed-cohort batched Needle. The continuously batched baseline arrives with Akshita's Stage 4.
+4. **CUDA check on Colab GPU:** build the CUDA backend and run `tests/hw4` and `tests/runtime` with `NEEDLE_BACKEND=nd` on GPU; nobody has validated CUDA yet.
 
-### Split of work after B0
-
-| | **Akshita (B1: Stage 3)** | **Varun (B2: Stages 4–5)** |
+### Integration points
+| When | Who | Check |
 |---|---|---|
-| Stage 3 | **Owns it**: engine dispatch over many cursors, state stores, declare → admit → prepare → forward → commit, retry, cancellation, tensor release, memory bounds | — |
-| Stage 4 | Implements the B0 engine hooks the scheduler calls | **Owns it**: ready queues by `batch_key`, multi-request `execute`, row mapping, admission between steps, refill, backpressure, fair selection, tracing; native concat to replace the NumPy `concat_rows` |
-| Stage 5 | — | **Owns it**: registry, config YAML, `submit` / `poll` / `cancel`, output events, the three demos |
-
-**How Varun starts now without waiting for Stage 3:** the real `Component`, `ComponentStore` and `ExecutionCursor` already exist. He only needs a **mock engine** implementing the B0 hooks: a dict of cursors with no state store or lifecycle. Batching across cursors, queues, the serving API, registry and config can all be built and tested on it. Akshita's engine replaces the mock when Stage 3 lands.
-
-### Integration points between Akshita and Varun
-
-| When | What gets connected | Check |
-|---|---|---|
-| Mid Stage 3 | Akshita's engine (no state yet) replaces Varun's mock | Stage 2 patterns run under his scheduler; batched = unbatched |
-| End of Stage 3 | State stores and lifecycle wired in | Interleaved stateful requests match isolated runs; memory stays bounded |
-| Stage 5 | Full stack behind the serving API | All three demos pass |
+| Stage 4 lands | Akshita → Varun | Validation harness passes on the scheduler; continuous-batching baseline added |
+| Stage 6 exit | Ashutosh → Varun | Harness and baselines run on the real denoiser |
+| Stage 7 exit | Ashutosh → Varun | Full Stage 8 gate on DIAMOND, then Stage 9 |
 
 ### Stage 1 — Model and component interfaces ✅ done (Varun)
 - Request: request ID, model ID, input parts, requested outputs, generation settings.
@@ -150,7 +146,7 @@ Stages 1–2 already fixed `Component` (`prepare_inputs` / `batch_key` / `can_ba
 
 **Exit:** interleaved stateful requests match isolated runs; long runs stay bounded in memory.
 
-### Stage 4 — Batching and continuous scheduling
+### Stage 4 — Batching and continuous scheduling (Akshita)
 - Ready queues by component and compatibility; components declare who can share a forward.
 - Collate → one batched Needle forward → split, with stable row-to-request mapping.
 - Adapters define stacking/padding/masks; batch and resource limits; fair queue selection.
@@ -158,7 +154,7 @@ Stages 1–2 already fixed `Component` (`prepare_inputs` / `batch_key` / `can_ba
 
 **Exit:** requests on different paths and iterations batch when compatible and finish independently.
 
-### Stage 5 — Config, serving interface, generality check
+### Stage 5 — Config, serving interface, generality check (Akshita)
 - Model registry and config lookup; `submit` / `poll` / `cancel`; bounded output events.
 - Config: checkpoint, device/dtype, batch limits, capacity; single-device placement.
 - Three demos: (1) image + tokens → two encoders → fusion, (2) encode → stateful iterative decoder, (3) outer loop with inner refinement.
@@ -170,9 +166,9 @@ As soon as Ashutosh reproduces one denoiser call (A3, first row), wrap it as a `
 
 ---
 
-## Joint stages (all three)
+## Later stages
 
-### Stage 7 — Integrate DIAMOND through the runtime (led by Ashutosh)
+### Stage 7 — Integrate DIAMOND through the runtime (Ashutosh)
 
 ```
 Loop("rollout", cap="horizon", body=Sequential([
@@ -192,14 +188,14 @@ Loop("rollout", cap="horizon", body=Sequential([
 
 **Exit:** DIAMOND runs by adding model/component/config code only.
 
-### Stage 8 — Validate integrated execution
+### Stage 8 — Validate integrated execution (Varun)
 - Handwritten Needle = serial executor (same actions/noise).
 - Batched = separate runs; batch-row order doesn't change results.
 - Mixed horizons, denoise budgets and arrival times; mixed-step batches use the right sigmas.
 - No dropped or duplicated frames; cancellation/failure clean up; scratch reuse can't corrupt outputs.
 - No autograd history retained in long runs; Stage 5 demos still pass.
 
-### Stage 9 — Benchmarks
+### Stage 9 — Benchmarks (Varun)
 Baselines: handwritten serial Needle → serial graph executor → fixed-cohort batched → continuously batched (→ optional handwritten continuous scheduler).
 
 - Hold model, checkpoint, backend, dtype, actions/noise and work constant.
