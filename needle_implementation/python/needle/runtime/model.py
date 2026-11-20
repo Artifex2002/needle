@@ -76,6 +76,14 @@ class Model(ABC):
         """Per-request / shared state this model needs. Default: none."""
         return []
 
+    def initial_state(self, request: Request) -> Dict[str, Any]:
+        """Initial values for this request's declared state, keyed by name.
+
+        Undeclared names are rejected. States omitted here start as zeros
+        (or empty, for bounded histories). Called once, at admission.
+        """
+        return {}
+
     @abstractmethod
     def create_component(self, node: str, device: Any, dtype: str) -> Component:
         """Build ``node``'s component with weights on ``device``/``dtype``.

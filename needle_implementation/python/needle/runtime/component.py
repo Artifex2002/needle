@@ -90,6 +90,21 @@ class Component(ABC):
     ) -> Mapping[str, "ndl.Tensor"]:
         """Pure tensors -> tensors on the collated batch. ``metas`` is per request."""
 
+    def forward_with_state(
+        self,
+        tensors: Mapping[str, "ndl.Tensor"],
+        metas: Sequence[Mapping[str, Any]],
+        states: Sequence[Any],
+    ) -> Mapping[str, "ndl.Tensor"]:
+        """Forward for components that use runtime-owned state (Stage 3).
+
+        ``states[i]`` is the ``StateHandle`` of the i-th request in the batch:
+        read committed values and stage writes/appends through it. Staged writes
+        are committed by the engine only if the whole step succeeds. Stateless
+        components need not override this.
+        """
+        return self.forward(tensors, metas)
+
     def split_outputs(
         self, outputs: Mapping[str, "ndl.Tensor"], group: Sequence[ComponentInputs]
     ) -> List[TensorBundle]:
@@ -106,15 +121,28 @@ class Component(ABC):
         """Drop any per-request state the component keeps (state ownership is Stage 3)."""
 
     # -- one-call execution ------------------------------------------------------
-    def execute(self, group: Sequence[ComponentInputs]) -> List[TensorBundle]:
-        """prepare'd group -> collate -> one forward -> split. Inference only."""
+    def execute(
+        self, group: Sequence[ComponentInputs], states: Optional[Sequence[Any]] = None
+    ) -> List[TensorBundle]:
+        """prepare'd group -> collate -> one forward -> split. Inference only.
+
+        ``states`` (one ``StateHandle`` per request, same order as ``group``) is
+        supplied by the Stage 3 engine; when omitted, plain ``forward`` runs.
+        """
         if not self.can_batch(group):
             raise ValueError(
                 f"{type(self).__name__}: requests {[g.request_id for g in group]} "
                 "are not batch-compatible"
             )
+        if states is not None and len(states) != len(group):
+            raise ValueError("need exactly one state handle per request in the group")
         with inference_mode():
-            outputs = self.forward(self.collate(group), [g.bundle.meta for g in group])
+            collated = self.collate(group)
+            metas = [g.bundle.meta for g in group]
+            if states is None:
+                outputs = self.forward(collated, metas)
+            else:
+                outputs = self.forward_with_state(collated, metas, list(states))
             total = sum(g.rows for g in group)
             for name, t in outputs.items():
                 if t.shape[0] != total:

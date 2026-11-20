@@ -6,7 +6,11 @@ from typing import Any, Callable, Iterable, Union
 import numpy as np
 
 from . import ndarray_backend_numpy
-from . import ndarray_backend_cpu  # type: ignore[attr-defined]
+
+try:  # compiled backend is optional so NEEDLE_BACKEND=np works without `make`
+    from . import ndarray_backend_cpu  # type: ignore[attr-defined]
+except ImportError:
+    ndarray_backend_cpu = None
 
 
 # math.prod not in Python 3.7
