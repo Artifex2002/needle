@@ -11,8 +11,9 @@ import numpy
 # NOTE: we will import numpy as the array_api
 # as the backend for our computations, this line will change in later homeworks
 
-BACKEND = "np"
-import numpy as array_api
+from ..backend_selection import array_api, BACKEND
+from .ops_tuple import *
+
 
 class EWiseAdd(TensorOp):
     def compute(self, a: NDArray, b: NDArray):
@@ -74,17 +75,17 @@ class EWisePow(TensorOp):
 
     def compute(self, a: NDArray, b: NDArray) -> NDArray:
         ### BEGIN YOUR SOLUTION
-        return array_api.power(a,b)
+        return a ** b if not isinstance(b, type(a)) else array_api.exp(array_api.log(a) * b)
         ### END YOUR SOLUTION
-        
+
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        a = node.inputs[0]
-        b = node.inputs[1]
+        a, b = node.inputs
         grad_a = out_grad * b * (a ** (b - 1))
         grad_b = out_grad * (a ** b) * log(a)
-        return grad_a,grad_b
+        return grad_a, grad_b
         ### END YOUR SOLUTION
+
 
 def power(a, b):
     return EWisePow()(a, b)
@@ -98,13 +99,13 @@ class PowerScalar(TensorOp):
 
     def compute(self, a: NDArray) -> NDArray:
         ### BEGIN YOUR SOLUTION
-        return array_api.power(a,self.scalar)
+        return a ** self.scalar
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
         a = node.inputs[0]
-        return out_grad*self.scalar*(a**(self.scalar-1))
+        return out_grad * self.scalar * (a ** (self.scalar - 1))
         ### END YOUR SOLUTION
 
 
@@ -117,16 +118,15 @@ class EWiseDiv(TensorOp):
 
     def compute(self, a, b):
         ### BEGIN YOUR SOLUTION
-        return array_api.divide(a,b)
+        return a / b
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        a = node.inputs[0]
-        b = node.inputs[1]
-        grad_a = out_grad * 1/b
-        grad_b = -out_grad * (a/(b**2))
-        return grad_a,grad_b
+        a, b = node.inputs
+        grad_a = out_grad / b
+        grad_b = -out_grad * a / (b ** 2)
+        return grad_a, grad_b
         ### END YOUR SOLUTION
 
 
@@ -140,12 +140,12 @@ class DivScalar(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        return array_api.divide(a,self.scalar)
+        return a / self.scalar
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        return out_grad*(1/self.scalar)
+        return out_grad / self.scalar
         ### END YOUR SOLUTION
 
 
@@ -163,18 +163,12 @@ class Transpose(TensorOp):
         if self.axes is None:
             axes[-1], axes[-2] = axes[-2], axes[-1]
         else:
-            axes[self.axes[0]], axes[self.axes[1]] = (
-                axes[self.axes[1]],
-                axes[self.axes[0]],
-            )
-        return array_api.transpose(a, axes)
+            axes[self.axes[0]], axes[self.axes[1]] = axes[self.axes[1]], axes[self.axes[0]]
+        return a.permute(tuple(axes))
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        if self.axes is None:
-          return transpose(out_grad)
-
         return transpose(out_grad, axes=self.axes)
         ### END YOUR SOLUTION
 
@@ -189,13 +183,12 @@ class Reshape(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        return array_api.reshape(a, self.shape)
+        return array_api.reshape(a.compact(), self.shape)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        a = node.inputs[0]
-        return reshape(out_grad, a.shape)
+        return reshape(out_grad, node.inputs[0].shape)
         ### END YOUR SOLUTION
 
 
@@ -209,7 +202,7 @@ class BroadcastTo(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        return array_api.broadcast_to(a, self.shape)
+        return array_api.broadcast_to(a, self.shape).compact()
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
@@ -217,16 +210,12 @@ class BroadcastTo(TensorOp):
         a = node.inputs[0]
         # number of dimensions added by broadcasting
         ndim_added = len(self.shape) - len(a.shape)
-
-        # dimensions where a had size 1
+        # leading new dims, plus dims where a had size 1
         axes = tuple(range(ndim_added))
-
         for i, dim in enumerate(a.shape):
-          if dim == 1:
-            axes += (ndim_added + i,)
-
-        grad = summation(out_grad, axes=axes)
-
+            if dim == 1 and self.shape[ndim_added + i] != 1:
+                axes += (ndim_added + i,)
+        grad = summation(out_grad, axes=axes) if axes else out_grad
         return reshape(grad, a.shape)
         ### END YOUR SOLUTION
 
@@ -241,25 +230,25 @@ class Summation(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        return array_api.sum(a, axis=self.axes)
+        if self.axes is None:
+            return a.sum(axis=None).reshape(())
+        axes = (self.axes,) if isinstance(self.axes, int) else tuple(self.axes)
+        axes = sorted({ax % a.ndim for ax in axes}, reverse=True)
+        out = a
+        for ax in axes:  # backend only reduces one axis at a time
+            out = out.sum(axis=ax)
+        return out
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
         a = node.inputs[0]
-
         if self.axes is None:
-            return broadcast_to(out_grad, a.shape)
-
-        axes = self.axes
-        if isinstance(axes, int):
-             axes = (axes,)
-
-        shape = list(out_grad.shape)
-
-        for axis in sorted(axes):
-             shape.insert(axis, 1)
-
+            return broadcast_to(reshape(out_grad, (1,) * len(a.shape)), a.shape)
+        axes = (self.axes,) if isinstance(self.axes, int) else tuple(self.axes)
+        shape = list(a.shape)
+        for axis in axes:
+            shape[axis % len(a.shape)] = 1
         return broadcast_to(reshape(out_grad, tuple(shape)), a.shape)
         ### END YOUR SOLUTION
 
@@ -271,26 +260,31 @@ def summation(a, axes=None):
 class MatMul(TensorOp):
     def compute(self, a, b):
         ### BEGIN YOUR SOLUTION
-        return array_api.matmul(a, b)
+        if a.ndim == 2 and b.ndim == 2:
+            return a @ b
+        # batched matmul: broadcast batch dims, then multiply each matrix
+        batch = tuple(numpy.broadcast_shapes(a.shape[:-2], b.shape[:-2]))
+        a = array_api.broadcast_to(a, batch + a.shape[-2:]).compact()
+        b = array_api.broadcast_to(b, batch + b.shape[-2:]).compact()
+        m, n, p = a.shape[-2], a.shape[-1], b.shape[-1]
+        nb = int(numpy.prod(batch))
+        a3 = a.reshape((nb, m, n))
+        b3 = b.reshape((nb, n, p))
+        out = array_api.empty((nb, m, p), device=a.device)
+        for i in range(nb):
+            out[i, :, :] = (a3[i, :, :].compact().reshape((m, n)) @ b3[i, :, :].compact().reshape((n, p))).reshape((1, m, p))
+        return out.reshape(batch + (m, p))
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        a = node.inputs[0]
-        b = node.inputs[1]
+        a, b = node.inputs
         a_grad = matmul(out_grad, transpose(b))
         b_grad = matmul(transpose(a), out_grad)
-
         if a_grad.shape != a.shape:
-          a_grad = summation(a_grad, axes=tuple(
-              range(len(a_grad.shape) - len(a.shape))
-          ))
-
+            a_grad = summation(a_grad, axes=tuple(range(len(a_grad.shape) - len(a.shape))))
         if b_grad.shape != b.shape:
-          b_grad = summation(b_grad, axes=tuple(
-              range(len(b_grad.shape) - len(b.shape))
-          ))
-
+            b_grad = summation(b_grad, axes=tuple(range(len(b_grad.shape) - len(b.shape))))
         return a_grad, b_grad
         ### END YOUR SOLUTION
 
@@ -302,13 +296,12 @@ def matmul(a, b):
 class Negate(TensorOp):
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-         return -a
+        return -a
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        a = node.inputs[0]
-        return - out_grad
+        return -out_grad
         ### END YOUR SOLUTION
 
 
@@ -324,8 +317,7 @@ class Log(TensorOp):
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        a = node.inputs[0]
-        return out_grad/a
+        return out_grad / node.inputs[0]
         ### END YOUR SOLUTION
 
 
@@ -341,8 +333,7 @@ class Exp(TensorOp):
 
     def gradient(self, out_grad, node):
         ### BEGIN YOUR SOLUTION
-        a = node.inputs[0]
-        return out_grad*exp(a)
+        return out_grad * exp(node.inputs[0])
         ### END YOUR SOLUTION
 
 
@@ -357,15 +348,216 @@ class ReLU(TensorOp):
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
-        a = node.inputs[0]
         ### BEGIN YOUR SOLUTION
-        mask = Tensor.make_const(
-            (a.realize_cached_data() > 0).astype(a.dtype)
-        )
+        a = node.inputs[0]
+        mask = Tensor.make_const(a.realize_cached_data() > 0)
         return out_grad * mask
         ### END YOUR SOLUTION
 
 
 def relu(a):
     return ReLU()(a)
+
+
+class Tanh(TensorOp):
+    def compute(self, a):
+        ### BEGIN YOUR SOLUTION
+        return array_api.tanh(a)
+        ### END YOUR SOLUTION
+
+    def gradient(self, out_grad, node):
+        ### BEGIN YOUR SOLUTION
+        return out_grad * (-(tanh(node.inputs[0]) ** 2) + 1)
+        ### END YOUR SOLUTION
+
+
+def tanh(a):
+    return Tanh()(a)
+
+
+class Stack(TensorOp):
+    def __init__(self, axis: int):
+        """
+        Concatenates a sequence of arrays along a new dimension.
+        Parameters:
+        axis - dimension to concatenate along
+        All arrays need to be of the same size.
+        """
+        self.axis = axis
+
+    def compute(self, args: TensorTuple) -> Tensor:
+        ### BEGIN YOUR SOLUTION
+        n = len(args)
+        shape = args[0].shape
+        axis = self.axis
+        new_shape = shape[:axis] + (n,) + shape[axis:]
+        out = array_api.empty(new_shape, device=args[0].device)
+        idx = [slice(None)] * len(new_shape)
+        for i, arr in enumerate(args):
+            idx[axis] = slice(i, i + 1)
+            out[tuple(idx)] = arr.compact().reshape(shape[:axis] + (1,) + shape[axis:])
+        return out
+        ### END YOUR SOLUTION
+
+    def gradient(self, out_grad, node):
+        ### BEGIN YOUR SOLUTION
+        return split(out_grad, self.axis)
+        ### END YOUR SOLUTION
+
+
+def stack(args, axis):
+    return Stack(axis)(make_tuple(*args))
+
+
+class Split(TensorTupleOp):
+    def __init__(self, axis: int):
+        """
+        Splits a tensor along an axis into a tuple of tensors.
+        (The "inverse" of Stack)
+        Parameters:
+        axis - dimension to split
+        """
+        self.axis = axis
+
+    def compute(self, A):
+        ### BEGIN YOUR SOLUTION
+        axis = self.axis
+        n = A.shape[axis]
+        new_shape = A.shape[:axis] + A.shape[axis + 1:]
+        idx = [slice(None)] * A.ndim
+        outs = []
+        for i in range(n):
+            idx[axis] = slice(i, i + 1)
+            outs.append(A[tuple(idx)].compact().reshape(new_shape))
+        return tuple(outs)
+        ### END YOUR SOLUTION
+
+    def gradient(self, out_grad, node):
+        ### BEGIN YOUR SOLUTION
+        return stack(out_grad, self.axis)
+        ### END YOUR SOLUTION
+
+
+def split(a, axis):
+    return Split(axis)(a)
+
+
+class Flip(TensorOp):
+    def __init__(self, axes: Optional[tuple] = None):
+        self.axes = axes
+
+    def compute(self, a):
+        ### BEGIN YOUR SOLUTION
+        return a.flip(self.axes)
+        ### END YOUR SOLUTION
+
+    def gradient(self, out_grad, node):
+        ### BEGIN YOUR SOLUTION
+        return flip(out_grad, self.axes)
+        ### END YOUR SOLUTION
+
+
+def flip(a, axes):
+    return Flip(axes)(a)
+
+
+class Dilate(TensorOp):
+    def __init__(self, axes: tuple, dilation: int):
+        self.axes = axes
+        self.dilation = dilation
+
+    def compute(self, a):
+        ### BEGIN YOUR SOLUTION
+        new_shape = list(a.shape)
+        for ax in self.axes:
+            if ax < a.ndim:
+                new_shape[ax] *= self.dilation + 1
+        out = array_api.full(tuple(new_shape), 0.0, device=a.device)
+        idx = tuple(
+            slice(None, None, self.dilation + 1) if ax in self.axes else slice(None)
+            for ax in range(a.ndim)
+        )
+        out[idx] = a
+        return out
+        ### END YOUR SOLUTION
+
+    def gradient(self, out_grad, node):
+        ### BEGIN YOUR SOLUTION
+        return undilate(out_grad, self.axes, self.dilation)
+        ### END YOUR SOLUTION
+
+
+def dilate(a, axes, dilation):
+    return Dilate(axes, dilation)(a)
+
+
+class UnDilate(TensorOp):
+    def __init__(self, axes: tuple, dilation: int):
+        self.axes = axes
+        self.dilation = dilation
+
+    def compute(self, a):
+        ### BEGIN YOUR SOLUTION
+        idx = tuple(
+            slice(None, None, self.dilation + 1) if ax in self.axes else slice(None)
+            for ax in range(a.ndim)
+        )
+        return a[idx].compact()
+        ### END YOUR SOLUTION
+
+    def gradient(self, out_grad, node):
+        ### BEGIN YOUR SOLUTION
+        return dilate(out_grad, self.axes, self.dilation)
+        ### END YOUR SOLUTION
+
+
+def undilate(a, axes, dilation):
+    return UnDilate(axes, dilation)(a)
+
+
+class Conv(TensorOp):
+    def __init__(self, stride: Optional[int] = 1, padding: Optional[int] = 0):
+        self.stride = stride
+        self.padding = padding
+
+    def compute(self, A, B):
+        ### BEGIN YOUR SOLUTION
+        # A: N,H,W,C_in   B: K,K,C_in,C_out  (im2col via strides)
+        if self.padding > 0:
+            A = A.pad(((0, 0), (self.padding, self.padding), (self.padding, self.padding), (0, 0)))
+        N, H, W, C_in = A.shape
+        K, _, _, C_out = B.shape
+        Ns, Hs, Ws, Cs = A.compact().strides
+        s = self.stride
+        H_out = (H - K) // s + 1
+        W_out = (W - K) // s + 1
+        inner = K * K * C_in
+        cols = A.compact().as_strided(
+            (N, H_out, W_out, K, K, C_in), (Ns, Hs * s, Ws * s, Hs, Ws, Cs)
+        ).compact().reshape((N * H_out * W_out, inner))
+        out = cols @ B.compact().reshape((inner, C_out))
+        return out.reshape((N, H_out, W_out, C_out))
+        ### END YOUR SOLUTION
+
+    def gradient(self, out_grad, node):
+        ### BEGIN YOUR SOLUTION
+        X, W = node.inputs
+        K = W.shape[0]
+        if self.stride > 1:
+            out_grad = dilate(out_grad, (1, 2), self.stride - 1)
+        # grad wrt X: full conv of out_grad with flipped, transposed kernel
+        W_flip = transpose(flip(W, (0, 1)), (2, 3))
+        X_grad = conv(out_grad, W_flip, padding=K - 1 - self.padding)
+        # grad wrt W: treat C_in as batch
+        X_t = transpose(X, (0, 3))                     # C_in,H,W,N
+        g_t = transpose(transpose(out_grad, (0, 1)), (1, 2))  # H_out,W_out,N,C_out
+        W_grad = conv(X_t, g_t, padding=self.padding)  # C_in,K,K,C_out
+        W_grad = transpose(transpose(W_grad, (0, 1)), (1, 2))  # K,K,C_in,C_out
+        return X_grad, W_grad
+        ### END YOUR SOLUTION
+
+
+def conv(a, b, stride=1, padding=1):
+    return Conv(stride, padding)(a, b)
+
 

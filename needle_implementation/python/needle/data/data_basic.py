@@ -54,15 +54,9 @@ class DataLoader:
         self.dataset = dataset
         self.shuffle = shuffle
         self.batch_size = batch_size
-        self.dataset = dataset 
-        self.shuffle = shuffle 
-        if batch_size is None: 
-          batch_size = len(dataset) 
-        if batch_size <= 0: 
-          raise ValueError("batch_size must be positive") 
-        self.batch_size = batch_size 
-        self.ordering = None 
-        self.batch_idx = 0
+        if not self.shuffle:
+            self.ordering = np.array_split(np.arange(len(dataset)), 
+                                           range(batch_size, len(dataset), batch_size))
 
     def __iter__(self):
         ### BEGIN YOUR SOLUTION
@@ -74,7 +68,7 @@ class DataLoader:
         return self
          
         ### END YOUR SOLUTION
-       
+        return self
 
     def __next__(self):
         ### BEGIN YOUR SOLUTION

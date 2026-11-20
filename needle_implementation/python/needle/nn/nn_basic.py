@@ -7,10 +7,8 @@ import needle.init as init
 import numpy as np
 
 
-
 class Parameter(Tensor):
     """A special kind of tensor that represents parameters."""
-    pass
 
 
 def _unpack_params(value: object) -> list[Tensor]:
@@ -102,7 +100,7 @@ class Linear(Module):
             device = device,
             dtype = dtype,
 
-          ).reshape(out_features,))
+          ).reshape((out_features,)))
         else:
           self.bias = None
 
@@ -201,50 +199,38 @@ class BatchNorm1d(Module):
 
     def forward(self, x: Tensor) -> Tensor:
         ### BEGIN YOUR SOLUTION
-        # Mean across batch dimension: (N, dim) -> (dim,)
-      if self.training:
-        # Batch mean
-        mean = ops.summation(x, axes=0) / x.shape[0]
-        mean = ops.reshape(mean, (1, self.dim))
-
-        # Center input
-        x_centered = x - mean
-
-        # Batch variance
-        var = ops.summation(
-            x_centered * x_centered,
-            axes=0
-        ) / x.shape[0]
-        var = ops.reshape(var, (1, self.dim))
-
-        # Update running statistics
-        self.running_mean = (
-            (1 - self.momentum) * self.running_mean
-            + self.momentum * ops.reshape(mean, (self.dim,))
-        )
-
-        self.running_var = (
-            (1 - self.momentum) * self.running_var
-            + self.momentum * ops.reshape(var, (self.dim,))
-        )
-
-      else:
-          # Use running statistics during evaluation
-          mean = ops.reshape(self.running_mean, (1, self.dim))
-          var = ops.reshape(self.running_var, (1, self.dim))
-
-          x_centered = x - mean
-
-      # Normalize
-      x_norm = x_centered / ((var + self.eps) ** 0.5)
-
-      # Affine transformation
-      weight = ops.reshape(self.weight, (1, self.dim))
-      bias = ops.reshape(self.bias, (1, self.dim))
-
-      return x_norm * weight + bias
+        N = x.shape[0]
+        if self.training:
+            # Batch mean / variance over the batch dimension: (N, dim) -> (dim,)
+            mean = ops.summation(x, axes=(0,)) / N
+            x_centered = x - ops.broadcast_to(ops.reshape(mean, (1, self.dim)), x.shape)
+            var = ops.summation(x_centered * x_centered, axes=(0,)) / N
+            # Update running statistics (no gradient through them)
+            self.running_mean = ((1 - self.momentum) * self.running_mean + self.momentum * mean).detach()
+            self.running_var = ((1 - self.momentum) * self.running_var + self.momentum * var).detach()
+        else:
+            # Use running statistics during evaluation
+            mean, var = self.running_mean, self.running_var
+            x_centered = x - ops.broadcast_to(ops.reshape(mean, (1, self.dim)), x.shape)
+        # Normalize
+        std = ops.broadcast_to(ops.reshape((var + self.eps) ** 0.5, (1, self.dim)), x.shape)
+        x_norm = x_centered / std
+        # Affine transformation
+        weight = ops.broadcast_to(ops.reshape(self.weight, (1, self.dim)), x.shape)
+        bias = ops.broadcast_to(ops.reshape(self.bias, (1, self.dim)), x.shape)
+        return x_norm * weight + bias
         ### END YOUR SOLUTION
 
+class BatchNorm2d(BatchNorm1d):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+    def forward(self, x: Tensor):
+        # nchw -> nhcw -> nhwc
+        s = x.shape
+        _x = x.transpose((1, 2)).transpose((2, 3)).reshape((s[0] * s[2] * s[3], s[1]))
+        y = super().forward(_x).reshape((s[0], s[2], s[3], s[1]))
+        return y.transpose((2,3)).transpose((1,2))
 
 
 class LayerNorm1d(Module):
@@ -260,20 +246,15 @@ class LayerNorm1d(Module):
     def forward(self, x: Tensor) -> Tensor:
         ### BEGIN YOUR SOLUTION
         # Normalize each sample across its features
-        mean = ops.summation(x, axes=1) / x.shape[1]
-        mean = ops.reshape(mean, (x.shape[0], 1))
-
-        x_centered = x - mean
-
-        var = ops.summation(x_centered * x_centered, axes=1) / x.shape[1]
-        var = ops.reshape(var, (x.shape[0], 1))
-
-        x_norm = x_centered / ((var + self.eps) ** 0.5)
-
+        N = x.shape[0]
+        mean = ops.summation(x, axes=(1,)) / self.dim
+        x_centered = x - ops.broadcast_to(ops.reshape(mean, (N, 1)), x.shape)
+        var = ops.summation(x_centered * x_centered, axes=(1,)) / self.dim
+        std = ops.broadcast_to(ops.reshape((var + self.eps) ** 0.5, (N, 1)), x.shape)
+        x_norm = x_centered / std
         # Learnable scale and shift
-        weight = ops.reshape(self.weight, (1, self.dim))
-        bias = ops.reshape(self.bias, (1, self.dim))
-
+        weight = ops.broadcast_to(ops.reshape(self.weight, (1, self.dim)), x.shape)
+        bias = ops.broadcast_to(ops.reshape(self.bias, (1, self.dim)), x.shape)
         return x_norm * weight + bias
         ### END YOUR SOLUTION
 

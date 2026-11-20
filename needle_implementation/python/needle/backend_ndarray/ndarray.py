@@ -614,6 +614,38 @@ class NDArray:
 
 
 
+    def flip(self, axes: tuple[int, ...]) -> "NDArray":
+        """
+        Flip this ndarray along the specified axes.
+        Note: compact() before returning.
+        """
+        ### BEGIN YOUR SOLUTION
+        if isinstance(axes, int):
+            axes = (axes,)
+        axes = tuple(a % self.ndim for a in axes)
+        new_strides = list(self.strides)
+        offset = self._offset
+        for a in axes:
+            offset += (self.shape[a] - 1) * self.strides[a]
+            new_strides[a] = -self.strides[a]
+        return NDArray.make(self.shape, strides=tuple(new_strides), device=self.device,
+                            handle=self._handle, offset=offset).compact()
+        ### END YOUR SOLUTION
+
+    def pad(self, axes: tuple[tuple[int, int], ...]) -> "NDArray":
+        """
+        Pad this ndarray by zeros by the specified amount in `axes`,
+        which lists for _all_ axes the left and right padding amount, e.g.,
+        axes = ( (0, 0), (1, 1), (0, 0)) pads the middle axis with a 0 on the left and right side.
+        """
+        ### BEGIN YOUR SOLUTION
+        new_shape = tuple(s + l + r for s, (l, r) in zip(self.shape, axes))
+        out = self.device.full(new_shape, 0.0)
+        out[tuple(slice(l, l + s) for s, (l, _) in zip(self.shape, axes))] = self
+        return out
+        ### END YOUR SOLUTION
+
+
 def array(a: Any, dtype: str = "float32", device: BackendDevice | None = None) -> NDArray:
     """Convenience methods to match numpy a bit more closely."""
     dtype = "float32" if dtype is None else dtype
@@ -659,3 +691,5 @@ def sum(a: NDArray, axis: int | tuple[int] | list[int] | None = None, keepdims: 
     return a.sum(axis=axis, keepdims=keepdims)
 
 
+def flip(a: NDArray, axes: tuple[int, ...]) -> NDArray:
+    return a.flip(axes)
