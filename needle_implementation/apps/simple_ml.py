@@ -158,7 +158,14 @@ def epoch_general_cifar10(dataloader, model, loss_fn=nn.SoftmaxLoss(), opt=None)
         model.train()
     else:
         model.eval()
+    # DataLoader builds tensors on the default device (cpu_numpy); move each
+    # batch to the model's device so ops never mix backends.
+    params = model.parameters()
+    device = params[0].device if params else None
     for X, y in dataloader:
+        if device is not None and X.device != device:
+            X = ndl.Tensor(X, device=device, requires_grad=False)
+            y = ndl.Tensor(y, device=device, requires_grad=False)
         out = model(X)
         loss = loss_fn(out, y)
         if opt is not None:
