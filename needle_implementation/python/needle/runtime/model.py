@@ -109,6 +109,14 @@ class Model(ABC):
         """Per-request iteration caps for named loops. Default: those in settings."""
         return dict(request.settings.loop_limits)
 
+    def stream(self, request: Request, node: str, outputs: TensorBundle) -> Any:
+        """Optional partial result after ``node`` commits (e.g. one generated frame).
+
+        Return ``None`` (default) to emit nothing. Non-None values become
+        request-tagged ``partial`` events in the serving layer.
+        """
+        return None
+
     def postprocess(self, request: Request, outputs: TensorBundle) -> Any:
         """Turn the request's final tensors into the client-facing result."""
         return outputs

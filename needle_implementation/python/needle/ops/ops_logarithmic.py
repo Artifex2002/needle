@@ -1,3 +1,4 @@
+import numpy
 from typing import Optional, Any, Union
 from ..autograd import NDArray
 from ..autograd import Op, Tensor, Value, TensorOp
@@ -61,7 +62,8 @@ class LogSumExp(TensorOp):
             sum_Z = sum_Z.sum(axis=ax, keepdims=True)
         out = array_api.log(sum_Z) + max_Z
         out_shape = tuple(s for i, s in enumerate(Z.shape) if i not in axes)
-        return out.compact().reshape(out_shape)
+        out = out if isinstance(out, numpy.ndarray) else out.compact()
+        return out.reshape(out_shape)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad: Tensor, node: Tensor):

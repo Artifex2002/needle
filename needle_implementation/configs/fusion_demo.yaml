@@ -1,0 +1,9 @@
+# Image + text -> two encoders -> fusion (multiple inputs, branches, join)
+model: fusion_demo
+imports: [stage5_demos]
+device: cpu
+dtype: float32
+batch_limits: {image_encoder: 16, text_encoder: 16, fuse: 16}
+engine: {max_active: 16, max_pending: 64, max_retained: 64}
+scheduler: {policy: oldest}
+serving: {event_buffer: 64}

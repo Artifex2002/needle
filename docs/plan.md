@@ -8,7 +8,8 @@
 - **Verified:** `tests/runtime` (58 tests) passes on both `NEEDLE_BACKEND=np` and `nd`; `apps/stage2_graphs.py` shows all four Stage 2 patterns.
 - **Done — Stage 3** (Akshita, `beb5b15`): `Engine`, runtime-owned `RequestState` / `StateHandle`, lifecycle, bounds. See `needle_implementation/docs/stage3_engine.md` (includes next steps for everyone).
 - **Done — Stage 4** (Akshita): `Scheduler` with fair node selection, `batch_key` grouping, row/request caps, admission and refill between rounds, padding/masks, device-native concat/split, per-round traces. See `needle_implementation/docs/stage4_scheduler.md`.
-- **Not started:** Stage 5 (serving) and Stages 6–7 (DIAMOND).
+- **Done — Stage 5** (Akshita): model registry, YAML/JSON deployment config, `Server` (`submit` / `poll` / `result` / `cancel`, background mode, bounded request-tagged events incl. streamed partials), three generality demos. See `needle_implementation/docs/stage5_serving.md`.
+- **Not started:** Stages 6–7 (DIAMOND, Ashutosh); Stages 8–9 (Varun).
 
 ### Known gaps carried forward
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
@@ -154,7 +155,7 @@ Varun does not wait for DIAMOND. He builds the tooling against the existing engi
 
 **Exit:** requests on different paths and iterations batch when compatible and finish independently.
 
-### Stage 5 — Config, serving interface, generality check (Akshita)
+### Stage 5 — Config, serving interface, generality check ✅ done (Akshita)
 - Model registry and config lookup; `submit` / `poll` / `cancel`; bounded output events.
 - Config: checkpoint, device/dtype, batch limits, capacity; single-device placement.
 - Three demos: (1) image + tokens → two encoders → fusion, (2) encode → stateful iterative decoder, (3) outer loop with inner refinement.

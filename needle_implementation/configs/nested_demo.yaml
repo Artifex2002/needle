@@ -1,0 +1,6 @@
+# Outer rollout loop containing an inner refinement loop; per-request limits
+model: nested_demo
+imports: [stage5_demos]
+device: cpu
+engine: {max_active: 8}
+generation: {loop_limits: {rollout: 4, refine: 2}}

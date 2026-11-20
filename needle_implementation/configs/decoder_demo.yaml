@@ -1,0 +1,7 @@
+# Encode once -> stateful iterative decoder with early stop and streamed tokens
+model: decoder_demo
+imports: [stage5_demos]
+device: cpu
+engine: {max_active: 8}
+generation: {loop_limits: {decode: 32}}
+serving: {event_buffer: 128}

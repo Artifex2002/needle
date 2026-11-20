@@ -100,11 +100,16 @@ class Component(ABC):
                 raise NotImplementedError(f"stacking rule '{rule}' for input '{name}'")
         return out
 
-    @abstractmethod
     def forward(
         self, tensors: Mapping[str, "ndl.Tensor"], metas: Sequence[Mapping[str, Any]]
     ) -> Mapping[str, "ndl.Tensor"]:
-        """Pure tensors -> tensors on the collated batch. ``metas`` is per request."""
+        """Pure tensors -> tensors on the collated batch. ``metas`` is per request.
+
+        Implement this (stateless) or ``forward_with_state`` (stateful).
+        """
+        raise NotImplementedError(
+            f"{type(self).__name__} must implement forward() or forward_with_state()"
+        )
 
     def forward_with_state(
         self,

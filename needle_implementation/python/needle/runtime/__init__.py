@@ -24,8 +24,21 @@ from .engine import (
     Prepared, RequestStatus, Task,
 )
 from .scheduler import BatchTrace, Scheduler, SchedulerConfig
+from .registry import REGISTRY, ModelRegistry, create_model, register_model
+from .config import ConfigError, DeploymentConfig, load_config, parse_config
+from .server import OutputEvent, Server
 
 __all__ = [
+    "REGISTRY",
+    "ModelRegistry",
+    "create_model",
+    "register_model",
+    "ConfigError",
+    "DeploymentConfig",
+    "load_config",
+    "parse_config",
+    "OutputEvent",
+    "Server",
     "BatchTrace",
     "Prepared",
     "Scheduler",

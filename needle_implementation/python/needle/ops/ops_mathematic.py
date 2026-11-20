@@ -15,6 +15,32 @@ from ..backend_selection import array_api, BACKEND
 from .ops_tuple import *
 
 
+# --- backend helpers: ops work on NDArray (nd) and numpy.ndarray (np) ---------
+def _is_np(a):
+    return isinstance(a, numpy.ndarray)
+
+
+def _compact(a):
+    return a if _is_np(a) else a.compact()
+
+
+def _permute(a, axes):
+    return numpy.transpose(a, axes) if _is_np(a) else a.permute(axes)
+
+
+def _empty(shape, like):
+    return numpy.empty(shape, dtype=like.dtype) if _is_np(like) else array_api.empty(shape, device=like.device)
+
+
+def _zeros(shape, like):
+    return numpy.zeros(shape, dtype=like.dtype) if _is_np(like) else array_api.full(shape, 0.0, device=like.device)
+
+
+def _flip(a, axes):
+    return numpy.flip(a, axes).copy() if _is_np(a) else a.flip(axes)
+
+
+
 class EWiseAdd(TensorOp):
     def compute(self, a: NDArray, b: NDArray):
         return a + b
@@ -164,7 +190,7 @@ class Transpose(TensorOp):
             axes[-1], axes[-2] = axes[-2], axes[-1]
         else:
             axes[self.axes[0]], axes[self.axes[1]] = axes[self.axes[1]], axes[self.axes[0]]
-        return a.permute(tuple(axes))
+        return _permute(a, tuple(axes))
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
@@ -183,7 +209,7 @@ class Reshape(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        return array_api.reshape(a.compact(), self.shape)
+        return array_api.reshape(_compact(a), self.shape)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
@@ -202,7 +228,7 @@ class BroadcastTo(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        return array_api.broadcast_to(a, self.shape).compact()
+        return _compact(array_api.broadcast_to(a, self.shape))
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
@@ -264,15 +290,15 @@ class MatMul(TensorOp):
             return a @ b
         # batched matmul: broadcast batch dims, then multiply each matrix
         batch = tuple(numpy.broadcast_shapes(a.shape[:-2], b.shape[:-2]))
-        a = array_api.broadcast_to(a, batch + a.shape[-2:]).compact()
-        b = array_api.broadcast_to(b, batch + b.shape[-2:]).compact()
+        a = _compact(array_api.broadcast_to(a, batch + a.shape[-2:]))
+        b = _compact(array_api.broadcast_to(b, batch + b.shape[-2:]))
         m, n, p = a.shape[-2], a.shape[-1], b.shape[-1]
         nb = int(numpy.prod(batch))
         a3 = a.reshape((nb, m, n))
         b3 = b.reshape((nb, n, p))
-        out = array_api.empty((nb, m, p), device=a.device)
+        out = _empty((nb, m, p), a)
         for i in range(nb):
-            out[i, :, :] = (a3[i, :, :].compact().reshape((m, n)) @ b3[i, :, :].compact().reshape((n, p))).reshape((1, m, p))
+            out[i, :, :] = (_compact(a3[i, :, :]).reshape((m, n)) @ _compact(b3[i, :, :]).reshape((n, p))).reshape((1, m, p))
         return out.reshape(batch + (m, p))
         ### END YOUR SOLUTION
 
@@ -391,11 +417,11 @@ class Stack(TensorOp):
         shape = args[0].shape
         axis = self.axis
         new_shape = shape[:axis] + (n,) + shape[axis:]
-        out = array_api.empty(new_shape, device=args[0].device)
+        out = _empty(new_shape, args[0])
         idx = [slice(None)] * len(new_shape)
         for i, arr in enumerate(args):
             idx[axis] = slice(i, i + 1)
-            out[tuple(idx)] = arr.compact().reshape(shape[:axis] + (1,) + shape[axis:])
+            out[tuple(idx)] = _compact(arr).reshape(shape[:axis] + (1,) + shape[axis:])
         return out
         ### END YOUR SOLUTION
 
@@ -428,7 +454,7 @@ class Split(TensorTupleOp):
         outs = []
         for i in range(n):
             idx[axis] = slice(i, i + 1)
-            outs.append(A[tuple(idx)].compact().reshape(new_shape))
+            outs.append(_compact(A[tuple(idx)]).reshape(new_shape))
         return tuple(outs)
         ### END YOUR SOLUTION
 
@@ -448,7 +474,7 @@ class Flip(TensorOp):
 
     def compute(self, a):
         ### BEGIN YOUR SOLUTION
-        return a.flip(self.axes)
+        return _flip(a, self.axes)
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
@@ -472,7 +498,7 @@ class Dilate(TensorOp):
         for ax in self.axes:
             if ax < a.ndim:
                 new_shape[ax] *= self.dilation + 1
-        out = array_api.full(tuple(new_shape), 0.0, device=a.device)
+        out = _zeros(tuple(new_shape), a)
         idx = tuple(
             slice(None, None, self.dilation + 1) if ax in self.axes else slice(None)
             for ax in range(a.ndim)
@@ -502,7 +528,7 @@ class UnDilate(TensorOp):
             slice(None, None, self.dilation + 1) if ax in self.axes else slice(None)
             for ax in range(a.ndim)
         )
-        return a[idx].compact()
+        return _compact(a[idx])
         ### END YOUR SOLUTION
 
     def gradient(self, out_grad, node):
@@ -523,6 +549,13 @@ class Conv(TensorOp):
     def compute(self, A, B):
         ### BEGIN YOUR SOLUTION
         # A: N,H,W,C_in   B: K,K,C_in,C_out  (im2col via strides)
+        if _is_np(A):
+            p, st = self.padding, self.stride
+            A = numpy.pad(A, ((0, 0), (p, p), (p, p), (0, 0)))
+            K = B.shape[0]
+            win = numpy.lib.stride_tricks.sliding_window_view(A, (K, K), axis=(1, 2))[:, ::st, ::st]
+            # win: N, H_out, W_out, C_in, K, K -> contract with B (K, K, C_in, C_out)
+            return numpy.einsum("nhwcij,ijco->nhwo", win, B).astype(A.dtype)
         if self.padding > 0:
             A = A.pad(((0, 0), (self.padding, self.padding), (self.padding, self.padding), (0, 0)))
         N, H, W, C_in = A.shape

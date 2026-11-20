@@ -136,6 +136,7 @@ class Engine:
         shared_state: Optional[Dict[str, Any]] = None,
         admission: Optional[Callable[[Request], bool]] = None,
         on_event: Optional[Callable[[Event], None]] = None,
+        on_commit: Optional[Callable[[Request, str, Any], None]] = None,
     ):
         self.model = model
         self.executor = SerialExecutor(model, store)  # validates graph vs. nodes
@@ -143,6 +144,7 @@ class Engine:
         self.limits = limits or EngineLimits()
         self.admission = admission
         self.on_event = on_event
+        self.on_commit = on_commit  # (request, node, committed outputs bundle)
         self.shared_state = dict(shared_state or {})
         # declare: check the model's state declarations once, up front.
         self.state_specs = list(model.declare_state())
@@ -303,6 +305,8 @@ class Engine:
             act.attempts = 0
             committed.append(t.request_id)
             self._emit("step", t.request_id, node)
+            if self.on_commit is not None:
+                self.on_commit(act.request, node, result)
             if act.cursor.done:
                 self._complete(t.request_id)
         self._apply_cancellations()
