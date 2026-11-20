@@ -7,12 +7,12 @@
 - **Done — Stage 2** (Ashutosh, `b9dab1b`): `Graph`/`Walk`/`Sequential`/`Parallel`/`Loop`, request-local `ExecutionCursor`, `SerialExecutor`. See `docs/stage2_graphs.md`.
 - **Verified:** `tests/runtime` (58 tests) passes on both `NEEDLE_BACKEND=np` and `nd`; `apps/stage2_graphs.py` shows all four Stage 2 patterns.
 - **Done — Stage 3** (Akshita, `beb5b15`): `Engine`, runtime-owned `RequestState` / `StateHandle`, lifecycle, bounds. See `needle_implementation/docs/stage3_engine.md` (includes next steps for everyone).
-- **Not started:** Stages 4–5 (batching, serving) and Stages 6–7 (DIAMOND).
+- **Done — Stage 4** (Akshita): `Scheduler` with fair node selection, `batch_key` grouping, row/request caps, admission and refill between rounds, padding/masks, device-native concat/split, per-round traces. See `needle_implementation/docs/stage4_scheduler.md`.
+- **Not started:** Stage 5 (serving) and Stages 6–7 (DIAMOND).
 
 ### Known gaps carried forward
-- `runtime/device.py` `concat_rows` / `split_rows` round-trip through NumPy (host copies on every batched forward). Replace with a native Needle concat before Stage 9 benchmarks.
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
-- `concat_rows` note above is now part of Akshita's Stage 4; the compiled-backend import issue from the hw4 push is fixed.
+- `concat_rows` / `split_rows` are now device-native (Stage 4); the compiled-backend import issue from the hw4 push is fixed.
 
 ## Who does what
 
@@ -146,7 +146,7 @@ Varun does not wait for DIAMOND. He builds the tooling against the existing engi
 
 **Exit:** interleaved stateful requests match isolated runs; long runs stay bounded in memory.
 
-### Stage 4 — Batching and continuous scheduling (Akshita)
+### Stage 4 — Batching and continuous scheduling ✅ done (Akshita)
 - Ready queues by component and compatibility; components declare who can share a forward.
 - Collate → one batched Needle forward → split, with stable row-to-request mapping.
 - Adapters define stacking/padding/masks; batch and resource limits; fair queue selection.

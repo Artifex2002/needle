@@ -70,31 +70,95 @@ def freeze(module: Any) -> Any:
     return module
 
 
-def concat_rows(tensors: Sequence["ndl.Tensor"]) -> "ndl.Tensor":
-    """Concatenate along the batch (first) axis.
+def _const(data) -> "ndl.Tensor":
+    """Wrap backend data as a detached inference tensor without copying."""
+    return ndl.Tensor.make_const(data)
 
-    Needle has no native concat op yet, so this bridges through numpy. Stage 4
-    can swap in a native op without changing callers.
+
+def _full_index(ndim: int, axis: int, sl: slice):
+    idx = [slice(None)] * ndim
+    idx[axis] = sl
+    return tuple(idx)
+
+
+def concat_rows(tensors: Sequence["ndl.Tensor"], axis: int = 0) -> "ndl.Tensor":
+    """Concatenate along ``axis`` (default: the batch axis) on the tensors' device.
+
+    On the NDArray backend this allocates the output on the device and copies
+    each input into its slice, so batched forwards never round-trip through
+    host NumPy. On the NumPy backend it is ``np.concatenate``.
     """
     if len(tensors) == 1:
         return tensors[0]
     first = tensors[0]
-    return to_tensor(
-        np.concatenate([t.numpy() for t in tensors], axis=0),
-        device=first.device,
-        dtype=first.dtype,
-    )
+    data = [t.realize_cached_data() for t in tensors]
+    if isinstance(data[0], np.ndarray):
+        return _const(np.concatenate(data, axis=axis))
+    rest = tuple(first.shape[:axis]) + tuple(first.shape[axis + 1:])
+    for t in tensors[1:]:
+        if tuple(t.shape[:axis]) + tuple(t.shape[axis + 1:]) != rest:
+            raise ValueError(f"cannot concat shapes {[tuple(t.shape) for t in tensors]} on axis {axis}")
+    total = sum(t.shape[axis] for t in tensors)
+    shape = list(first.shape)
+    shape[axis] = total
+    out = data[0].device.empty(tuple(shape))
+    start = 0
+    for d in data:
+        n = d.shape[axis]
+        out[_full_index(len(shape), axis, slice(start, start + n))] = d
+        start += n
+    return _const(out)
 
 
-def split_rows(tensor: "ndl.Tensor", sizes: Sequence[int]) -> list:
-    """Inverse of :func:`concat_rows`: split along the first axis by ``sizes``."""
+def split_rows(tensor: "ndl.Tensor", sizes: Sequence[int], axis: int = 0) -> list:
+    """Inverse of :func:`concat_rows`: split along ``axis`` by ``sizes``, on device."""
     if len(sizes) == 1:
         return [tensor]
-    if sum(sizes) != tensor.shape[0]:
-        raise ValueError(f"row sizes {list(sizes)} do not sum to batch {tensor.shape[0]}")
-    arr = tensor.numpy()
+    if sum(sizes) != tensor.shape[axis]:
+        raise ValueError(f"row sizes {list(sizes)} do not sum to batch {tensor.shape[axis]}")
+    data = tensor.realize_cached_data()
     out, start = [], 0
     for n in sizes:
-        out.append(to_tensor(arr[start : start + n].copy(), tensor.device, tensor.dtype))
+        part = data[_full_index(len(tensor.shape), axis, slice(start, start + n))]
+        out.append(_const(part.copy() if isinstance(part, np.ndarray) else part.compact()))
         start += n
     return out
+
+
+def pad_rows(tensors: Sequence["ndl.Tensor"], axis: int = 1, value: float = 0.0):
+    """Pad each tensor along ``axis`` to the longest one, then concat rows.
+
+    Returns ``(batch, mask, lengths)`` where ``mask`` has shape
+    ``(total_rows, max_len)`` with 1 for real positions and 0 for padding.
+    """
+    lengths = [int(t.shape[axis]) for t in tensors]
+    max_len = max(lengths)
+    padded, masks = [], []
+    for t, n in zip(tensors, lengths):
+        rows = int(t.shape[0])
+        data = t.realize_cached_data()
+        mask = np.zeros((rows, max_len), dtype="float32")
+        mask[:, :n] = 1.0
+        masks.append(mask)
+        if n == max_len:
+            padded.append(t)
+            continue
+        shape = list(t.shape)
+        shape[axis] = max_len
+        if isinstance(data, np.ndarray):
+            buf = np.full(shape, value, dtype=data.dtype)
+        else:
+            buf = data.device.full(tuple(shape), value)
+        buf[_full_index(len(shape), axis, slice(0, n))] = data
+        padded.append(_const(buf))
+    mask = to_tensor(np.concatenate(masks, axis=0), tensors[0].device, tensors[0].dtype)
+    return concat_rows(padded), mask, lengths
+
+
+def unpad(tensor: "ndl.Tensor", length: int, axis: int = 1) -> "ndl.Tensor":
+    """Trim ``tensor`` back to ``length`` along ``axis`` (inverse of pad_rows)."""
+    if tensor.shape[axis] == length:
+        return tensor
+    data = tensor.realize_cached_data()
+    part = data[_full_index(len(tensor.shape), axis, slice(0, length))]
+    return _const(part.copy() if isinstance(part, np.ndarray) else part.compact())

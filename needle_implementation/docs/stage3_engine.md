@@ -83,7 +83,7 @@ When a request finishes, its state tensors, cursor (with its edge intermediates)
 
 ## Scheduler boundary (for Stage 4)
 
-`step()` is a placeholder scheduler: it runs one task at a time, round-robin across requests. Stage 4 replaces it using two calls:
+`step()` is a placeholder scheduler: it runs one task at a time, round-robin across requests. The real batching scheduler is `needle.runtime.Scheduler` (see `stage4_scheduler.md`). It uses these calls (plus `prepare` / `execute_prepared`, which split `execute` so tasks can be grouped by `batch_key` before running):
 
 - `engine.ready_tasks() -> [Task]`: every ready invocation across active requests, in admission order. `Task.node` names the component; `Task.request_id` the request.
 - `engine.execute(tasks) -> [request_id]`: runs tasks **for one node** as a single batched forward and returns the requests that committed. Group compatibility is the component's `batch_key` / `can_batch` (Stage 1).

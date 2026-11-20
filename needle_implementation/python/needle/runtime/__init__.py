@@ -21,10 +21,15 @@ from .interpreter import (
 from .state import RequestState, StateError, StateHandle
 from .engine import (
     Engine, EngineFull, EngineLimits, Event, RequestCancelled, RequestFailed,
-    RequestStatus, Task,
+    Prepared, RequestStatus, Task,
 )
+from .scheduler import BatchTrace, Scheduler, SchedulerConfig
 
 __all__ = [
+    "BatchTrace",
+    "Prepared",
+    "Scheduler",
+    "SchedulerConfig",
     "Engine",
     "EngineFull",
     "EngineLimits",

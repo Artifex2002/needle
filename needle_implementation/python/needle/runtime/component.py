@@ -11,9 +11,10 @@ from typing import Any, Dict, Hashable, List, Mapping, Optional, Sequence
 import needle as ndl
 
 from .bundle import TensorBundle
-from .device import concat_rows, inference_mode, split_rows
+from .device import concat_rows, inference_mode, pad_rows, split_rows, unpad
 
 CONCAT = "concat"  # stack requests along the existing batch axis (default)
+PAD = "pad"        # pad axis 1 to the longest request, add "<name>_mask" (rows, max_len)
 
 
 @dataclass
@@ -24,6 +25,7 @@ class ComponentInputs:
     bundle: TensorBundle
     rows: int = 1  # batch rows this request contributes to a collated forward
     batch_key: Optional[Hashable] = None  # equal non-None keys may share a forward
+    lengths: Dict[str, int] = field(default_factory=dict)  # original lengths of PAD inputs
 
 
 class Component(ABC):
@@ -31,6 +33,9 @@ class Component(ABC):
 
     #: per-input collation rule; names not listed use ``CONCAT``.
     stacking: Mapping[str, str] = {}
+    #: output name -> padded input name: trim that output's axis 1 back to each
+    #: request's original length of the input when splitting.
+    unpad_outputs: Mapping[str, str] = {}
     #: resource limit on rows per forward (None = unlimited).
     max_batch_rows: Optional[int] = None
 
@@ -49,12 +54,17 @@ class Component(ABC):
     def batch_key(self, prepared: ComponentInputs) -> Optional[Hashable]:
         """Compatibility key: requests with equal non-None keys may share a forward.
 
-        Default: same tensor names, trailing shapes and dtypes. Return ``None`` to
-        opt a request out of batching.
+        Default: same tensor names, trailing shapes and dtypes. For inputs with
+        the ``PAD`` rule, axis 1 is excluded so different lengths can batch.
+        Return ``None`` to opt a request out of batching.
         """
+        def trailing(name, t):
+            shape = tuple(t.shape[1:])
+            return shape[1:] if self.stacking.get(name) == PAD else shape
+
         return tuple(
             sorted(
-                (name, tuple(t.shape[1:]), str(t.dtype))
+                (name, trailing(name, t), str(t.dtype))
                 for name, t in prepared.bundle.tensors.items()
             )
         )
@@ -79,9 +89,15 @@ class Component(ABC):
         out = {}
         for name in names:
             rule = self.stacking.get(name, CONCAT)
-            if rule != CONCAT:
+            tensors = [g.bundle[name] for g in group]
+            if rule == CONCAT:
+                out[name] = concat_rows(tensors)
+            elif rule == PAD:
+                out[name], out[f"{name}_mask"], lengths = pad_rows(tensors, axis=1)
+                for g, n in zip(group, lengths):
+                    g.lengths[name] = n
+            else:
                 raise NotImplementedError(f"stacking rule '{rule}' for input '{name}'")
-            out[name] = concat_rows([g.bundle[name] for g in group])
         return out
 
     @abstractmethod
@@ -111,10 +127,17 @@ class Component(ABC):
         """Scatter batched outputs back to requests (same order as ``group``)."""
         sizes = [g.rows for g in group]
         per_name = {name: split_rows(t, sizes) for name, t in outputs.items()}
-        return [
-            TensorBundle({name: parts[i] for name, parts in per_name.items()})
-            for i in range(len(group))
-        ]
+        bundles = []
+        for i, g in enumerate(group):
+            tensors = {}
+            for name, parts in per_name.items():
+                part = parts[i]
+                src = self.unpad_outputs.get(name)
+                if src is not None:
+                    part = unpad(part, g.lengths[src], axis=1)
+                tensors[name] = part
+            bundles.append(TensorBundle(tensors))
+        return bundles
 
     # -- lifecycle hook ----------------------------------------------------------
     def cleanup_request(self, request_id: str) -> None:

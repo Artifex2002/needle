@@ -16,8 +16,9 @@ Each step of an active request is:
               graph cursor advance only after the forward succeeded
 
 Scheduler boundary (the Stage 4 contract): ``ready_tasks()`` lists ready work
-across all active requests and ``execute(tasks)`` runs one group of tasks for a
-single node as one batched forward. ``step()`` is a minimal serial scheduler
+across all active requests, ``prepare(tasks)`` prepares one node's tasks (each
+carries its ``batch_key``) and ``execute_prepared(group)`` runs one compatible
+group as one batched forward. ``execute(tasks)`` does both. ``step()`` is a minimal serial scheduler
 built on those two calls; Stage 4 replaces it with batching and fairness
 policies without changing the engine.
 """
@@ -82,6 +83,22 @@ class Task:
     @property
     def node(self) -> str:
         return self.token.node
+
+
+@dataclass(frozen=True, eq=False)
+class Prepared:
+    """A task whose component inputs are prepared (``inputs.batch_key`` set)."""
+
+    task: Task
+    inputs: Any  # ComponentInputs
+
+    @property
+    def batch_key(self):
+        return self.inputs.batch_key
+
+    @property
+    def rows(self) -> int:
+        return self.inputs.rows
 
 
 @dataclass(frozen=True)
@@ -210,13 +227,9 @@ class Engine:
             tasks.extend(Task(rid, tok) for tok in tokens)
         return tasks
 
-    def execute(self, tasks: Sequence[Task]) -> List[str]:
-        """Run one group of tasks (same node) as a single batched forward.
-
-        Returns the ids of requests whose step was committed. Declined
-        preparations stay ready. A forward failure leaves every request in the
-        group unchanged; each is retried up to ``max_attempts`` then failed.
-        """
+    def prepare(self, tasks: Sequence[Task]) -> List["Prepared"]:
+        """Prepare ready tasks of one node. Declined tasks are dropped (they stay
+        ready). The result carries each request's ``batch_key`` for grouping."""
         tasks = [t for t in tasks if t.request_id in self._active]
         if not tasks:
             return []
@@ -228,26 +241,43 @@ class Engine:
             if not any(t.token is r for r in self._active[t.request_id].cursor.ready()):
                 raise ValueError(f"stale task for request {t.request_id!r} node {node!r}")
         component = self.store.get(node)
-
-        # prepare
-        group, kept = [], []
+        out = []
         with inference_mode():
             for t in tasks:
                 prepared = component.prepare_inputs(t.request_id, t.token.inputs, walk=t.token.walk)
                 if prepared is None:
                     self._emit("declined", t.request_id, node)
                     continue
-                group.append(prepared)
-                kept.append(t)
+                out.append(Prepared(t, prepared))
+        return out
+
+    def execute(self, tasks: Sequence[Task]) -> List[str]:
+        """Prepare and run one group of tasks (same node) as one batched forward."""
+        return self.execute_prepared(self.prepare(tasks))
+
+    def execute_prepared(self, group: Sequence["Prepared"]) -> List[str]:
+        """Run prepared tasks of one node as a single batched forward.
+
+        Returns the ids of requests whose step was committed. A forward failure
+        leaves every request in the group unchanged; each is retried up to
+        ``max_attempts`` then failed. Row order follows ``group`` order.
+        """
+        group = [p for p in group if p.task.request_id in self._active]
         if not group:
             return []
+        nodes = {p.task.node for p in group}
+        if len(nodes) != 1:
+            raise ValueError(f"a group must target one node, got {sorted(nodes)}")
+        node = nodes.pop()
+        component = self.store.get(node)
+        kept = [p.task for p in group]
         handles = [self._active[t.request_id].state.handle(node) for t in kept]
         for t in kept:
             self._active[t.request_id].used_nodes.add(node)
 
         # forward (nothing is committed yet)
         try:
-            results = component.execute(group, states=handles)
+            results = component.execute([p.inputs for p in group], states=handles)
             if len(results) != len(group):
                 raise ValueError(f"{node!r} returned {len(results)} results for {len(group)} requests")
         except Exception as err:
