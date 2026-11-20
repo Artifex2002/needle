@@ -100,6 +100,41 @@ The scheduler also calls `engine.admit()` between steps to let arrivals in. It n
 
 `tests/runtime/test_stage3.py` covers interleaved vs. isolated equivalence, batched groups, initial state, rollback on failure (including writes staged before the failure), retry limits, declined preparation, state access rules, declaration checks, cancellation, delayed admission, bounds, and a 500-step run whose state stays bounded and detached. Deliberately breaking isolation, rollback, scratch reset or history bounds makes these tests fail.
 
+## Next steps
+
+Everyone: `git pull` first. Stage 3 changed `Component.execute` and `Model` (backward compatible) and made the compiled backend optional, so `tests/runtime` runs without `make`.
+
+### Varun: Stages 4–5
+
+1. **Check the engine boundary before building on it.** Read the "Scheduler boundary" section above. If `ready_tasks()` / `execute(tasks)` / `admit()` don't give the scheduler what it needs, raise it now; changing them later means touching Stage 3 and Stage 4 together.
+2. **Stage 4 scheduler.** Replace `Engine.step()` with a real scheduler that, each round:
+   - calls `admit()` so new arrivals get in between steps;
+   - groups `ready_tasks()` by `Task.node` and the component's `batch_key`;
+   - picks a group fairly across nodes/queues, caps it at `max_batch_rows`, and calls `execute(group)`.
+   
+   Keep the scheduler outside `engine.py` (e.g. `runtime/scheduler.py`) so the engine stays policy-free.
+3. **Native concat.** `runtime/device.py` `concat_rows` / `split_rows` copy through NumPy on every batched forward. Replace them with a Needle op before any Stage 9 timing.
+4. **Tracing.** Record queue wait, chosen node, batch membership and execution time per round (`on_event` already reports `step`, `declined`, etc.).
+5. **Stage 4 exit test.** Requests on different graph paths and loop iterations batch together when compatible and finish independently; batched results equal `step()`-driven results.
+6. **Stage 5.** Wrap the engine as the serving layer: `submit` → `Engine.submit`, `poll` → `Engine.status`, `result` → `Engine.result`, `cancel` → `Engine.cancel`; output events from `on_event`. Then the registry, config YAML and the three demos.
+
+### Ashutosh: DIAMOND (Track A in `docs/plan.md`)
+
+1. **A0 inventory and fixtures.** Pin one DIAMOND commit and Atari checkpoint, hook every module during one denoiser call and one 3-step frame, and save the inventory and fixtures.
+2. **Missing operators.** Build them with PyTorch parity tests (GroupNorm, adaptive GroupNorm, SiLU, sin/cos, concat, nearest upsampling, softmax/attention, clamp/floor, faster batched matmul). The hw4 conv, flip, pad and dilate ops are on `main`.
+3. **Map DIAMOND's runtime state onto Stage 3 now**, so Stage 7 doesn't need engine changes:
+
+   | DIAMOND value | Stage 3 mechanism |
+   |---|---|
+   | Past frames (last L) | `StateSpec(..., capacity=L)` owned by the denoiser node; read with `history_tensor`, `append` at the frame boundary |
+   | Past actions (last L) | Same, as a bounded history |
+   | Noisy frame between denoising steps | A loop `carry` edge in the graph, not state |
+   | Sigma schedule | Per-request metadata or a `lifetime="shared"` state |
+   | Per-step noise | Scratch (`lifetime="step"`) or drawn inside the component |
+
+   Updating histories only at the frame boundary matches the "commit after success" rule: the denoise loop reads them, the `CommitHistory` node appends.
+4. **First sync point.** Once one denoiser call matches the fixture, wrap it as a `Component` (stateful parts in `forward_with_state`, one `StateHandle` per batch row) and run it through `Engine` with a one-node graph. Report anything the component or state interface can't express.
+
 ## Not in this stage
 - Batching policy, fairness across queues, refill and tracing (Stage 4, Varun).
 - Serving API, registry, config (Stage 5, Varun).

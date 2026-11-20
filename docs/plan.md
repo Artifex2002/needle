@@ -6,12 +6,13 @@
 - **Done — Stage 1** (Varun, `ff0e708`): `Request`, `TensorBundle`, `Model`, `Component`, device/inference helpers, `ComponentStore`.
 - **Done — Stage 2** (Ashutosh, `b9dab1b`): `Graph`/`Walk`/`Sequential`/`Parallel`/`Loop`, request-local `ExecutionCursor`, `SerialExecutor`. See `docs/stage2_graphs.md`.
 - **Verified:** `tests/runtime` (58 tests) passes on both `NEEDLE_BACKEND=np` and `nd`; `apps/stage2_graphs.py` shows all four Stage 2 patterns.
-- **Not started:** Stages 3–5 (engine, batching, serving) and Stages 6–7 (DIAMOND).
+- **Done — Stage 3** (Akshita, `beb5b15`): `Engine`, runtime-owned `RequestState` / `StateHandle`, lifecycle, bounds. See `needle_implementation/docs/stage3_engine.md` (includes next steps for Varun and Ashutosh).
+- **Not started:** Stages 4–5 (batching, serving) and Stages 6–7 (DIAMOND).
 
 ### Known gaps carried forward
 - `runtime/device.py` `concat_rows` / `split_rows` round-trip through NumPy (host copies on every batched forward). Replace with a native Needle concat before Stage 9 benchmarks.
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
-- After pulling `96c85a3` (hw4 Needle), everyone should rerun `tests/runtime` on both backends.
+- `concat_rows` note above is now Varun's Stage 4 task; the compiled-backend import issue from the hw4 push is fixed.
 
 ## Who does what
 
@@ -140,7 +141,7 @@ Stages 1–2 already fixed `Component` (`prepare_inputs` / `batch_key` / `can_ba
 
 **Exit:** small deterministic graphs show sequential, branch/join, multi-Walk and nested-loop patterns without changing interpreter code.
 
-### Stage 3 — Engine, state ownership, request lifecycle
+### Stage 3 — Engine, state ownership, request lifecycle ✅ done (Akshita)
 - One engine dispatching components and routing outputs.
 - State categories: shared weights, persistent request state, edge intermediates, scratch.
 - Lifecycle: declare → admit → prepare → forward → commit; state advances only after success.
