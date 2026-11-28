@@ -12,7 +12,8 @@ one quantization bin). Identical-input diagnostics now isolate the numerical
 crossings: all nine raw calls pass at batches 1/2, and correcting only the
 identified crossing values in a diagnostic rerun restores every rollout state
 exactly. See [precision evidence](a3_precision.md); this is not a production fix.
-CUDA, full runtime-loop integration and real-model benchmarks remain pending.
+The full runtime loop graph and real-model harness spec are now implemented;
+see [Stage 7 evidence](stage7_runtime.md). CUDA and real-model benchmarks remain pending.
 
 | Milestone | Status | Evidence / remaining gate |
 | --- | --- | --- |
@@ -27,15 +28,15 @@ CUDA, full runtime-loop integration and real-model benchmarks remain pending.
 | A2 blocks, U-Net and Needle weight loader | Implemented for pinned config | All 235 parameters/Fourier buffer loaded; raw-output gates pass; blocks checked against independent reference precision. See [A2 report](a2_model.md). |
 | A3 one call / one frame / rollout | Sampler/rollout implemented; strict numerical gate open | Independent control oracles pass. Real-checkpoint CPU runs at batches 1/2 finish with 1/3/5 one-bin pixel differences; see [A3 report](a3_sampling.md). |
 | A4 performance groundwork | Pending | Profile actual U-Net and replace Python-loop batched matmul as justified; GPU experiments through user-run Colab. |
-| Stage 7 integrated Diamond runtime | Pending | Nested rollout/denoise loops, history ownership/edges, mixed-step sigma correctness. |
-| Stage 8 full real-model validation | Pending | Isolation, arrivals, mixed limits, stream accounting, failure/cancellation cleanup. |
+| Stage 7 integrated Diamond runtime | Implemented; initial CPU gate passed | Full nested loops, explicit history edges, row-specific sigma; real Breakout serial/scheduler results exactly match standalone at batches up to 2. |
+| Stage 8 full real-model validation | Spec implemented; broader pinned-checkpoint campaign pending | Full generic harness passes on a small real denoiser; Breakout smoke emits 5 exact frames / 13 denoiser row evaluations. |
 | Stage 9 real-model benchmarks | Pending | Same-work serial / serial-runtime / fixed-cohort / continuous comparisons, ablations and load sweeps. |
 
 ## Current validation
 
 On this Mac, all work was CPU-only. Current combined runtime/harness/Diamond
-primitive suites: **274 passed, 1 skipped** on the NumPy backend;
-**331 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
+suites: **285 passed, 1 skipped** on the NumPy backend;
+**353 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
 The CPU-only legacy convolution selection also passes 46 cases. Counts differ because NDArray parametrizes both CPU devices. Skips concern
 float64/device-specific checks. New reference exporters are isolated; implementation
 and tests load plain arrays without PyTorch. Ruff and integrity checks passed.
@@ -43,7 +44,7 @@ and tests load plain arrays without PyTorch. Ruff and integrity checks passed.
 Reports: [normalization](a1_normalization.md), [trig/concat](a1_trig_concat.md),
 [image operations](a1_image.md), [existing-operator audit](a1_existing_ops.md),
 [operator checklist](operator_audit.md), [A2 model/loader/parity](a2_model.md), [A3 sampling](a3_sampling.md), [precision diagnosis](a3_precision.md),
-[benchmark readiness](benchmark_readiness.md).
+[benchmark readiness](benchmark_readiness.md), [Stage 7 runtime](stage7_runtime.md).
 
 Reference subtleties are recorded rather than hidden: low-variance GroupNorm
 checks use float64 accuracy oracles, and one reference direct-call pixel changes
@@ -62,8 +63,9 @@ The operator work has not fixed the earlier runtime review findings:
    the runtime state path needs device-resident handling before CUDA measurement.
 4. State reads expose mutable committed tensors; the rollback/mutation contract
    needs to be explicit and tested.
-5. Before denoise/history-commit integration, choose explicit history edges or
-   declared cross-node state access; current StateHandle access is owner-only.
+DIAMOND history ownership is now resolved through explicit graph edges, without
+changing the owner-only StateHandle contract. The generic state issues above
+remain open; this adapter declares no persistent StateStore entries.
 
 The reference harness also needs its real-model measurement checks before Stage 9:
 consistent frame/evaluation accounting, device memory measurement, and timing
@@ -84,7 +86,8 @@ not establish that these follow-ups are resolved.
 
 A2 was committed as `a700e34` and pushed with all earlier local commits to
 `origin/codex/diamond-reference-pin`. A3 adds the sampler, independent control
-fixtures/tests, rollout diagnostic tool and reports. Work stays on that branch. CUDA trig/floor source is present but has not been compiled or run;
+fixtures/tests, rollout diagnostic tool and reports. Stage 7 adds the full runtime rollout graph and harness spec; all work stays
+on that branch. CUDA trig/floor source is present but has not been compiled or run;
 notify the user and provide a Colab notebook before any GPU experiment or baseline.
 
 ## Immediate next work
@@ -94,9 +97,10 @@ batch 1 has one local quantization crossing; native batch 2 and NumPy batch 1
 each have two. The first crossing also occurs between reference float32/float64;
 the additional crossings do not. All 27 identical-input raw calls pass the
 original tolerance. Keep strict pixel failures visible and expand numerical
-coverage before claiming general fidelity. Next implement Stage 7 frame/denoise
-loops with explicit history edges/ownership, then add a real DIAMOND harness
-spec and fix the benchmark accounting/timing gaps in [benchmark readiness](benchmark_readiness.md). The DIAMOND action embedding host readback
+coverage before claiming general fidelity. Stage 7 frame/denoise loops and the real DIAMOND harness spec are now
+implemented with initial CPU correctness evidence. Next expand Stage 8 on the
+pinned checkpoint and fix the benchmark accounting/timing gaps in
+[benchmark readiness](benchmark_readiness.md). The DIAMOND action embedding host readback
 is resolved by its new device-resident path; the generic legacy embedding is
-unchanged. Full loop/state integration, earlier runtime review follow-ups, native
+unchanged. Broader runtime validation, earlier review follow-ups, native
 batched-kernel performance work and CUDA/benchmark validation remain pending.

@@ -2,16 +2,18 @@
 
 No performance gain has been measured yet. The working computation is the
 Needle observation denoiser plus standalone Euler/frame-history rollout. The
-runtime has a single-call DIAMOND adapter; it does not yet schedule the complete
-DIAMOND rollout. The generic harness currently exercises a toy model.
+runtime now schedules complete observation rollouts, and a real-model harness
+spec exists. Initial serial/scheduler parity passes on the pinned Breakout
+checkpoint; full generic harness checks pass on a small real denoiser. A broader
+pinned-checkpoint Stage 8 campaign remains pending. See [Stage 7 evidence](stage7_runtime.md).
 
 ## Remaining work in execution order
 
 | Step | Deliverable and acceptance evidence |
 | --- | --- |
 | 1. Record numerical boundaries | Identical-input float32/float64 oracles, per-call raw tolerances, explicit quantization mismatches, and unchanged strict rollout failures. Initial evidence is in [precision diagnosis](a3_precision.md). Expand beyond the current synthetic Breakout inputs before claiming general numerical fidelity. |
-| 2. Full runtime DIAMOND adapter | Graph nodes initialize supplied frame noise, execute each Euler step with row-specific sigma/next_sigma, commit history after the frame and emit it. Use generic nested loop limits; declare ownership or pass history explicitly between nodes. Share loaded weights. No scheduler or resource lifecycle hidden in model code. |
-| 3. Real-model validation spec | Add a DIAMOND `ModelSpec` to the existing harness using the standalone sampler as its handwritten baseline. Validate serial/batched output, row permutations, mixed horizons/step budgets/arrivals, independent state and cancellation/failure cleanup. Demonstrate that groups actually contain multiple requests. |
+| 2. Full runtime DIAMOND adapter (implemented) | Graph nodes initialize supplied frame noise, execute each Euler step with row-specific sigma/next_sigma, commit history after the frame and emit it. Use generic nested loop limits; declare ownership or pass history explicitly between nodes. Share loaded weights. No scheduler or resource lifecycle hidden in model code. |
+| 3. Real-model validation spec (implemented; broaden checkpoint runs) | A DIAMOND `ModelSpec` is now available to the existing harness using the standalone sampler as its handwritten baseline. Validate serial/batched output, row permutations, mixed horizons/step budgets/arrivals, independent state and cancellation/failure cleanup. Demonstrate that groups actually contain multiple requests. |
 | 4. Runtime readiness | Resolve or test the scheduler starvation and state mutation/rollback follow-ups in progress.md. Remove compatible-tensor host copies in the state path before GPU timing. Verify no autograd or unbounded state/output retention over repeated request waves. |
 | 5. Measurement fixes | Count frames and denoiser calls consistently in every executor; use real device synchronization and native/device memory measurement. Validate these with known-work workloads before a timed run. |
 | 6. CPU timing and profiling | Use the same real workload and backend in all Needle modes, separating loading/warmup from steady state. Profile actual hotspots before optimizing; current matmul loops in Python are a candidate, not an established dominant cost. CPU results apply to this CPU only. |

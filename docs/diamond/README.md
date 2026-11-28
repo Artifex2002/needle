@@ -184,3 +184,6 @@ The first quantization mismatch is now isolated with identical-input precision
 oracles and a diagnostic intervention; see [precision evidence](a3_precision.md).
 For remaining runtime work and fair speed comparisons, see
 [benchmark readiness](benchmark_readiness.md).
+
+The full runtime rollout graph and real-model harness spec are now implemented.
+See [Stage 7 correctness evidence and usage](stage7_runtime.md).
