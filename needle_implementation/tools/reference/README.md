@@ -98,3 +98,9 @@ back to [-1,1]). All three saved rollout frames for that row match exactly.
 This is evidence to compare raw values before quantization and inspect quantized
 bin disagreements separately. It does not establish an acceptable Needle error
 budget or excuse errors in its operators. See manifest diagnostics for exact values.
+
+## A1 primitive oracle
+
+`export_normalization.py` exports CPU forward/backward fixtures for GroupNorm,
+DIAMOND AdaGroupNorm, and SiLU. It includes float64 accuracy oracles for low-variance
+stress cases. See `docs/diamond/a1_normalization.md` for regeneration and validation.

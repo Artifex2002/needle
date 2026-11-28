@@ -157,3 +157,9 @@ reproducible fixtures for one call, one frame, and a short rollout. Next is A1/A
 implement missing operators and blocks in Needle, checking against these arrays.
 As soon as the first Needle denoiser call matches, wrap it as a Component and
 exercise a minimal graph, preserving the early integration checkpoint in plan.md.
+
+## A1 implementation progress
+
+GroupNorm, AdaGroupNorm, and SiLU are implemented using Needle operations and
+CPU-validated against forward/backward reference fixtures. See
+[A1 validation and next operators](a1_normalization.md). A1 is not yet complete.

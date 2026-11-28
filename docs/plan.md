@@ -46,13 +46,15 @@ A0 is complete for the synthetic CPU denoiser/observation-rollout reference: pin
 
 ### A1. Operator audit and missing ops
 
+**In progress:** GroupNorm, AdaGroupNorm, and SiLU are implemented in Needle with CPU forward/backward reference checks on NumPy and compiled C++ CPU backends. See [A1 validation and remaining work](diamond/a1_normalization.md). The remaining audit rows are still pending.
+
 Starting draft based on DIAMOND's `blocks.py` / `denoiser.py` / `diffusion_sampler.py` vs. our hw4 Needle. **A0's inventory overrides this table.**
 
 | DIAMOND needs | Needle status |
 |---|---|
 | Conv 3×3, Conv 1×1, stride-2 downsample conv | ✅ exists. Weights need a layout change from PyTorch `(O,I,k,k)` to needle `(k,k,I,O)`. |
-| GroupNorm, adaptive GroupNorm (scale/shift from a linear on the conditioning vector) | ❌ build. Match the checkpoint's group size and eps. |
-| SiLU | ❌ build (`x * sigmoid(x)`) |
+| GroupNorm, adaptive GroupNorm (scale/shift from a linear on the conditioning vector) | ✅ implemented in Needle; CPU forward/backward reference checks pass. DIAMOND block integration pending. |
+| SiLU | ✅ stable Needle composition; CPU forward/backward and extreme-input checks pass. |
 | Fourier noise features (fixed random buffer → `cat(cos, sin)`) | ❌ need `sin`, `cos`, concat |
 | Action embedding over the past frames, flattened | ✅ `Embedding` |
 | Conditioning projection (Linear → SiLU → Linear) | ✅ after SiLU |
