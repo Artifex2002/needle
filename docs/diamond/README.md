@@ -176,5 +176,6 @@ The full from-scratch Needle observation denoiser, strict plain-array loader, an
 one-node runtime checkpoint are implemented. Raw CPU calls at batches 1/2 pass
 the original reference tolerance. The graph matches standalone execution exactly;
 one batch-1 quantized pixel differs from the reference by one bin. See
-[A2 results and precision methodology](a2_model.md). Next is A3 frame sampling and
-a short supplied-action/noise rollout. CUDA remains unvalidated.
+[A2 results and precision methodology](a2_model.md). A3 frame sampling and a short
+supplied-action/noise rollout are implemented with strict reference parity still
+open; see [A3 sampling evidence and next work](a3_sampling.md). CUDA remains unvalidated.

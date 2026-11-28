@@ -1,0 +1,491 @@
+{
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "purpose": "CPU control oracle; synthetic denoiser, not checkpoint parity",
+  "numpy": "1.26.0",
+  "torch": "2.4.1",
+  "cases": [
+    {
+      "name": "t4_b2",
+      "steps": 3,
+      "frames": 3
+    },
+    {
+      "name": "t1_b1",
+      "steps": 1,
+      "frames": 2
+    },
+    {
+      "name": "t2_b2",
+      "steps": 2,
+      "frames": 3
+    }
+  ],
+  "schedule_step_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "archives": {
+    "arrays.npz": {
+      "sigmas/1": {
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "d8235e46ab7d686070a62a5a6d4e82fd88fa592c273479f5ba58e5fbe452ee95"
+      },
+      "sigmas/2": {
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "f8d9f5168a9916bdf624090079e0e17cf7f0f0fa51b6c34548af79bb02f45a55"
+      },
+      "sigmas/3": {
+        "shape": [
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "983a8f20ba2a9c079274a7dc6bdf9f6f62745f1264b8f3df75f5b48a3a68fdb7"
+      },
+      "sigmas/4": {
+        "shape": [
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "8a933ca75baf7f23cf4fed837936973258e6ab4ac08793552399dd2c26db0b25"
+      },
+      "sigmas/5": {
+        "shape": [
+          6
+        ],
+        "dtype": "float32",
+        "sha256": "f8f2c084dbc0a77f5a7cd880309bf4ad6bfdff994a02466acf55fe98881322c5"
+      },
+      "sigmas/7": {
+        "shape": [
+          8
+        ],
+        "dtype": "float32",
+        "sha256": "91917b902b61779e88f4ffb069421c24287fe0f3b159c138c6ca483e8b74bb4b"
+      },
+      "t1_b1/0/actions": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "d88c86f15bbea365d658ad95a81d45367c465f7af6f7264fb077f01747ddc77d"
+      },
+      "t1_b1/0/history": {
+        "shape": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "e549461777dcf92bf13a471028dde0d7c7ee2777a9fc82b1a583eb037e417439"
+      },
+      "t1_b1/0/trajectory": {
+        "shape": [
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "30d73bb9a5c6d9e6e24ee5af4e1086c7a3e37ca2b55ab5eb77f8132e10a113d0"
+      },
+      "t1_b1/1/actions": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "t1_b1/1/history": {
+        "shape": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "05406e2e1a9c25af3fa4c9ce478f4ad036cd46d821ed841175ec52eee3a3d239"
+      },
+      "t1_b1/1/trajectory": {
+        "shape": [
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "aae98ceb0527d46f9865c26da8f0019978092a6f6b18bb1cba50d6c1cb29e80c"
+      },
+      "t1_b1/actions": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054"
+      },
+      "t1_b1/final_actions": {
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "t1_b1/final_history": {
+        "shape": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "cd1b68df5c92ffae9698c7344817154fcc4aca6a045b778abafd43efc382c09e"
+      },
+      "t1_b1/history": {
+        "shape": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "e549461777dcf92bf13a471028dde0d7c7ee2777a9fc82b1a583eb037e417439"
+      },
+      "t1_b1/next_actions": {
+        "shape": [
+          2,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "cec62291c7d5e97447562503965c17a32c0c4bdb5696725f2225aa37afc61e28"
+      },
+      "t1_b1/noises": {
+        "shape": [
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "a16eb6c904df9b1d10b7e814ba8656e82d77d06d71d5df580953933f1efc2651"
+      },
+      "t2_b2/0/actions": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "bed13b1d6f001d4805f3da5ed726e202d7c32c9e9977d89cc24ef945ea07e8b4"
+      },
+      "t2_b2/0/history": {
+        "shape": [
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "c37de9291566473cb7b64ea48226e04361c7734860b65f0eebb61d081e66ffaa"
+      },
+      "t2_b2/0/trajectory": {
+        "shape": [
+          3,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "5e5ae2827526ab0ca110b1207ca26aaa01da6a8905ec3a70562ee3d7f8ac482a"
+      },
+      "t2_b2/1/actions": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "31f5a501913f110a4d7f2c9d5f0a9bb6f03ef6ffd698051decc22ba97a90f452"
+      },
+      "t2_b2/1/history": {
+        "shape": [
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "1425f5824b4ec85bdb1a8887e0e0d6ec015755acce26279c8d3b3d20ee63122d"
+      },
+      "t2_b2/1/trajectory": {
+        "shape": [
+          3,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "2b2b189331ddc82c872e31e461098d0543531b74b7788f8592d5a62c3e9246d6"
+      },
+      "t2_b2/2/actions": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "22111bfb168ef026c79c43af3a3a89fcd43f9508de728b8e8fcf7d1c49e59d34"
+      },
+      "t2_b2/2/history": {
+        "shape": [
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "0b1ab65cb2555242f58ccd8309b9501f6cc4673b726b8a8fbe6e25d8db8e2bb0"
+      },
+      "t2_b2/2/trajectory": {
+        "shape": [
+          3,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "fc8c18afff867fefdf6528e2e7ff16b75d36bb01a626f1e5420a106c7ffeec99"
+      },
+      "t2_b2/actions": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "bed13b1d6f001d4805f3da5ed726e202d7c32c9e9977d89cc24ef945ea07e8b4"
+      },
+      "t2_b2/final_actions": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "329467dabc93639d10344e3c7ba696de1b8ff3b1d721ec91c097bcbddf6f40d1"
+      },
+      "t2_b2/final_history": {
+        "shape": [
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "e26551fc443d0ddc09a3873b2b4dc31ddc708c91bfcc94e3f31fa2b6550946cb"
+      },
+      "t2_b2/history": {
+        "shape": [
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "c37de9291566473cb7b64ea48226e04361c7734860b65f0eebb61d081e66ffaa"
+      },
+      "t2_b2/next_actions": {
+        "shape": [
+          3,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "41b74de334d95218eb6344cfdb4fa049f980f3efadedf9d4449d5680be5809aa"
+      },
+      "t2_b2/noises": {
+        "shape": [
+          3,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "1e8d5fb0e168131ac1fc1084cd00ec16ca5723a8bb7e1b359b9c80017f657b26"
+      },
+      "t4_b2/0/actions": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "8279551e352478ad31eacebd3e64a3024afff90ee283405e4c6d98586402f422"
+      },
+      "t4_b2/0/history": {
+        "shape": [
+          2,
+          4,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "ab38a14722a2a3c654ca21e46d9b6ab6c0df9173176d71686a6623b0c8a19a1f"
+      },
+      "t4_b2/0/trajectory": {
+        "shape": [
+          4,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "49ca83a22525fc082102e9eaf5fbca2478deb0b98219c362b0a1340aa624363d"
+      },
+      "t4_b2/1/actions": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "0546313679af85153bbec5cba43347dcb93d90bd032f6054374b622c08840075"
+      },
+      "t4_b2/1/history": {
+        "shape": [
+          2,
+          4,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "b85bb9a06c1aa80f78c31aeedd9985ff2b52718eb642e5e3f97bac8a4a2046b7"
+      },
+      "t4_b2/1/trajectory": {
+        "shape": [
+          4,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "1ba3ef1fdbe8f314f827a48ea48ec8d695ae049b205737a28257ab1f9d5b9d78"
+      },
+      "t4_b2/2/actions": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "d9cbec57e8e377848b2966f4a014313ba070c6bb6790d9a0892ff90149c24974"
+      },
+      "t4_b2/2/history": {
+        "shape": [
+          2,
+          4,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "5aa64bb21e1d1bb190d5c3ce3a98995246e0d959f9d28c18ef464d3fe0fd5da1"
+      },
+      "t4_b2/2/trajectory": {
+        "shape": [
+          4,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "dd63548cd8c5f5dd796d08fe04e62cbeae66d423a1f209eafc23d5ccb0424f91"
+      },
+      "t4_b2/actions": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "f3a7900bfd30a09eed073a4fa6764a4b798fe928f9b84b8c09092b6a38f2bac0"
+      },
+      "t4_b2/final_actions": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "20e33ef4abb094c1886e344c5af41d716e84fb63f2108f58f769a23236229a61"
+      },
+      "t4_b2/final_history": {
+        "shape": [
+          2,
+          4,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "fcf64b8f5ee083afa072b040ab113fc42f068fcff3e60d621631b706a87c0022"
+      },
+      "t4_b2/history": {
+        "shape": [
+          2,
+          4,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "ab38a14722a2a3c654ca21e46d9b6ab6c0df9173176d71686a6623b0c8a19a1f"
+      },
+      "t4_b2/next_actions": {
+        "shape": [
+          3,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "4b6af4535d5065b3c158535a4d9f40706ff7898dd6fb793369f0d5c88bd9a70c"
+      },
+      "t4_b2/noises": {
+        "shape": [
+          3,
+          2,
+          1,
+          2,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "f0d2830e743e644e8f2e60b21d9a4d12bb60f0297ce31e9fd759d71f8ae38f49"
+      }
+    }
+  }
+}

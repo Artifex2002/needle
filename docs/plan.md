@@ -10,7 +10,7 @@
 - **Done — Stage 4** (Akshita): `Scheduler` with fair node selection, `batch_key` grouping, row/request caps, admission and refill between rounds, padding/masks, device-native concat/split, per-round traces. See `needle_implementation/docs/stage4_scheduler.md`.
 - **Done — Stage 5** (Akshita): model registry, YAML/JSON deployment config, `Server` (`submit` / `poll` / `result` / `cancel`, background mode, bounded request-tagged events incl. streamed partials), three generality demos. See `needle_implementation/docs/stage5_serving.md`.
 - **Started — Track C tooling** (Varun): validation + benchmark harness in `needle_implementation/python/needle/harness/`, see `needle_implementation/docs/track_c_harness.md`. Runs on a DIAMOND-shaped toy model; waits on Stages 6–7 for the real one.
-- **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). The covered A1 CPU numerical audit and A2 observation-denoiser assembly/load are complete; first full raw calls pass CPU reference tolerances at batches 1/2 and the early one-node graph matches standalone. See [A2 report](diamond/a2_model.md). A3 full-frame/rollout, A4 performance work, Stage 7 loop integration, and Stages 8–9 remain pending.
+- **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). The covered A1 CPU numerical audit and A2 observation-denoiser assembly/load are complete; first full raw calls pass CPU reference tolerances at batches 1/2 and the early one-node graph matches standalone. See [A2 report](diamond/a2_model.md). A3 full-frame/rollout is implemented with strict checkpoint parity still open; see [A3 report](diamond/a3_sampling.md). A4 performance work, Stage 7 loop integration, and Stages 8–9 remain pending.
 
 ### Known gaps carried forward
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
@@ -81,7 +81,7 @@ Each new op gets forward + backward + a PyTorch parity test, written the same wa
 
 ### A3. Early go/no-go checkpoints (report to the team as each lands)
 
-**Reached:** first complete denoiser call at batches 1/2 within the original raw-output tolerance, and the early Component/SerialExecutor checkpoint. **Next:** one full Euler frame and short rollout with supplied actions/noise. Quantized boundary differences are recorded; no full-frame/rollout or performance claim yet.
+**Reached:** first complete denoiser call at batches 1/2 within the original raw-output tolerance, and the early Component/SerialExecutor checkpoint. **Implemented:** a full three-step Euler frame and short supplied-action rollout, with independent control-oracle tests. **Open:** strict checkpoint rollout parity; all three CPU runs have 1/3/5 one-bin pixel differences across the frames. See [A3 diagnostics](diamond/a3_sampling.md). No performance claim.
 
 | Checkpoint | What it proves |
 |---|---|
