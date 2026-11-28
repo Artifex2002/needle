@@ -30,6 +30,10 @@ Every stage has one owner; others review. All three tracks run **in parallel**. 
 
 ## Track A — DIAMOND in Needle (Ashutosh)
 
+Implementation rule: model/runtime code uses our own Needle and code written from scratch. External ML frameworks are restricted to separate reference validation, fixture/checkpoint export, and benchmark tooling; see [AGENTS.md](../AGENTS.md).
+
+Reference pinning (A0 item 1) is complete: see [DIAMOND reference and next steps](diamond/README.md) and [the artifact lock](diamond/reference.lock.json). Inventory, checkpoint decoding, fixtures, and numerical parity remain pending.
+
 ### A0. Pin the reference and build an inventory from the model actually running
 
 1. Pin one commit of `eloialonso/diamond` and one Atari checkpoint/config pair.
