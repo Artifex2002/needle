@@ -9,7 +9,8 @@
 - **Done — Stage 3** (Akshita, `beb5b15`): `Engine`, runtime-owned `RequestState` / `StateHandle`, lifecycle, bounds. See `needle_implementation/docs/stage3_engine.md` (includes next steps for everyone).
 - **Done — Stage 4** (Akshita): `Scheduler` with fair node selection, `batch_key` grouping, row/request caps, admission and refill between rounds, padding/masks, device-native concat/split, per-round traces. See `needle_implementation/docs/stage4_scheduler.md`.
 - **Done — Stage 5** (Akshita): model registry, YAML/JSON deployment config, `Server` (`submit` / `poll` / `result` / `cancel`, background mode, bounded request-tagged events incl. streamed partials), three generality demos. See `needle_implementation/docs/stage5_serving.md`.
-- **Not started:** Stages 6–7 (DIAMOND, Ashutosh); Stages 8–9 (Varun).
+- **Started — Track C tooling** (Varun): validation + benchmark harness in `needle_implementation/python/needle/harness/`, see `needle_implementation/docs/track_c_harness.md`. Runs on a DIAMOND-shaped toy model; waits on Stages 6–7 for the real one.
+- **Not started:** Stages 6–7 (DIAMOND, Ashutosh); Stages 8–9 on DIAMOND (Varun).
 
 ### Known gaps carried forward
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.

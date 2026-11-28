@@ -3,3 +3,7 @@ build/
 __pycache__/
 /data/
 .pytest_cache/
+
+# harness / CUDA check output
+cuda_check_out/
+bench_results/

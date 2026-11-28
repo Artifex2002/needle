@@ -341,9 +341,11 @@ class Engine:
     def cancel(self, request_id: str) -> bool:
         """Cancel a request. Pending: removed now. Active: at the next safe
         boundary (between component steps). Returns False if unknown/finished."""
-        for req in self._pending:
+        for i, req in enumerate(self._pending):
             if req.request_id == request_id:
-                self._pending.remove(req)
+                # delete by position: deque.remove() compares Requests with ==, which
+                # compares their payloads and raises for ndarray inputs
+                del self._pending[i]
                 self._finish(request_id, RequestStatus.CANCELLED, None)
                 return True
         act = self._active.get(request_id)
