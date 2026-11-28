@@ -15,6 +15,8 @@
 ### Known gaps carried forward
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
 - `concat_rows` / `split_rows` are now device-native (Stage 4); the compiled-backend import issue from the hw4 push is fixed.
+- **Open (batch failures):** in scheduler mode, one failing request can fail its whole batch. Not yet decided: accept this or isolate failures. See finding 3 in `needle_implementation/docs/track_c_harness.md`.
+- `Engine.cancel()` crash on some pending requests with ndarray inputs: fixed in `a7e2bf4`. This changed Stage 3 code (`runtime/engine.py`) and has not had a separate review.
 
 ## Who does what
 

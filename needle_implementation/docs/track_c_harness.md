@@ -78,14 +78,19 @@ records, scheduler traces), `summary.csv` and the command.
 1. **Fixed: `Engine.cancel()` crashed on a pending request** whose queue neighbours
    carry ndarray payloads (`deque.remove` compares `Request`s with `==`, which compares
    the arrays). One-line fix in `runtime/engine.py`, regression test in
-   `tests/harness/test_validation.py`.
+   `tests/harness/test_validation.py`. Landed on `main` in `a7e2bf4` without a
+   separate review of the Stage 3 change.
 2. **`SerialExecutor` cannot run stateful components** (no state store, so
    `forward_with_state` is never reachable). The serial baseline therefore uses
    `Engine.step()` with one active request. DIAMOND's frame history is stateful.
 3. **One failing request fails its whole batch** (with `max_attempts=1` every request
    in the failing forward fails). Reported by `failure_cleanup` as "collateral"; pass
-   `strict_failure_isolation=True` to make it a failure. Worth a decision from Akshita
-   (e.g. bisect-and-retry).
+   `strict_failure_isolation=True` to make it a failure. Each failed forward uses up an
+   attempt for every request in it, so raising `max_attempts` does not help batch-mates
+   that keep being batched with the bad request. **Open:** accept this or isolate
+   failures (e.g. bisect-and-retry). To reproduce, from `needle_implementation/`
+   (engine mode passes, scheduler mode fails):
+   `PYTHONPATH=python NEEDLE_BACKEND=np python -m needle.harness validate --only failure_cleanup --strict-failure-isolation`
 
 ## Verified / not verified
 
