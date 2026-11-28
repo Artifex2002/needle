@@ -206,6 +206,7 @@ EWISE_UNARY(Exp, std::exp(x))
 EWISE_UNARY(Tanh, std::tanh(x))
 EWISE_UNARY(Sin, std::sin(x))
 EWISE_UNARY(Cos, std::cos(x))
+EWISE_UNARY(Floor, std::floor(x))
 
 void Matmul(const AlignedArray& a, const AlignedArray& b, AlignedArray* out, uint32_t m, uint32_t n,
             uint32_t p) {
@@ -393,6 +394,7 @@ PYBIND11_MODULE(ndarray_backend_cpu, m) {
   m.def("ewise_tanh", EwiseTanh);
   m.def("ewise_sin", EwiseSin);
   m.def("ewise_cos", EwiseCos);
+  m.def("ewise_floor", EwiseFloor);
 
   m.def("matmul", Matmul);
   m.def("matmul_tiled", MatmulTiled);

@@ -1,0 +1,460 @@
+{
+  "schema_version": 1,
+  "purpose": "CPU image operator/reference quantization oracle",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "torch": "2.4.1",
+  "numpy": "1.26.0",
+  "python": "3.10.19 (main, Oct  9 2025, 15:25:03) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "platform": "macOS-15.2-arm64-arm-64bit",
+  "device": "cpu",
+  "seed": 20261201,
+  "cases": [
+    {
+      "name": "upsample_square_scale",
+      "op": "upsample",
+      "scales": [
+        2,
+        2
+      ],
+      "transpose_hw": false
+    },
+    {
+      "name": "upsample_unequal_scales",
+      "op": "upsample",
+      "scales": [
+        2,
+        3
+      ],
+      "transpose_hw": false
+    },
+    {
+      "name": "upsample_identity",
+      "op": "upsample",
+      "scales": [
+        1,
+        1
+      ],
+      "transpose_hw": false
+    },
+    {
+      "name": "upsample_singleton",
+      "op": "upsample",
+      "scales": [
+        3,
+        2
+      ],
+      "transpose_hw": false
+    },
+    {
+      "name": "upsample_transposed",
+      "op": "upsample",
+      "scales": [
+        2,
+        2
+      ],
+      "transpose_hw": true
+    },
+    {
+      "name": "clamp_symmetric",
+      "op": "clamp",
+      "lower": -1,
+      "upper": 1
+    },
+    {
+      "name": "clamp_asymmetric",
+      "op": "clamp",
+      "lower": -1.5,
+      "upper": 0.2
+    },
+    {
+      "name": "clamp_equal",
+      "op": "clamp",
+      "lower": 0,
+      "upper": 0
+    },
+    {
+      "name": "floor_signed",
+      "op": "floor"
+    },
+    {
+      "name": "quantize_boundaries",
+      "op": "quantize"
+    },
+    {
+      "name": "quantize_random",
+      "op": "quantize"
+    }
+  ],
+  "exporter_sha256": "5a38cfff7f677277e5ffe991e0bef7417dd7995320b9a7d597607c7fb796d6aa",
+  "archives": {
+    "arrays.npz": {
+      "clamp_asymmetric/upstream": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "3e66fa7349a41b0d85f3150744b0894b61a23d1fe4a0def37422ef7f48dca75b"
+      },
+      "clamp_asymmetric/x": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "1c079876e042988a3bfeefce302d06d13c3d1e0ec4390077b1bbde2f751b5f82"
+      },
+      "clamp_asymmetric/x_grad": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "e46144b828820b4a69bf547935f967914f445f73c1ec9403fc2e2827707bc878"
+      },
+      "clamp_asymmetric/y": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "a6165d9417bd7a508a3f9e8701b40fb937e273ac78c9fee9d27e7aa52edde970"
+      },
+      "clamp_equal/upstream": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "de3ca20ab980ae1f89143bfa2afeb988f57cd12a69062f905cfeb4e7277ac92b"
+      },
+      "clamp_equal/x": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "1c079876e042988a3bfeefce302d06d13c3d1e0ec4390077b1bbde2f751b5f82"
+      },
+      "clamp_equal/x_grad": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "ecf5769a7083c710b6716951afb538e98147fe1ed910f6404bcc0cb25ae232d0"
+      },
+      "clamp_equal/y": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
+      },
+      "clamp_symmetric/upstream": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "da47128244c18902180b5a4a5748d60f952e962c79d75a6dc789edae21148d82"
+      },
+      "clamp_symmetric/x": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "1c079876e042988a3bfeefce302d06d13c3d1e0ec4390077b1bbde2f751b5f82"
+      },
+      "clamp_symmetric/x_grad": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "e66779e071cfd5f299085807f2af434f85d627aaf4fb2f3bcf502fe2c8e3a3b4"
+      },
+      "clamp_symmetric/y": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "507f2bf78495b1139404e434e72b943f94c3a3c437b379c58ffad5244b0e17f4"
+      },
+      "floor_signed/upstream": {
+        "shape": [
+          10
+        ],
+        "dtype": "float32",
+        "sha256": "dee94c7398dc1e403043db79f6a8e42e2a939f074155ba8d2e2b739780054978"
+      },
+      "floor_signed/x": {
+        "shape": [
+          10
+        ],
+        "dtype": "float32",
+        "sha256": "30cee014ac872ca744fe8deed841a4785b60a0274599cda6a2dfbb2760ed43da"
+      },
+      "floor_signed/x_grad": {
+        "shape": [
+          10
+        ],
+        "dtype": "float32",
+        "sha256": "2c34ce1df23b838c5abf2a7f6437cca3d3067ed509ff25f11df6b11b582b51eb"
+      },
+      "floor_signed/y": {
+        "shape": [
+          10
+        ],
+        "dtype": "float32",
+        "sha256": "39d94d6d6f63c62df0543c31eaccf45802749c3ac80a9f05ea18be56d79817cc"
+      },
+      "quantize_boundaries/codes": {
+        "shape": [
+          1030
+        ],
+        "dtype": "uint8",
+        "sha256": "717251b6b74b0ddbd7142fe139c775cf42e6ce761e91a17b7798404811983402"
+      },
+      "quantize_boundaries/x": {
+        "shape": [
+          1030
+        ],
+        "dtype": "float32",
+        "sha256": "084cd53605df3e93732ef7090459cf99bb6c27714d006008b158fbb458b7f4e1"
+      },
+      "quantize_boundaries/y": {
+        "shape": [
+          1030
+        ],
+        "dtype": "float32",
+        "sha256": "80b374432fa0f44672688a09f3f22e1781fc804858f5b096e125247995423f57"
+      },
+      "quantize_random/codes": {
+        "shape": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "dtype": "uint8",
+        "sha256": "6a7c59432450b9f47a5cafd99ec3d47c37dcb8672915e8989ade3d175d8a7882"
+      },
+      "quantize_random/x": {
+        "shape": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "e7a25f3b462a3d4e72c74c9ccabcbf0c5f8470a923c7fd7ad611d0ec86e4bd17"
+      },
+      "quantize_random/y": {
+        "shape": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "758c48c9908c24b11d27b1eb3ddf7466f729e087bd7c49c9a3dc83a5b8f322c5"
+      },
+      "upsample_identity/upstream": {
+        "shape": [
+          2,
+          1,
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "be07d05e46bb2ac9ee885df3b54b0ad994332572db6353481d40c24993f8af28"
+      },
+      "upsample_identity/x": {
+        "shape": [
+          2,
+          1,
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "23e0071d552da9c0042a2ee95e6522d54b3e10a8ecef28e1e0e448beebcea842"
+      },
+      "upsample_identity/x_grad": {
+        "shape": [
+          2,
+          1,
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "be07d05e46bb2ac9ee885df3b54b0ad994332572db6353481d40c24993f8af28"
+      },
+      "upsample_identity/y": {
+        "shape": [
+          2,
+          1,
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "23e0071d552da9c0042a2ee95e6522d54b3e10a8ecef28e1e0e448beebcea842"
+      },
+      "upsample_singleton/upstream": {
+        "shape": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "2d3a0bfd525eb726b6e58818fb687e820abee9b21dd0f418fde405fb6442901f"
+      },
+      "upsample_singleton/x": {
+        "shape": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "fd07451f3fa1fa4e6b83a85e095c88ca9582f4cd7c4caca7b573f44ec044ee44"
+      },
+      "upsample_singleton/x_grad": {
+        "shape": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "e983a998d7315beba5b0a2e446465a60990e68dd94f4ca8ad8cbeb2f250f748d"
+      },
+      "upsample_singleton/y": {
+        "shape": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "289d15a446290e93fd246b0e5f574aee6d1b533573115ae7f20a78c64da124cb"
+      },
+      "upsample_square_scale/upstream": {
+        "shape": [
+          2,
+          3,
+          4,
+          10
+        ],
+        "dtype": "float32",
+        "sha256": "eeb12e66d91d092ef5acd8e437cb71a6c593ee4eeac02049a6143d4e63965eb3"
+      },
+      "upsample_square_scale/x": {
+        "shape": [
+          2,
+          3,
+          2,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "29175a2199b79796c893e685982aa3d0aec25e7a840d70161eef9aa45fddb4c6"
+      },
+      "upsample_square_scale/x_grad": {
+        "shape": [
+          2,
+          3,
+          2,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "036cbfbe769cd2abeb9c56226340b3367227637bfd888f9792c1578245ff5a13"
+      },
+      "upsample_square_scale/y": {
+        "shape": [
+          2,
+          3,
+          4,
+          10
+        ],
+        "dtype": "float32",
+        "sha256": "74820ba110574c77d7c9cd8da6e2705713a85075c5d45f32c882dc8f83d0596d"
+      },
+      "upsample_transposed/upstream": {
+        "shape": [
+          2,
+          3,
+          10,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "4ff5631b2c03a64cb119597345797f57f160e358720cb8079fad30501585084b"
+      },
+      "upsample_transposed/x": {
+        "shape": [
+          2,
+          3,
+          2,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "53219d09c7d587a24af9b734be7f01349ac056c64a8f12c782d17ea70de2348a"
+      },
+      "upsample_transposed/x_grad": {
+        "shape": [
+          2,
+          3,
+          2,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "f2d433560f27d7c63394c73971fb1c83fae07387f845b76b1f655a4d0252b765"
+      },
+      "upsample_transposed/y": {
+        "shape": [
+          2,
+          3,
+          10,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "1251cdf7724738124ae1b5538a98b0c86ed973872ac4d2738c9634a580e0ff34"
+      },
+      "upsample_unequal_scales/upstream": {
+        "shape": [
+          1,
+          2,
+          6,
+          6
+        ],
+        "dtype": "float32",
+        "sha256": "3ca05f79b5b04818767d43b9b391246994b7488fb2dde6e2cef2f1fba74a8a9c"
+      },
+      "upsample_unequal_scales/x": {
+        "shape": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "cda27fcadac61a91dc3e303b3c15d4c067051e4e0a52228743edd670c8e1d444"
+      },
+      "upsample_unequal_scales/x_grad": {
+        "shape": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "dtype": "float32",
+        "sha256": "7b47b04a0fd656009a70d1bfe66123f6cb37151ffc07b326e040b521fd60c434"
+      },
+      "upsample_unequal_scales/y": {
+        "shape": [
+          1,
+          2,
+          6,
+          6
+        ],
+        "dtype": "float32",
+        "sha256": "f7881012e05f38331deaf9bde203098cc0bc14df1e275b00bf19b7496f8d406a"
+      }
+    }
+  },
+  "files_sha256": {}
+}

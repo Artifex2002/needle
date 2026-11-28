@@ -123,3 +123,7 @@ def ewise_sin(a, out):
 
 def ewise_cos(a, out):
     out.array[:] = np.cos(a.array)
+
+
+def ewise_floor(a, out):
+    out.array[:] = np.floor(a.array)

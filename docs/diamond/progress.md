@@ -1,0 +1,86 @@
+# M* on Needle + DIAMOND: progress
+
+## Current position
+
+A0 is complete for the CPU reference. A1's normalization/activation, trig/concat,
+and image-operator batches are implemented and CPU-tested. The next gate is validating existing operators
+in DIAMOND's shapes, then assembling the actual Needle denoiser. There is no
+full Needle DIAMOND numerical parity, CUDA validation, or real-model serving
+performance result yet.
+
+| Milestone | Status | Evidence / remaining gate |
+| --- | --- | --- |
+| Sync local Needle with GitHub | Complete | Fast-forwarded clean main to a7e2bf4; subsequent work is on codex/diamond-reference-pin. |
+| Graph/runtime foundations, Stages 1-5 | Existing implementation, CPU regression-tested | Graph/Walk interpreter, lifecycle/state, scheduler, local serving and demos run through the current tests; review follow-ups below remain open. |
+| A0 reference pin | Complete | Immutable DIAMOND commit, Breakout checkpoint/config revision, checksums, precision/preprocessing/sampler conventions. |
+| A0 inventory and fixtures | Complete for synthetic CPU reference | Strict checkpoint load, weights/layout mapping, module and tensor-op inventory; 709 arrays reproducible across two fresh processes. |
+| A1 GroupNorm/AdaGroupNorm/SiLU | Implemented and CPU-validated | Outputs and input/parameter/conditioning gradients, numeric stress cases, finite differences. |
+| A1 sin/cos/concat/splits | Implemented and CPU-validated | Outputs, first/second derivatives, unequal splits and saved-checkpoint Fourier calculation. |
+| A1 nearest upsample/clamp/floor/quantization | Implemented and CPU-validated | Exact output/reference equality, gradients where defined, all uint8 bins and boundary cases. |
+| A1 existing-operator audit | Pending | Verify actual DIAMOND convolution, embedding, linear, attention, layouts and EDM arithmetic. |
+| A2 blocks, U-Net and Needle weight loader | Pending | Assemble from our own code, load exported arrays, compare per-block outputs. |
+| A3 one call / one frame / rollout | Pending for Needle | Same actions/noise as the reference; batch sizes 1 and 2; wrap first matching call as a Component immediately. |
+| A4 performance groundwork | Pending | Profile actual U-Net and replace Python-loop batched matmul as justified; GPU experiments through user-run Colab. |
+| Stage 7 integrated Diamond runtime | Pending | Nested rollout/denoise loops, history ownership/edges, mixed-step sigma correctness. |
+| Stage 8 full real-model validation | Pending | Isolation, arrivals, mixed limits, stream accounting, failure/cancellation cleanup. |
+| Stage 9 real-model benchmarks | Pending | Same-work serial / serial-runtime / fixed-cohort / continuous comparisons, ablations and load sweeps. |
+
+## Current validation
+
+On this Mac, all work was CPU-only. Current combined runtime/harness/Diamond
+primitive suites: **215 passed, 1 skipped** on the NumPy backend;
+**253 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
+Counts differ because NDArray parametrizes both CPU devices. Skips concern
+float64/device-specific checks. New reference exporters are isolated; implementation
+and tests load plain arrays without PyTorch. Ruff and integrity checks passed.
+
+Reports: [normalization](a1_normalization.md), [trig/concat](a1_trig_concat.md),
+[image operations](a1_image.md), [operator checklist](operator_audit.md).
+
+Reference subtleties are recorded rather than hidden: low-variance GroupNorm
+checks use float64 accuracy oracles, and one reference direct-call pixel changes
+quantized bin across batch sizes despite only about 5.6e-6 raw-output difference.
+Synthetic reference fixtures do not measure rollout quality or Atari preprocessing.
+
+## Runtime review follow-ups still open
+
+The operator work has not fixed the earlier runtime review findings:
+
+1. The default oldest-node scheduler can repeatedly select a declined queue and
+   starve executable work.
+2. max_retained is an admission threshold rather than a strict retained-result
+   bound when already-active requests finish.
+3. Existing state validation can call Tensor.numpy even for compatible tensors;
+   the runtime state path needs device-resident handling before CUDA measurement.
+4. State reads expose mutable committed tensors; the rollback/mutation contract
+   needs to be explicit and tested.
+5. Before denoise/history-commit integration, choose explicit history edges or
+   declared cross-node state access; current StateHandle access is owner-only.
+
+The reference harness also needs its real-model measurement checks before Stage 9:
+consistent frame/evaluation accounting, device memory measurement, and timing
+that does not add an output-to-host copy after every component. Batch-failure
+isolation remains a documented policy question. Passing current CPU tests does
+not establish that these follow-ups are resolved.
+
+## Local commits and working state
+
+| Commit | Scope |
+| --- | --- |
+| addaa36 | Pin DIAMOND Breakout reference and implementation boundaries. |
+| c22b2ae | Reproducible CPU reference exporter, inventory, weights and fixtures. |
+| 5ac5485 | Needle GroupNorm, adaptive GroupNorm and stable SiLU. |
+| ad22308 | Differentiable trigonometry, native CPU support and concatenation. |
+
+The image-operator work described here is currently uncommitted. No changes have
+been pushed. CUDA trig/floor source is present but has not been compiled or run;
+notify the user and provide a Colab notebook before any GPU experiment or baseline.
+
+## Immediate next work
+
+Build reference cases for DIAMOND's 1x1/3x3/stride-2 convolutions, action embedding
+and flattening, attention reshape/QKV ordering and softmax, and EDM coefficients.
+Run forward/backward checks against plain arrays on both CPU backends, fixing
+only demonstrated discrepancies. Then implement the conditional residual and
+attention blocks, Fourier module, U-Net, and checkpoint-array loader. The first
+complete matching denoiser call is the next integration checkpoint.

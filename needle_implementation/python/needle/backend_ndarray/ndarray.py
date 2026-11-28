@@ -536,6 +536,11 @@ class NDArray:
         self.device.ewise_cos(self.compact()._handle, out._handle)
         return out
 
+    def floor(self) -> "NDArray":
+        out = NDArray.make(self.shape, device=self.device)
+        self.device.ewise_floor(self.compact()._handle, out._handle)
+        return out
+
     ### Matrix multiplication
     def __matmul__(self, other: "NDArray") -> "NDArray":
         """Matrix multplication of two arrays.  This requires that both arrays
@@ -707,6 +712,10 @@ def sin(a: NDArray) -> NDArray:
 
 def cos(a: NDArray) -> NDArray:
     return a.cos()
+
+
+def floor(a: NDArray) -> NDArray:
+    return a.floor()
 
 
 def sum(a: NDArray, axis: int | tuple[int] | list[int] | None = None, keepdims: bool = False) -> NDArray:

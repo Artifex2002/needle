@@ -1,0 +1,36 @@
+{
+  "step": "A1 upsample/clamp/floor/quantization subset",
+  "reference_cases": 11,
+  "reference_arrays": 42,
+  "reference": "isolated torch 2.4.1; quantization invokes original pinned DIAMOND wrapper",
+  "numpy_regression_tests": {
+    "passed": 215,
+    "skipped": 1
+  },
+  "ndarray_regression_tests": {
+    "passed": 253,
+    "skipped": 7,
+    "devices": [
+      "cpu_numpy",
+      "compiled C++ cpu"
+    ]
+  },
+  "exact_quantization_codes_and_normalized_outputs": true,
+  "upsample_and_clamp_backward_validated": true,
+  "quantization_detaches": true,
+  "ruff_new_code": "passed",
+  "fixture_integrity": "passed",
+  "cuda_floor_source_added": true,
+  "cuda_compiled": false,
+  "cuda_executed": false,
+  "full_needle_denoiser_parity": false,
+  "sources_sha256": {
+    "needle_implementation/python/needle/ops/ops_image.py": "1909d3896d573816acd6d334fe5da20099a694bbd384429530366058c27fb594",
+    "needle_implementation/python/needle/backend_ndarray/ndarray.py": "09f3b42e2d9de16431d2ba21796a3e001a08899b38a25f18f9cf287e85b67905",
+    "needle_implementation/python/needle/backend_ndarray/ndarray_backend_numpy.py": "7fe913d6d3776b3208f15af5b425d3beae18b85c75f478c641c7b39600066cf7",
+    "needle_implementation/src/ndarray_backend_cpu.cc": "888b0e8e4ee0456c6716730fa49211e0e445046eab83e5c7b5e304c3b12ea2d3",
+    "needle_implementation/src/ndarray_backend_cuda.cu": "5b79a4c49436dfd5593fb2a61ed4ac88aeadc214727aeb844049d55006db8f73",
+    "needle_implementation/tests/diamond/test_image_ops.py": "7db6c5d8b18b72e539ff8a72fbdd8d9922d46f92e2e27392ff14e632f31355e1",
+    "needle_implementation/tools/reference/export_image_ops.py": "5a38cfff7f677277e5ffe991e0bef7417dd7995320b9a7d597607c7fb796d6aa"
+  }
+}

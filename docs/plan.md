@@ -46,7 +46,7 @@ A0 is complete for the synthetic CPU denoiser/observation-rollout reference: pin
 
 ### A1. Operator audit and missing ops
 
-**In progress:** GroupNorm, AdaGroupNorm, SiLU, sin/cos, and differentiable concatenation are implemented in Needle with CPU forward/backward reference checks on NumPy and compiled C++ CPU backends. See [normalization validation](diamond/a1_normalization.md) and [trig/concat validation](diamond/a1_trig_concat.md). Nearest upsampling, quantization, and remaining model-specific audits are still pending. CUDA is unvalidated.
+**In progress:** Completed CPU primitive batches: GroupNorm/AdaGroupNorm, SiLU, sin/cos, differentiable concat, nearest upsample, clamp/floor/uint8-grid quantization. See [normalization](diamond/a1_normalization.md), [trig/concat](diamond/a1_trig_concat.md), [image-op validation](diamond/a1_image.md), and [overall progress](diamond/progress.md). Existing convolution/embedding/attention/EDM audits remain pending. CUDA is unvalidated.
 
 Starting draft based on DIAMOND's `blocks.py` / `denoiser.py` / `diffusion_sampler.py` vs. our hw4 Needle. **A0's inventory overrides this table.**
 
@@ -59,10 +59,10 @@ Starting draft based on DIAMOND's `blocks.py` / `denoiser.py` / `diffusion_sampl
 | Action embedding over the past frames, flattened | ✅ `Embedding` |
 | Conditioning projection (Linear → SiLU → Linear) | ✅ after SiLU |
 | Concat along channels (frame stacking, U-Net skips) | ✅ differentiable `ops.concatenate`; CPU variable-size forward/backward checks pass. |
-| Nearest-neighbor 2× upsampling | ❌ build (backward = sum-pool) |
+| Nearest-neighbor 2× upsampling | ✅ Needle integer nearest upsample; CPU forward/backward and second derivatives verified. |
 | Self-attention (always present in the U-Net middle blocks) | ❌ needs softmax and a real batched matmul. The current batched matmul loops in Python. |
 | EDM scalings `c_in`, `c_skip`, `c_out`, `c_noise = log(σ)/4` | ✅ scalar tensor math |
-| Clamp → uint8 round trip (×255, truncate, ÷255) | ❌ need `clamp`, `floor`. This round trip changes the following steps, so it must be reproduced exactly. |
+| Clamp → uint8 round trip (×255, truncate, ÷255) | ✅ clamp/floor and detached float32 quantization implemented; CPU codes and outputs match original wrapper at bin boundaries. |
 | Karras sigma schedule, Euler update (churn = 0) | ✅ NumPy + tensor math |
 
 Each new op gets forward + backward + a PyTorch parity test, written the same way as the hw4 tests.

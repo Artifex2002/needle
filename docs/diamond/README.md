@@ -160,8 +160,10 @@ exercise a minimal graph, preserving the early integration checkpoint in plan.md
 
 ## A1 implementation progress
 
-GroupNorm, AdaGroupNorm, SiLU, sin/cos, and differentiable concatenation are
-implemented and CPU-validated against forward/backward reference fixtures. See
+Completed CPU-validated primitive batches:
+GroupNorm/AdaGroupNorm, SiLU, sin/cos, concat/splits, nearest upsampling,
+clamp/floor, and detached float32 uint8-grid quantization. See
 [normalization validation](a1_normalization.md) and
-[trig/concat validation](a1_trig_concat.md). Next: nearest upsampling and
-quantization. A1 is not yet complete; CUDA remains unvalidated.
+[trig/concat validation](a1_trig_concat.md), [image operations](a1_image.md),
+and [overall progress](progress.md). Next: existing convolution, embedding,
+attention and EDM arithmetic audits. A1 is not yet complete; CUDA is unvalidated.

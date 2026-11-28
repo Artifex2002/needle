@@ -108,3 +108,7 @@ stress cases. See `docs/diamond/a1_normalization.md` for regeneration and valida
 `export_trig_concat.py` exports sin/cos, variable-size concatenation, and actual
 DIAMOND Fourier-buffer output/input-gradient oracles. See
 `docs/diamond/a1_trig_concat.md` for CPU validation and regeneration commands.
+
+`export_image_ops.py` exports integer nearest upsample, clamp/floor, and original
+DIAMOND quantization fixtures, including uint8-bin boundaries. See
+`docs/diamond/a1_image.md` and `docs/diamond/progress.md` for current validation.
