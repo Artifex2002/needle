@@ -28,7 +28,7 @@ def test_fusion_batches_requests_with_different_token_counts():
 def test_decoder_requests_stop_early_and_independently():
     report = validate(decoder_spec(), CFG, only=["mixed_limits_independent", "streamed_outputs_match"])
     assert report.passed, report.format()
-    assert "skipped" not in report.results[0].detail
+    assert not report.results[0].skipped
 
 
 def test_stage5_demos_run_through_every_baseline():

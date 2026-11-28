@@ -30,8 +30,8 @@ instead of slept, so runs are fast but busy time is real.
 
 Metrics: latency p50/p95 (arrival -> finish, includes admission wait), admission
 wait, time to first output (first streamed partial, else completion), requests/s,
-outputs/s, evals/s (committed request-steps), batch size and occupancy, queue wait,
-scheduling overhead (busy time not spent inside component forwards), peak memory.
+outputs/s (frames/tokens), evals/s (request-steps on the spec's eval_nodes), batch size and occupancy, queue wait,
+scheduling overhead (busy time not spent inside component forwards), Python peak memory.
 """
 import json
 import os
@@ -117,8 +117,12 @@ def sync_device(device: str, bundles=()):
 class Instrument:
     """Counts and times every component forward (collate + forward + split)."""
 
-    def __init__(self, store, nodes, device: str):
+    def __init__(self, store, nodes, device: str, eval_nodes=None):
         self.device = device
+        unknown = set(eval_nodes or ()) - set(nodes)
+        if unknown:
+            raise ValueError(f"eval_nodes not in the model: {sorted(unknown)}")
+        self.eval_nodes = frozenset(nodes if eval_nodes is None else eval_nodes)
         self.hook: Optional[Callable[[str, Any, Any], None]] = None
         self.reset()
         for node in nodes:
@@ -128,7 +132,8 @@ class Instrument:
     def reset(self):
         self.forwards = 0
         self.rows = 0
-        self.requests = 0
+        self.evals = 0           # request-steps on eval nodes
+        self.eval_forwards = 0   # batched forwards of eval nodes
         self.max_group = 0
         self.time = 0.0
 
@@ -140,7 +145,9 @@ class Instrument:
             self.time += time.perf_counter() - t0
             self.forwards += 1
             self.rows += sum(g.rows for g in group)
-            self.requests += len(group)
+            if node in self.eval_nodes:
+                self.evals += len(group)
+                self.eval_forwards += 1
             self.max_group = max(self.max_group, len(group))
             if self.hook is not None:
                 self.hook(node, group, out)
@@ -173,7 +180,8 @@ class RunResult:
     forward_rows: Optional[int]
     forward_time: Optional[float]
     evals: Optional[int]
-    outputs: int
+    eval_forwards: Optional[int]
+    outputs: Optional[int]
     traces: List[Dict[str, Any]]
     max_active: Optional[int]
     max_batch: Optional[int] = None
@@ -190,7 +198,7 @@ class Executor:
         self.clock = Clock(cfg.virtual_idle)
         self.records: Dict[str, RequestRecord] = {}
         self.results: Dict[str, Any] = {}
-        self.outputs = 0
+        self.emitted: Dict[str, int] = {}
         self.instr: Optional[Instrument] = None
 
     # lifecycle: prepare() builds the model once; run() may be called repeatedly
@@ -198,7 +206,7 @@ class Executor:
         raise NotImplementedError
 
     def reset_metrics(self):
-        self.records, self.results, self.outputs = {}, {}, 0
+        self.records, self.results, self.emitted = {}, {}, {}
         if self.instr is not None:
             self.instr.reset()
 
@@ -213,6 +221,7 @@ class Executor:
         self._loop(workload)
         sync_device(self.spec.device)
         wall = self.clock.now()
+        outputs = self._count_outputs()
         for rid, rec in self.records.items():
             if rec.finished is None:
                 rec.status = "unfinished"
@@ -224,9 +233,15 @@ class Executor:
             forwards=self.instr.forwards if self.instr else None,
             forward_rows=self.instr.rows if self.instr else None,
             forward_time=self.instr.time if self.instr else None,
-            evals=self.instr.requests if self.instr else None,
-            outputs=self.outputs, traces=self._traces(), max_active=self._capacity(),
+            evals=self.instr.evals if self.instr else None,
+            eval_forwards=self.instr.eval_forwards if self.instr else None,
+            outputs=outputs, traces=self._traces(), max_active=self._capacity(),
             max_batch=self.instr.max_group if self.instr else None)
+
+    def _count_outputs(self) -> Optional[int]:
+        """Output units produced: streamed partials (frames/tokens), or one per completed
+        request that streams nothing. ``None`` if this executor cannot observe them."""
+        return None
 
     def _traces(self) -> List[Dict[str, Any]]:
         return []
@@ -251,7 +266,6 @@ class Handwritten(Executor):
             sync_device(self.spec.device)
             rec.first_output = rec.finished = self.clock.now()  # no partial outputs: first == last
             rec.status = "completed"
-            self.outputs += 1
 
 
 class _Batched(Executor):
@@ -273,7 +287,8 @@ class _Batched(Executor):
             scheduler=SchedulerConfig(max_batch_requests=self.batch_cap(), trace_limit=1_000_000),
             on_event=self._on_event, on_commit=self._on_commit)
         self.model = self.stack.model
-        self.instr = Instrument(self.stack.engine.store, self.model.nodes, self.spec.device)
+        self.instr = Instrument(self.stack.engine.store, self.model.nodes, self.spec.device,
+                                self.spec.eval_nodes)
         self.open: set = set()
 
     def reset_metrics(self):
@@ -297,10 +312,14 @@ class _Batched(Executor):
 
     def _on_commit(self, request, node, bundle):
         if self.model.stream(request, node, bundle) is not None:
-            self.outputs += 1
+            self.emitted[request.request_id] = self.emitted.get(request.request_id, 0) + 1
             rec = self.records.get(request.request_id)
             if rec is not None and rec.first_output is None:
                 rec.first_output = self.clock.now()
+
+    def _count_outputs(self) -> int:
+        return sum(self.emitted.get(rid, 0) or (rec.status == "completed")
+                   for rid, rec in self.records.items())
 
     def _submit(self, arrival) -> bool:
         if self.stack.try_submit(arrival.request) is None:
@@ -431,6 +450,30 @@ def pct(values: Sequence[float], q: float) -> Optional[float]:
     return float(np.percentile(values, q)) if len(values) else None
 
 
+def _rate(count: Optional[int], wall: float) -> Optional[float]:
+    return count / wall if count is not None and wall > 0 else None
+
+
+def _same_work_counts(runs: Sequence["BenchRun"]):
+    """The handwritten baseline has no graph to instrument. It runs the same requests as
+    the runtime executors (the agreement gate checks the results), so it takes their
+    output and evaluation counts. Without a fully completed runtime run they stay unknown."""
+    source = next((r for r in runs if r.executor != "handwritten"
+                   and all(s["completed"] == s["requests"] for s in r.repeats)), None)
+    if source is None:
+        return
+    for run in runs:
+        if run.executor != "handwritten" or not run.agree:
+            continue
+        for s in run.repeats:
+            if s["completed"] != s["requests"]:
+                continue
+            for key in ("outputs", "evals"):
+                s[key] = source.repeats[0][key]
+                s[f"{key}_per_s"] = _rate(s[key], s["wall_s"])
+        run.summary = median_summary(run.repeats)
+
+
 def summarize(run: RunResult) -> Dict[str, Any]:
     recs = run.records
     done = [r for r in recs if r.status == "completed"]
@@ -445,14 +488,14 @@ def summarize(run: RunResult) -> Dict[str, Any]:
         "unfinished": sum(r.status in ("pending", "unfinished") for r in recs),
         "wall_s": run.wall, "busy_s": busy, "idle_s": run.idle,
         "requests_per_s": len(done) / run.wall if run.wall > 0 else None,
-        "outputs": run.outputs, "outputs_per_s": run.outputs / run.wall if run.wall > 0 else None,
-        "evals": run.evals, "evals_per_s": run.evals / run.wall if run.evals is not None and run.wall > 0 else None,
+        "outputs": run.outputs, "outputs_per_s": _rate(run.outputs, run.wall),
+        "evals": run.evals, "evals_per_s": _rate(run.evals, run.wall),
         "latency_p50_s": pct(lat, 50), "latency_p95_s": pct(lat, 95),
         "latency_mean_s": float(np.mean(lat)) if lat else None,
         "admission_wait_p50_s": pct(wait, 50), "admission_wait_p95_s": pct(wait, 95),
         "ttfo_p50_s": pct(ttfo, 50), "ttfo_p95_s": pct(ttfo, 95),
         "forwards": run.forwards,
-        "mean_batch_size": (run.evals / run.forwards) if run.forwards else None,
+        "mean_batch_size": (run.evals / run.eval_forwards) if run.eval_forwards else None,
         "batch_occupancy": ((run.forward_rows / run.forwards) / run.max_active)
         if run.forwards and run.max_active else None,
         "queue_wait_mean_s": float(np.mean(waits)) if waits else None,
@@ -460,7 +503,8 @@ def summarize(run: RunResult) -> Dict[str, Any]:
         "forward_time_s": run.forward_time,
         "scheduling_overhead_frac": (1.0 - run.forward_time / busy) if run.forward_time is not None else None,
         "max_batch_size": run.max_batch,
-        "peak_memory_mb": run.peak_memory_bytes / 2**20 if run.peak_memory_bytes is not None else None,
+        # tracemalloc sees Python allocations only, not native (C++) or device tensor memory
+        "python_peak_memory_mb": run.peak_memory_bytes / 2**20 if run.peak_memory_bytes is not None else None,
     }
     return out
 
@@ -568,7 +612,7 @@ def run_benchmark(spec: ModelSpec, workloads: Sequence[Workload], cfg: Optional[
             summaries = [summarize(r) for r in reps]
             if cfg.memory:
                 for s in summaries:
-                    s["peak_memory_mb"] = first.peak_memory_bytes / 2**20
+                    s["python_peak_memory_mb"] = first.peak_memory_bytes / 2**20
             wl_runs.append(BenchRun(
                 workload=wl.describe(), executor=n, summary=median_summary(summaries), repeats=summaries,
                 records=[asdict(r) for r in first.records], traces=first.traces))
@@ -587,6 +631,7 @@ def run_benchmark(spec: ModelSpec, workloads: Sequence[Workload], cfg: Optional[
                     br.agree, br.mismatch = False, msg
                     mismatches.append(f"{wl.name}/{br.executor} vs {baseline}: {msg}")
                     break
+        _same_work_counts(wl_runs)
         runs.extend(wl_runs)
 
     report = BenchReport(environment(), {**asdict(cfg), "executors": names}, spec.name, runs)

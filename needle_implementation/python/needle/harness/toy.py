@@ -134,4 +134,5 @@ def toy_spec(dim: int = 8, device: str = "cpu", requires_grad: bool = False) -> 
         horizon_loop="rollout",
         budget_loop="denoise",
         device=device,
+        eval_nodes=("denoise_step",),
     )

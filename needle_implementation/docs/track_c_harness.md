@@ -34,9 +34,15 @@ and runs in `engine` (Stage 3, serial) and `scheduler` (Stage 4, batching) mode.
 | `no_autograd_history` | no committed output or state tensor has an autograd graph; none alive afterwards |
 | `bounded_memory` | queues within limits, state within the declared bound, no tensors outlive the run (baseline taken after weights load) |
 
+A check that exercises nothing is reported as **SKIP**, not PASS (no loop limits to
+vary, no streamed outputs, no reference, or no request arriving while others were
+active, which a one-step model cannot do under batching). Skips do not fail the gate,
+so read the skip list before treating a run as full coverage.
+
 The three Stage 5 demos are wrapped as specs (`harness/stage5.py`: `fusion`,
 `decoder`, `nested`, each with a NumPy reference), so "Stage 5 demos still pass" is
-part of the same gate; all three pass every check.
+part of the same gate; none fails a check (`fusion` skips the loop-limit and
+streaming checks).
 
 Negative tests plant bugs (batch-coupled component, state kept on the component,
 `requires_grad` weights, hoarded tensors, dropped stream frames, wrong reference) and assert the matching
@@ -62,11 +68,18 @@ Stage 9 ablations (`--ablations`), each removing one feature from `continuous`:
 forward), `continuous_same_step` (only requests at the same loop iteration batch, i.e.
 no mixed-step batching). All still must produce identical results.
 
+Counting: outputs are streamed partials (frames/tokens), or one per completed request
+that streams nothing. Evaluations are request-steps on `ModelSpec.eval_nodes` (the
+denoiser only, for the toy and DIAMOND specs; every node if unset), and mean batch
+size uses the same nodes. `handwritten` has no graph to instrument, so it takes both
+counts from a runtime executor that completed the same requests (blank if none ran).
+
 Metrics: latency p50/p95 (arrival to finish, includes admission wait), admission
 wait, time to first output (first streamed partial; completion if the executor has
 no partials), requests/s, outputs/s, evals/s (committed request-steps), mean batch
 size, occupancy (mean rows per forward / capacity), queue wait (scheduler traces),
-scheduling overhead (busy time not inside component forwards), optional peak memory.
+scheduling overhead (busy time not inside component forwards), optional peak memory
+(`python_peak_memory_mb`: Python allocations only, not native or device tensors).
 Warmup requests are run and discarded; CUDA work is synced before clocks are read;
 `--real-idle` sleeps through arrival gaps instead of skipping them. A run raises
 `BenchmarkMismatch` if any executor's results differ from `serial_graph`.
@@ -98,7 +111,15 @@ records, scheduler traces), `summary.csv` and the command.
   (compiled CPU backend; build with `make`, which needs `pybind11`; PyYAML is
   needed by the Stage 5 tests; the repo venv now has both).
 - **CUDA is not verified.** `tools/cuda_check.py` is written but has never run on a GPU.
-- Waiting on teammates: the DIAMOND runs (Stage 8 gate and Stage 9 benchmarks need
-  Stages 6-7), and Akshita's call on batch-failure isolation.
+- DIAMOND (`harness/diamond.py`, Stages 6-7): with a **small shape and random weights**
+  on compiled CPU, all 18 validation checks pass with exact matching, and all six
+  executors agree and report the expected frame and denoiser counts. This is not a
+  pinned-checkpoint campaign or a performance result.
+- **Before any CUDA timing:** `bench.sync_device` copies an output to the host after
+  every component, which distorts timings. It needs a real backend synchronize call.
+  Device/native memory is not measured. Other open items are listed in
+  `docs/diamond/benchmark_readiness.md` (repo root).
+- Still open: a broader real-checkpoint Stage 8 run, and the decision on batch-failure
+  isolation.
 - The toy model is tiny, so Python scheduling overhead dominates (about two thirds of
   busy time). Treat toy numbers as a tooling check, not as batching results.

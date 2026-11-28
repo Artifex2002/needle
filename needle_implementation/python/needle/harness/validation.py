@@ -55,6 +55,14 @@ def fail(message: str):
     raise ValidationFailure(message)
 
 
+class CheckSkipped(Exception):
+    """A check did not exercise what it is meant to test. Reported as SKIP, never PASS."""
+
+
+def skip(message: str):
+    raise CheckSkipped(message)
+
+
 # ----------------------------------------------------------------------- config
 @dataclass
 class ValidationConfig:
@@ -79,6 +87,7 @@ class CheckResult:
     detail: str = ""
     seconds: float = 0.0
     error: Optional[str] = None
+    skipped: bool = False    # nothing was tested; ``passed`` stays True so it does not fail the gate
 
 
 @dataclass
@@ -93,12 +102,18 @@ class Report:
     def failures(self) -> List[CheckResult]:
         return [r for r in self.results if not r.passed]
 
+    def skips(self) -> List[CheckResult]:
+        return [r for r in self.results if r.skipped]
+
     def format(self) -> str:
         width = max((len(r.name) for r in self.results), default=10)
-        lines = [f"validation of '{self.spec}': "
-                 f"{sum(r.passed for r in self.results)}/{len(self.results)} checks passed"]
+        ran = [r for r in self.results if not r.skipped]
+        summary = f"{sum(r.passed for r in ran)}/{len(ran)} checks passed"
+        if self.skips():
+            summary += f", {len(self.skips())} skipped (not tested)"
+        lines = [f"validation of '{self.spec}': {summary}"]
         for r in self.results:
-            mark = "PASS" if r.passed else "FAIL"
+            mark = "SKIP" if r.skipped else "PASS" if r.passed else "FAIL"
             lines.append(f"  [{mark}] {r.name:<{width}}  {r.detail}  ({r.seconds:.2f}s)")
             if r.error:
                 lines.extend("         " + ln for ln in r.error.rstrip().splitlines()[-6:])
@@ -246,15 +261,18 @@ def check_staggered_arrivals(ctx: Context, mode: str) -> str:
     got = stack.finished([r.request_id for r in ctx.requests])
     ctx.compare(got, f"{mode} staggered")
     assert_clean(stack, mode)
+    if not midrun:
+        skip("no request joined while others were active, so mid-run arrival was not tested "
+             "(results still equal isolated)")
     return f"{midrun} requests joined while others were active; all equal isolated"
 
 
 def check_mixed_limits_independent(ctx: Context, mode: str) -> str:
     if mode != "scheduler":
-        return "skipped (needs the scheduler)"
+        skip("needs the scheduler")
     limits = {tuple(sorted(r.settings.loop_limits.items())) for r in ctx.requests}
     if len(limits) < 2:
-        return "skipped (spec has no loop limits to vary)"
+        skip("spec has no loop limits to vary")
     stack = ctx.new_stack(mode)
     for r in ctx.requests:
         stack.submit(r)
@@ -273,8 +291,12 @@ def check_cancellation_cleanup(ctx: Context, mode: str) -> str:
     ids = [r.request_id for r in ctx.requests]
     for r in ctx.requests:
         stack.submit(r)
+    # advance a few rounds so some requests are mid-run, but stop once half have finished:
+    # short (e.g. one-step) models would otherwise complete before anything is cancelled
     for _ in range(3):
         stack.step()
+        if 2 * stack.engine.stats()["retained"] >= len(ids):
+            break
     targets = {ids[0], ids[len(ids) // 2], ids[-1]}
     cancelled_now = {rid for rid in targets if stack.engine.cancel(rid)}
     got = drain(stack, ids, ctx.cfg.max_rounds)
@@ -368,7 +390,7 @@ def isolated_streams(spec: ModelSpec, requests) -> Dict[str, list]:
 def check_streamed_outputs_match(ctx: Context, mode: str) -> str:
     want = ctx.streams
     if not want:
-        return "skipped (model streams no partial outputs)"
+        skip("model streams no partial outputs")
     model = ctx.spec.model_factory()
     log, hook = stream_collector(model)
     stack = ctx.new_stack(mode, model=model, on_commit=hook)
@@ -504,7 +526,7 @@ def _choice(ctx: Context, index: int) -> Dict[str, int]:
 
 def check_matches_reference(ctx: Context, mode: str) -> str:
     if ctx.spec.reference is None:
-        return "skipped (spec has no handwritten reference)"
+        skip("spec has no handwritten reference")
     for r in ctx.requests:
         want = ctx.spec.reference(r)
         diff = difference(ctx.reference[r.request_id], want, ctx.spec.rtol, ctx.spec.atol, r.request_id)
@@ -553,6 +575,8 @@ def validate(spec: ModelSpec, config: Optional[ValidationConfig] = None,
             try:
                 detail = fn(ctx, "scheduler" if mode == "once" else mode)
                 result = CheckResult(label, True, detail)
+            except CheckSkipped as note:
+                result = CheckResult(label, True, str(note), skipped=True)
             except ValidationFailure as err:
                 result = CheckResult(label, False, str(err))
             except Exception as err:  # a crash inside the runtime is also a failed check

@@ -2,6 +2,7 @@
 import json
 import os
 
+import numpy as np
 import pytest
 
 from needle.harness import toy_spec
@@ -82,14 +83,21 @@ def test_batching_shows_up_in_the_counters(report):
     assert 0 < cont["batch_occupancy"] <= 1
     assert cont["queue_wait_mean_s"] is not None and serial["queue_wait_mean_s"] is None
     assert 0 <= cont["scheduling_overhead_frac"] < 1
-    assert report.get("equal", "handwritten").summary["evals"] is None
+    assert report.get("equal", "handwritten").summary["evals"] == serial["evals"]
 
 
-def test_mixed_horizons_let_continuous_beat_fixed_cohort_on_waiting(report):
-    # cohorts wait for their slowest member and for a full cohort; continuous refills as slots free
-    cont = report.get("mixed_horizons", "continuous").summary
-    coh = report.get("mixed_horizons", "fixed_cohort").summary
-    assert cont["latency_p95_s"] < coh["latency_p95_s"]
+def test_continuous_refill_needs_fewer_rounds_than_fixed_cohorts():
+    # cohorts wait for their slowest member before admitting anyone; continuous refills as
+    # slots free. Counted in scheduler rounds, not seconds: a wall-clock latency comparison
+    # on millisecond runs fails when the machine is busy.
+    wl = mixed_horizons(SPEC, 16, [1, 2, 6], gap=0.0, seed=2)  # everything arrives at t=0
+    rep = run_benchmark(SPEC, [wl], BenchConfig(
+        executors=["fixed_cohort", "continuous"], max_active=4, warmup=0))
+    runs = {r.executor: r for r in rep.runs}
+    rounds = {name: len({t["round"] for t in r.traces}) for name, r in runs.items()}
+    active = {name: np.mean([t["active"] for t in r.traces]) for name, r in runs.items()}
+    assert rounds["continuous"] < rounds["fixed_cohort"], rounds
+    assert active["continuous"] > active["fixed_cohort"], active   # slots stay filled
 
 
 def test_table_and_saved_files(report, tmp_path):
@@ -133,9 +141,32 @@ def test_unknown_executor_and_missing_reference():
     assert "handwritten" not in {r.executor for r in rep.runs}
 
 
+def test_work_is_counted_the_same_in_every_executor(report):
+    """toy_spec: 3 frames x 3 denoise steps by default; only denoise_step is an evaluation."""
+    for executor in EXECUTORS:
+        s = report.get("equal", executor).summary
+        assert (s["outputs"], s["evals"]) == (8 * 3, 8 * 3 * 3), executor
+    for run in report.runs:
+        if run.workload["name"] == "mixed_budgets":
+            assert run.summary["outputs"] == 8 * 3, run.executor
+
+
+def test_handwritten_alone_does_not_invent_counts():
+    rep = run_benchmark(SPEC, [equal(SPEC, 3)], BenchConfig(warmup=0, executors=["handwritten"]))
+    s = rep.runs[0].summary
+    assert s["outputs"] is None and s["evals"] is None and s["completed"] == 3
+
+
+def test_unknown_eval_node_is_rejected():
+    spec = toy_spec()
+    spec.eval_nodes = ("nope",)
+    with pytest.raises(ValueError, match="eval_nodes"):
+        run_benchmark(spec, [equal(spec, 2)], BenchConfig(warmup=0, executors=["continuous"]))
+
+
 def test_memory_pass_reports_peak():
     rep = run_benchmark(SPEC, [equal(SPEC, 4)], BenchConfig(warmup=0, memory=True, executors=["continuous"]))
-    assert rep.runs[0].summary["peak_memory_mb"] > 0
+    assert rep.runs[0].summary["python_peak_memory_mb"] > 0
 
 
 def test_real_idle_waits_for_arrivals():

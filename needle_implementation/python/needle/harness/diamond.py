@@ -59,4 +59,5 @@ def diamond_spec(module, *, max_frames=16, max_denoise_steps=8, default_frames=3
         model_factory=lambda: DiamondRolloutModel(module, max_frames=max_frames,
             max_denoise_steps=max_denoise_steps, sampler=sampler),
         make_request=make_request, default_loop_limits={'rollout': default_frames, 'denoise': sampler.num_steps_denoising},
-        reference=handwritten, horizon_loop='rollout', budget_loop='denoise', device=str(device), rtol=0, atol=0)
+        reference=handwritten, horizon_loop='rollout', budget_loop='denoise', device=str(device), rtol=0, atol=0,
+        eval_nodes=('denoise_step',))

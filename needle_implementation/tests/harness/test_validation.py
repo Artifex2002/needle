@@ -4,10 +4,11 @@ import pytest
 
 import needle as ndl
 from needle import ops
-from needle.harness import ValidationConfig, difference, toy_spec, validate
+from needle.harness import ModelSpec, ValidationConfig, difference, toy_spec, validate
 from needle.harness.toy import Commit, Denoise, ToyRollout, toy_request
 from needle.runtime import (
-    Engine, EngineLimits, GenerationSettings, InputPart, Request, RequestCancelled, to_tensor,
+    Component, Engine, EngineLimits, GenerationSettings, Graph, GraphNode, InputPart, Model,
+    ModelConfig, Request, RequestCancelled, TensorBundle, Walk, WalkStep, to_tensor,
 )
 
 FAST = ValidationConfig(n_requests=10, memory_waves=5)
@@ -177,3 +178,58 @@ def test_catches_dropped_streamed_outputs():
     report = validate(spec, FAST, only=["streamed_outputs_match"])
     assert names(report), report.format()
     assert "dropped or duplicated" in report.failures()[0].detail or "differs" in report.failures()[0].detail
+
+
+# --------------------------------------------- untested must not look like passed
+class _OneShotNode(Component):
+    def forward(self, tensors, metas):
+        return {"y": tensors["x"] * 2}
+
+
+class OneShot(Model):
+    """Finishes in one component call: no loops, no streams, nothing left mid-run."""
+
+    def __init__(self):
+        super().__init__(ModelConfig("one_shot"))
+
+    @property
+    def nodes(self):
+        return ("double",)
+
+    def declare_graph(self):
+        return Graph([Walk("run", GraphNode("double", ("x",), ("y",)), {"y": "y"})])
+
+    def create_component(self, node, device, dtype):
+        return _OneShotNode()
+
+    def process_input(self, request):
+        value = np.full((1, 2), request.input("x").payload, dtype="float32")
+        return TensorBundle({"x": ndl.Tensor(value, requires_grad=False)})
+
+    def select_walks(self, request):
+        return [WalkStep("run")]
+
+    def postprocess(self, request, outputs):
+        return outputs["y"]
+
+
+def one_shot_spec():
+    return ModelSpec("one_shot", OneShot, lambda i, limits: Request(
+        "one_shot", {"x": InputPart("number", float(i))}, request_id=f"one-{i}"))
+
+
+def test_checks_that_exercise_nothing_are_reported_as_skipped():
+    report = validate(one_shot_spec(), ValidationConfig(n_requests=8))
+    assert report.passed, report.format()
+    assert {r.name for r in report.skips()} == {
+        "matches_reference", "mixed_limits_independent[scheduler]",
+        "staggered_arrivals[scheduler]", "streamed_outputs_match[engine]",
+        "streamed_outputs_match[scheduler]"}
+    text = report.format()
+    assert "[SKIP]" in text and "skipped (not tested)" in text
+    assert f"{len(report.results) - 5}/{len(report.results) - 5} checks passed" in text
+
+
+def test_one_step_models_still_get_cancellation_tested():
+    report = validate(one_shot_spec(), ValidationConfig(n_requests=8), only=["cancellation_cleanup"])
+    assert report.passed and not report.skips(), report.format()

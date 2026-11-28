@@ -7,7 +7,7 @@ compute the same answer by hand) lives here, so rerunning the harness on
 DIAMOND means writing one new spec and no harness code.
 """
 from dataclasses import dataclass, field
-from typing import Any, Callable, Mapping, Optional
+from typing import Any, Callable, Mapping, Optional, Sequence
 
 from needle.runtime import Model, Request
 
@@ -30,6 +30,9 @@ class ModelSpec:
     ``budget_loop``        (denoise / refinement) loops; the workload generators
                            vary these.
     ``device``             Needle device name, used for sync handling.
+    ``eval_nodes``         graph nodes whose runs count as model evaluations in
+                           benchmarks (e.g. only the denoiser, not bookkeeping
+                           nodes). ``None`` counts every node.
     """
 
     name: str
@@ -42,6 +45,7 @@ class ModelSpec:
     device: str = "cpu"
     rtol: float = 1e-5
     atol: float = 1e-6
+    eval_nodes: Optional[Sequence[str]] = None
 
     def request(self, index: int, loop_limits: Optional[Mapping[str, int]] = None) -> Request:
         limits = {**self.default_loop_limits, **(loop_limits or {})}
