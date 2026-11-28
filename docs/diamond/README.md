@@ -190,3 +190,5 @@ See [Stage 7 correctness evidence and usage](stage7_runtime.md).
 
 The pinned-checkpoint Stage 8 CPU campaign now passes all 18 checks on both
 backends; see [validation results and limitations](stage8_validation.md).
+
+CPU benchmark accounting and timing now use the [schema 2 measurement contract](benchmark_measurement.md).

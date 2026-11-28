@@ -82,14 +82,18 @@ def test_batching_shows_up_in_the_counters(report):
     assert 0 < cont["batch_occupancy"] <= 1
     assert cont["queue_wait_mean_s"] is not None and serial["queue_wait_mean_s"] is None
     assert 0 <= cont["scheduling_overhead_frac"] < 1
-    assert report.get("equal", "handwritten").summary["evals"] is None
+    assert report.get("equal", "handwritten").summary["evals"] == serial["evals"]
 
 
-def test_mixed_horizons_let_continuous_beat_fixed_cohort_on_waiting(report):
+def test_continuous_refills_before_slowest_cohort_member_finishes():
     # cohorts wait for their slowest member and for a full cohort; continuous refills as slots free
-    cont = report.get("mixed_horizons", "continuous").summary
-    coh = report.get("mixed_horizons", "fixed_cohort").summary
-    assert cont["latency_p95_s"] < coh["latency_p95_s"]
+    workload = mixed_horizons(SPEC, 8, [1, 6], gap=0, seed=2)
+    report = run_benchmark(SPEC, [workload], BenchConfig(
+        executors=["fixed_cohort", "continuous"], max_active=4, warmup=0))
+    cont_records = {r['index']: r for r in report.get('mixed_horizons', 'continuous').records}
+    cohort_records = {r['index']: r for r in report.get('mixed_horizons', 'fixed_cohort').records}
+    assert cont_records[4]['admitted'] < max(cont_records[i]['finished'] for i in range(4))
+    assert cohort_records[4]['admitted'] >= max(cohort_records[i]['finished'] for i in range(4))
 
 
 def test_table_and_saved_files(report, tmp_path):
@@ -109,16 +113,16 @@ def test_table_and_saved_files(report, tmp_path):
 # -------------------------------------------------------- the agreement gate
 def test_disagreeing_executors_raise():
     spec = toy_spec()
-    good = spec.reference
-    spec.reference = lambda r: [v + 0.5 for v in good(r)]  # a wrong "handwritten" baseline
+    good = spec.reference_with_stream
+    spec.reference_with_stream = lambda r, emit, evaluated: [v + 0.5 for v in good(r, emit, evaluated)]  # a wrong "handwritten" baseline
     with pytest.raises(BenchmarkMismatch, match="handwritten"):
         run_benchmark(spec, [equal(spec, 4)], BenchConfig(warmup=0))
 
 
 def test_disagreement_can_be_reported_instead_of_raised():
     spec = toy_spec()
-    good = spec.reference
-    spec.reference = lambda r: [v + 0.5 for v in good(r)]
+    good = spec.reference_with_stream
+    spec.reference_with_stream = lambda r, emit, evaluated: [v + 0.5 for v in good(r, emit, evaluated)]
     rep = run_benchmark(spec, [equal(spec, 4)], BenchConfig(warmup=0, check_results=False))
     assert [r.agree for r in rep.runs if r.executor == "handwritten"] == [False]
     assert all(r.agree for r in rep.runs if r.executor != "handwritten")
@@ -135,7 +139,7 @@ def test_unknown_executor_and_missing_reference():
 
 def test_memory_pass_reports_peak():
     rep = run_benchmark(SPEC, [equal(SPEC, 4)], BenchConfig(warmup=0, memory=True, executors=["continuous"]))
-    assert rep.runs[0].summary["peak_memory_mb"] > 0
+    assert rep.runs[0].summary["peak_python_memory_mb"] > 0
 
 
 def test_real_idle_waits_for_arrivals():
@@ -169,3 +173,67 @@ def test_same_step_ablation_only_batches_equal_iterations():
         rep = run_benchmark(SPEC, [wl], BenchConfig(**{**cfg.__dict__, "executors": [name]}))
         mixed = [t for t in rep.runs[0].traces if len({tuple(map(tuple, it)) for it in t["iterations"]}) > 1]
         assert bool(mixed) == expect_mixed, name
+
+
+def test_explicit_frame_and_denoiser_units_and_every_repeat(report):
+    for run in report.runs:
+        assert len(run.repetition_records) == 2
+        for summary in run.repeats:
+            assert summary['work_counts_match']
+            assert summary['outputs'] == summary['expected_outputs']
+            assert summary['evals'] == summary['expected_evals']
+            assert summary['peak_native_memory_mb'] is None
+            assert summary['peak_device_memory_mb'] is None
+    assert report.meta['output_unit'] == 'frames'
+    assert report.meta['evaluation_unit'] == 'denoiser_rows'
+    assert report.meta['execution_order'][0]['executors'] == list(EXECUTORS)
+    assert report.meta['execution_order'][1]['executors'] == list(reversed(EXECUTORS))
+    handwritten = report.get('equal', 'handwritten')
+    assert all(record['first_output'] < record['finished'] for record in handwritten.records)
+
+
+def test_later_repeat_disagreement_is_not_hidden():
+    spec = toy_spec()
+    good = spec.reference_with_stream
+    calls = 0
+    def changing(request, emit, evaluated):
+        nonlocal calls
+        calls += 1
+        result = good(request, emit, evaluated)
+        return [v+1 for v in result] if calls == 2 else result
+    spec.reference_with_stream = changing
+    with pytest.raises(BenchmarkMismatch, match='repeat 2'):
+        run_benchmark(spec, [equal(spec, 1)], BenchConfig(
+            executors=['handwritten', 'serial_graph'], warmup=0, repeats=2))
+
+
+def test_correct_answers_with_missing_work_events_are_rejected():
+    spec = toy_spec()
+    good = spec.reference_with_stream
+    spec.reference_with_stream = lambda r, emit, evaluated: good(r, lambda value: None, lambda rows: None)
+    with pytest.raises(BenchmarkMismatch, match='work counts differ'):
+        run_benchmark(spec, [equal(spec, 1)], BenchConfig(warmup=0))
+
+
+def test_cuda_timing_is_rejected_before_execution():
+    spec = toy_spec()
+    spec.device = 'cuda'
+    spec.model_factory = lambda: pytest.fail('must reject before model loading')
+    with pytest.raises(NotImplementedError, match='native synchronization'):
+        run_benchmark(spec, [equal(spec, 1)], BenchConfig(warmup=0))
+
+
+def test_nonfinite_results_cannot_agree():
+    import numpy as np
+    from needle.harness.compare import difference
+    for value in (np.nan, np.inf, -np.inf):
+        assert difference([value], [value]) is not None
+
+
+def test_occupancy_uses_batch_cap_independently_of_active_capacity():
+    report = run_benchmark(SPEC, [equal(SPEC, 4)], BenchConfig(
+        executors=['continuous'], max_active=4, max_batch_requests=2, warmup=0))
+    summary = report.runs[0].summary
+    assert summary['mean_batch_requests'] == 2
+    assert summary['batch_request_capacity'] == 2
+    assert summary['batch_occupancy'] == 1

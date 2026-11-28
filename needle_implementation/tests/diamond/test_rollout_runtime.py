@@ -165,3 +165,21 @@ def test_real_model_harness_spec(module):
         loop_limit_choices={'rollout': [1, 2], 'denoise': [1, 2, 3]}, memory_waves=2, memory_wave_size=3)
     report = validate(spec, cfg)
     assert report.passed, report.format()
+
+
+def test_benchmark_counts_real_denoiser_work_and_streams_first_frame(module):
+    from needle.harness.bench import BenchConfig, run_benchmark
+    from needle.harness.diamond import diamond_spec
+    from needle.harness.workloads import equal
+    spec = diamond_spec(module, max_frames=3, max_denoise_steps=3, default_frames=2)
+    report = run_benchmark(spec, [equal(spec, 2)], BenchConfig(max_active=2, warmup=0, repeats=2))
+    for run in report.runs:
+        assert run.agree
+        for summary in run.repeats:
+            assert summary['outputs'] == 4
+            assert summary['evals'] == 12
+            assert summary['work_counts_match']
+    serial = report.get('equal', 'serial_graph').summary
+    assert serial['forwards'] == 20
+    assert serial['eval_forwards'] == 12
+    assert all(r['first_output'] < r['finished'] for r in report.get('equal', 'handwritten').records)

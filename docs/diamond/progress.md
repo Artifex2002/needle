@@ -32,13 +32,13 @@ benchmarks remain pending.
 | A4 performance groundwork | Pending | Profile actual U-Net and replace Python-loop batched matmul as justified; GPU experiments through user-run Colab. |
 | Stage 7 integrated Diamond runtime | Implemented; initial CPU gate passed | Full nested loops, explicit history edges, row-specific sigma; real Breakout serial/scheduler results exactly match standalone at batches up to 2. |
 | Stage 8 real-model CPU validation | Covered CPU gate passed; broader hardware/data coverage open | Pinned Breakout passes all 18 checks on native and NumPy CPU, including order, arrivals, mixed limits, cleanup, streams and repeated waves; see [Stage 8 evidence](stage8_validation.md). |
-| Stage 9 real-model benchmarks | Pending | Same-work serial / serial-runtime / fixed-cohort / continuous comparisons, ablations and load sweeps. |
+| Stage 9 real-model benchmarks | CPU measurement contract implemented; pilot next | Consistent frames/denoiser work, streaming first-frame timing and every-repeat correctness gates; see [measurement contract](benchmark_measurement.md). Ablations/load sweeps/CUDA remain pending. |
 
 ## Current validation
 
 On this Mac, all work was CPU-only. Current combined runtime/harness/Diamond
-suites: **285 passed, 1 skipped** on the NumPy backend;
-**353 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
+suites: **292 passed, 1 skipped** on the NumPy backend;
+**361 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
 The CPU-only legacy convolution selection also passes 46 cases. Counts differ because NDArray parametrizes both CPU devices. Skips concern
 float64/device-specific checks. New reference exporters are isolated; implementation
 and tests load plain arrays without PyTorch. Ruff and integrity checks passed.
@@ -101,8 +101,9 @@ the additional crossings do not. All 27 identical-input raw calls pass the
 original tolerance. Keep strict pixel failures visible and expand numerical
 coverage before claiming general fidelity. Stage 7 frame/denoise loops and the real DIAMOND harness spec are now
 implemented. The pinned-checkpoint CPU Stage 8 campaign now passes on both
-backends with exact comparisons, including cleanup and repeated waves. Next fix
-the benchmark accounting/timing gaps in
+backends with exact comparisons, including cleanup and repeated waves. CPU benchmark accounting/timing is now fixed and regression-tested. Next run
+the clean-revision CPU pilot described in [measurement contract](benchmark_measurement.md),
+then expand workload/load/ablation coverage from
 [benchmark readiness](benchmark_readiness.md). The DIAMOND action embedding host readback
 is resolved by its new device-resident path; the generic legacy embedding is
 unchanged. Higher concurrency/data coverage, earlier review follow-ups, native

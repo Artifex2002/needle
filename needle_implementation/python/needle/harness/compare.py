@@ -39,7 +39,9 @@ def difference(a: Any, b: Any, rtol: float = 1e-5, atol: float = 1e-6, path: str
         return None if a == b else f"{path}: {a!r} vs {b!r}"
     if x.shape != y.shape:
         return f"{path}: shape {x.shape} vs {y.shape}"
-    if not np.allclose(x, y, rtol=rtol, atol=atol, equal_nan=True):
+    if not np.isfinite(x).all() or not np.isfinite(y).all():
+        return f"{path}: non-finite numeric result"
+    if not np.allclose(x, y, rtol=rtol, atol=atol):
         err = np.abs(x - y)
         return f"{path}: max abs diff {np.nanmax(err):.3g} (rtol={rtol}, atol={atol})"
     return None

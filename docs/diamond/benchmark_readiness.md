@@ -1,6 +1,7 @@
 # DIAMOND benchmark readiness
 
-No performance gain has been measured yet. The working computation is the
+No general performance gain has been established. The CPU measurement fixes
+are implemented and regression-tested; see [measurement contract](benchmark_measurement.md). The working computation is the
 Needle observation denoiser plus standalone Euler/frame-history rollout. The
 runtime now schedules complete observation rollouts, and a real-model harness
 spec exists. Initial serial/scheduler parity passes on the pinned Breakout
@@ -16,7 +17,7 @@ on both native and NumPy backends. See [Stage 7 evidence](stage7_runtime.md) and
 | 2. Full runtime DIAMOND adapter (implemented) | Graph nodes initialize supplied frame noise, execute each Euler step with row-specific sigma/next_sigma, commit history after the frame and emit it. Use generic nested loop limits; declare ownership or pass history explicitly between nodes. Share loaded weights. No scheduler or resource lifecycle hidden in model code. |
 | 3. Real-model validation (covered CPU gate passed) | A DIAMOND `ModelSpec` is now available to the existing harness using the standalone sampler as its handwritten baseline. Validate serial/batched output, row permutations, mixed horizons/step budgets/arrivals, independent state and cancellation/failure cleanup. The pinned-checkpoint campaign passes these checks with actual batches of two. Higher concurrency/data/hardware coverage remains open. |
 | 4. Runtime readiness | Resolve or test the scheduler starvation and state mutation/rollback follow-ups in progress.md. Remove compatible-tensor host copies in the state path before GPU timing. Verify no autograd or unbounded state/output retention over repeated request waves. |
-| 5. Measurement fixes | Count frames and denoiser calls consistently in every executor; use real device synchronization and native/device memory measurement. Validate these with known-work workloads before a timed run. |
+| 5. Measurement fixes (CPU contract implemented) | Count frames and denoiser calls consistently in every executor; use real device synchronization and native/device memory measurement. Validate these with known-work workloads before a timed run. |
 | 6. CPU timing and profiling | Use the same real workload and backend in all Needle modes, separating loading/warmup from steady state. Profile actual hotspots before optimizing; current matmul loops in Python are a candidate, not an established dominant cost. CPU results apply to this CPU only. |
 | 7. CUDA validation and benchmarking | First provide a user-run Colab notebook. Build/test Needle CUDA kernels and rerun correctness/isolation gates on that device before collecting baseline or benchmark data. Pin the GPU, code, compiler/runtime, checkpoint and precision in the saved results. |
 
@@ -38,9 +39,13 @@ to make a performance run qualify.
 External frameworks are allowed only in the separate final reference/benchmark
 baseline. Our model and serving implementation remain Needle-only.
 
-## Fix the current harness before interpreting its numbers
+## Historical measurement defects and current status
 
-These are checked code paths, not inferred performance results:
+The following defects motivated the measurement work. Frame/evaluation counting,
+per-component output copies and repeat checking are now fixed for the CPU harness;
+see [the new contract](benchmark_measurement.md). Native/device memory and CUDA
+synchronization remain open. The generic state-path issue is unchanged. The
+old code paths below describe the review findings before those fixes:
 
 - `needle_implementation/python/needle/harness/bench.py:sync_device` copies an
   output tensor to the host for CUDA. `Instrument._wrap` calls it after each

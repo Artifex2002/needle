@@ -82,6 +82,7 @@ class RolloutResult:
     frames: tuple
     final_history: object
     final_actions: object
+    final_frame: object
 
 
 class EulerSampler:
@@ -104,7 +105,7 @@ class EulerSampler:
         if tensor.device != self.device or str(tensor.dtype) != 'float32':
             raise ValueError('sampler inputs must be float32 on the sampler device')
 
-    def sample(self, history, actions, noise):
+    def sample(self, history, actions, noise, *, on_evaluation=None):
         """Generate a frame from supplied unit-normal noise, unscaled at entry.
 
         History (B,T,C,H,W) and action history (B,T) are immutable within a frame.
@@ -126,17 +127,21 @@ class EulerSampler:
             trajectory, predictions = [x], []
             for sigma, next_sigma in zip(self._steps[:-1], self._steps[1:]):
                 denoised = self.denoiser.denoise(x, sigma, fixed_history, fixed_actions)
+                if on_evaluation is not None:
+                    on_evaluation(batch)
                 x = euler_step(x, denoised, sigma, next_sigma)
                 predictions.append(denoised)
                 trajectory.append(x)
         return SampleResult(x, tuple(trajectory), tuple(predictions))
 
-    def rollout(self, history, actions, next_actions, noises):
+    def rollout(self, history, actions, next_actions, noises, *, on_frame=None, retain_frames=True, on_evaluation=None):
         """Observation-only rollout; no reward, termination or policy simulation.
 
         next_actions is (F,B), noises is (F,B,C,H,W). Match WorldModelEnv.step:
         replace the latest action before sampling, then roll actions and append
         the generated observation only after the complete frame finishes.
+        on_frame runs after history commit. retain_frames=False avoids retaining
+        full diagnostic trajectories across a timed streamed rollout.
         """
         for tensor in (history, actions, next_actions, noises):
             self._check(tensor)
@@ -158,8 +163,9 @@ class EulerSampler:
                     frame_actions = ops.concatenate([prefix, latest], axis=1)
                 else:
                     frame_actions = latest
-                result = self.sample(history, frame_actions, noise)
-                records.append(FrameResult(history, frame_actions, result))
+                result = self.sample(history, frame_actions, noise, on_evaluation=on_evaluation)
+                if retain_frames:
+                    records.append(FrameResult(history, frame_actions, result))
                 if length > 1:
                     tail = ops.split_sections(history, (1, length-1), axis=1)[1]
                     history = ops.concatenate([tail, result.frame.reshape((batch, 1, channels, height, width))], axis=1)
@@ -168,4 +174,6 @@ class EulerSampler:
                 else:
                     history = result.frame.reshape((batch, 1, channels, height, width))
                     actions = frame_actions
-        return RolloutResult(tuple(records), history, actions)
+                if on_frame is not None:
+                    on_frame(result.frame)
+        return RolloutResult(tuple(records), history, actions, result.frame)

@@ -97,3 +97,11 @@ records, scheduler traces), `summary.csv` and the command.
   Stages 6-7), and Akshita's call on batch-failure isolation.
 - The toy model is tiny, so Python scheduling overhead dominates (about two thirds of
   busy time). Treat toy numbers as a tooling check, not as batching results.
+
+## CPU benchmark measurement update
+
+The harness now uses schema 2: explicit output/evaluation units, streamed
+handwritten timing, every-repeat result/work checks, alternating executor order,
+and `peak_python_memory_mb` (native/device byte metrics unavailable). CUDA timing
+is rejected until a native synchronization API is validated. See
+[the DIAMOND measurement contract](../../docs/diamond/benchmark_measurement.md).

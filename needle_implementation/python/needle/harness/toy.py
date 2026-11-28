@@ -100,7 +100,7 @@ class ToyRollout(Model):
         return outputs["final"].numpy().ravel().tolist()
 
 
-def handwritten(request: Request, dim: int, device="cpu") -> Any:
+def handwritten(request: Request, dim: int, device="cpu", emit=None, evaluated=None) -> Any:
     """The same computation written directly in Needle, with no runtime."""
     w = to_tensor(weights(dim), device)
     x = to_tensor(np.asarray(request.input("x").payload, dtype="float32").reshape(1, dim), device)
@@ -109,8 +109,12 @@ def handwritten(request: Request, dim: int, device="cpu") -> Any:
     for _ in range(limits.get("rollout", 64)):
         for _ in range(limits.get("denoise", 64)):
             x = denoise_step(x, w)
+            if evaluated is not None:
+                evaluated(1)
         hist = (hist + [x.numpy()])[-HISTORY:]
         x = to_tensor(x.numpy() * 0.5 + np.mean(hist, axis=0) * 0.5, device)
+        if emit is not None:
+            emit(x)
     return x.numpy().ravel().tolist()
 
 
@@ -134,4 +138,8 @@ def toy_spec(dim: int = 8, device: str = "cpu", requires_grad: bool = False) -> 
         horizon_loop="rollout",
         budget_loop="denoise",
         device=device,
+        work_counts=lambda r: dict(outputs=r.settings.loop_limits['rollout'],
+            evals=r.settings.loop_limits['rollout']*r.settings.loop_limits['denoise']),
+        reference_with_stream=lambda r, emit, evaluated: handwritten(r, dim, device, emit, evaluated),
+        evaluation_nodes=('denoise_step',), output_unit='frames', evaluation_unit='denoiser_rows',
     )
