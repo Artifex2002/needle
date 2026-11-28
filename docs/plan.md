@@ -81,7 +81,7 @@ Each new op gets forward + backward + a PyTorch parity test, written the same wa
 
 ### A3. Early go/no-go checkpoints (report to the team as each lands)
 
-**Reached:** first complete denoiser call at batches 1/2 within the original raw-output tolerance, and the early Component/SerialExecutor checkpoint. **Implemented:** a full three-step Euler frame and short supplied-action rollout, with independent control-oracle tests. **Open:** strict checkpoint rollout parity; all three CPU runs have 1/3/5 one-bin pixel differences across the frames. See [A3 diagnostics](diamond/a3_sampling.md). No performance claim.
+**Reached:** first complete denoiser call at batches 1/2 within the original raw-output tolerance, and the early Component/SerialExecutor checkpoint. **Implemented:** a full three-step Euler frame and short supplied-action rollout, with independent control-oracle tests. **Open:** strict checkpoint rollout parity; all three CPU runs have 1/3/5 one-bin pixel differences across the frames. See [A3 diagnostics](diamond/a3_sampling.md) and the [identical-input precision diagnosis](diamond/a3_precision.md). Initial numerical divergence is isolated; strict failures remain visible. Next is full runtime loop integration and a real-model harness spec. See [benchmark prerequisites](diamond/benchmark_readiness.md). No performance claim.
 
 | Checkpoint | What it proves |
 |---|---|

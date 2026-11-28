@@ -179,3 +179,8 @@ one batch-1 quantized pixel differs from the reference by one bin. See
 [A2 results and precision methodology](a2_model.md). A3 frame sampling and a short
 supplied-action/noise rollout are implemented with strict reference parity still
 open; see [A3 sampling evidence and next work](a3_sampling.md). CUDA remains unvalidated.
+
+The first quantization mismatch is now isolated with identical-input precision
+oracles and a diagnostic intervention; see [precision evidence](a3_precision.md).
+For remaining runtime work and fair speed comparisons, see
+[benchmark readiness](benchmark_readiness.md).

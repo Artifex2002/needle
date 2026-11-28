@@ -8,7 +8,10 @@ are implemented. First raw denoiser calls pass the original CPU tolerance at
 batches 1 and 2. One batch-1 quantized pixel differs by one bin; batch 2 is exact
 after quantization. The A3 three-step sampler and three-frame rollout now run on CPU;
 strict checkpoint rollout parity remains open (1/3/5 differing pixel values, each
-one quantization bin). See [A3 evidence](a3_sampling.md).
+one quantization bin). Identical-input diagnostics now isolate the numerical
+crossings: all nine raw calls pass at batches 1/2, and correcting only the
+identified crossing values in a diagnostic rerun restores every rollout state
+exactly. See [precision evidence](a3_precision.md); this is not a production fix.
 CUDA, full runtime-loop integration and real-model benchmarks remain pending.
 
 | Milestone | Status | Evidence / remaining gate |
@@ -39,7 +42,8 @@ and tests load plain arrays without PyTorch. Ruff and integrity checks passed.
 
 Reports: [normalization](a1_normalization.md), [trig/concat](a1_trig_concat.md),
 [image operations](a1_image.md), [existing-operator audit](a1_existing_ops.md),
-[operator checklist](operator_audit.md), [A2 model/loader/parity](a2_model.md), [A3 sampling](a3_sampling.md).
+[operator checklist](operator_audit.md), [A2 model/loader/parity](a2_model.md), [A3 sampling](a3_sampling.md), [precision diagnosis](a3_precision.md),
+[benchmark readiness](benchmark_readiness.md).
 
 Reference subtleties are recorded rather than hidden: low-variance GroupNorm
 checks use float64 accuracy oracles, and one reference direct-call pixel changes
@@ -85,11 +89,14 @@ notify the user and provide a Colab notebook before any GPU experiment or baseli
 
 ## Immediate next work
 
-Investigate the first pre-quantization boundary crossing using identical saved
-inputs, then teacher-force reference intermediate states to separate local
-numerical error from propagation. Keep strict tolerances unchanged until a
-justified acceptance criterion is agreed. After that, integrate frame/denoise
-loops with explicit history ownership in Stage 7. The DIAMOND action embedding host readback
+The initial precision investigation is complete for these fixtures. Native
+batch 1 has one local quantization crossing; native batch 2 and NumPy batch 1
+each have two. The first crossing also occurs between reference float32/float64;
+the additional crossings do not. All 27 identical-input raw calls pass the
+original tolerance. Keep strict pixel failures visible and expand numerical
+coverage before claiming general fidelity. Next implement Stage 7 frame/denoise
+loops with explicit history edges/ownership, then add a real DIAMOND harness
+spec and fix the benchmark accounting/timing gaps in [benchmark readiness](benchmark_readiness.md). The DIAMOND action embedding host readback
 is resolved by its new device-resident path; the generic legacy embedding is
 unchanged. Full loop/state integration, earlier runtime review follow-ups, native
 batched-kernel performance work and CUDA/benchmark validation remain pending.

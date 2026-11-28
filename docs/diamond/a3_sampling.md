@@ -71,10 +71,9 @@ separate reference exporter. No CUDA experiments or performance claims were made
 
 ## Next work
 
-Capture the value immediately before the first quantization mismatch and compare
-Needle with reference precision on identical inputs. Then teacher-force saved
-reference states/history at later calls to distinguish local error from
-propagation. Preserve strict failures rather than relaxing tolerances merely to
+The initial identical-input investigation is now complete; see
+[precision evidence](a3_precision.md). It isolates one/two local quantization
+crossings and shows their propagation through diagnostic interventions. Preserve strict failures rather than relaxing tolerances merely to
 pass. After resolving/documenting that numerical gate, wire the same Euler step
 into runtime denoise/rollout loops, with explicit history ownership and mixed
 request limits, before claiming composite-serving or throughput results.

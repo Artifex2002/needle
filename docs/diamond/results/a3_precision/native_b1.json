@@ -1,0 +1,622 @@
+{
+  "purpose": "CPU identical-input diagnostic, not a benchmark or relaxed parity gate",
+  "backend": "nd",
+  "batch": 1,
+  "device": "cpu()",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "numpy": "2.4.1",
+  "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host_readback_guard": "passed for teacher-forced calls",
+  "diagnostic_intervention": {
+    "corrected_pixel_values": 1,
+    "all_free_rollout_states_reference_exact": true,
+    "scope": "diagnostic replacement of known teacher-forced mismatches; not production parity"
+  },
+  "input_rule": "saved float32 reference states, history, sigma and weights promoted unchanged to float64",
+  "checks": {
+    "frame/0/step/0": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 1.0594725608825684e-05,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 5.271285772323608e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": false,
+        "max_abs": 0.00784313678741455,
+        "outside_tolerance": 1,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 1,
+        "reference32_vs_reference64": 1,
+        "needle_mismatches_agreeing_reference64": 1,
+        "needle_mismatches_also_reference_precision_sensitive": 1,
+        "maximum_bin_difference": 1,
+        "examples": [
+          {
+            "index": [
+              0,
+              2,
+              27,
+              17
+            ],
+            "needle_prequant": -0.9450979232788086,
+            "reference32_prequant": -0.9450981020927429,
+            "reference64_prequant": -0.9450979495714328,
+            "reference32_distance_to_integer_code": 8.016824722290039e-06,
+            "needle_code": 7,
+            "reference32_code": 6,
+            "reference64_code": 7
+          }
+        ]
+      }
+    },
+    "frame/0/step/1": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 7.867813110351562e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 2.5033950805664062e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/0/step/2": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 3.822147846221924e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 9.834766387939453e-07,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/1/step/0": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 3.5762786865234375e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 1.7881393432617188e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/1/step/1": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 3.993511199951172e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 1.3113021850585938e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/1/step/2": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 4.947185516357422e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 1.2814998626708984e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/2/step/0": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 3.337860107421875e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 1.6689300537109375e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/2/step/1": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 2.9802322387695312e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 9.5367431640625e-07,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/2/step/2": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 3.516674041748047e-06,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 8.940696716308594e-07,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 12288,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    }
+  },
+  "raw_strict_pass": true,
+  "quantized_strict_pass": false,
+  "oracle_manifest_sha256": "7a203cd035e291692571fc42dfdfd1cbf51ec93598a83d6986fa4bae03f081c4",
+  "tool_sha256": "f2fd35716c0eafb2a8725751454239406ddff9a5540878796248908239551886",
+  "arrays": {
+    "frame/0/step/0/combined": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "218b1e5a5b4bd805322730c4f1b5edaae2c56099a859c2341102ffac9c396b29"
+    },
+    "frame/0/step/0/quantized": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "e51de69b91ab8dc1a703f205e68fa70d9cd33c72713bc40425dd908ca61edb3e"
+    },
+    "frame/0/step/0/raw": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "8c47c72603eb2fa254d3afe8b0c295dcc4aa6713ced99d0616a45c0cb8f44ea6"
+    },
+    "frame/0/step/1/combined": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "a43c0539e182cefcd16687e9d044c83bd1e90bdc56e18d3d6bd7397150a05ff0"
+    },
+    "frame/0/step/1/quantized": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "e9cfb0f197132179e6468bbda6ac55ec14216ad170a1b29883b6e0851042d343"
+    },
+    "frame/0/step/1/raw": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "7ce9356c145a1a879d9a98cb98f804a71f38b758ed1755b91d6c4e22122b153c"
+    },
+    "frame/0/step/2/combined": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "80a982342214b6b7370f5aaf96469e64eef8f0feb8381f155af8a3633dc56d84"
+    },
+    "frame/0/step/2/quantized": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "1aa4b62290c95bee18268ae6559463cbff89fe5bf9b47a80b744e91deff404f9"
+    },
+    "frame/0/step/2/raw": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "a31f78a9f0ebb37cab48c8faaafb7703c1dde913e84cd93fb5e0f9c134341019"
+    },
+    "frame/1/step/0/combined": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "55c24313bba54bca7864eb4af2d7d82cbe84e64707e7e9d69a2ed8fc3a3c2a4b"
+    },
+    "frame/1/step/0/quantized": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "fef2778f102839d086697ad795854163cdc50006ace49a848a272cadb372d42e"
+    },
+    "frame/1/step/0/raw": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "8cdf7bf3dcd1f521dcf7802f2922a26a4692afc5f1f1c34aea185d93ce9d75f7"
+    },
+    "frame/1/step/1/combined": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "75f2af6c59f9350dc12ada74b523d10ee388925f50bff4e3047c6c536728c9a4"
+    },
+    "frame/1/step/1/quantized": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "a54f42b8b16dbce749ed56ab62ecaae0d12f5ecbbfecb542b6a9e2f5bd090a96"
+    },
+    "frame/1/step/1/raw": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "48abd939766e0d24dcc763973d228fb392d5f162c428a56288d4cfc2eb301ae9"
+    },
+    "frame/1/step/2/combined": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "971b2aad226fc78e82bf3fc335fabfa92de007d457c9371ff00fd53f59c9f74b"
+    },
+    "frame/1/step/2/quantized": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "d023c4d1b8b896f8be4369f77d66dc20b7affef3c21410068d6729049b328d34"
+    },
+    "frame/1/step/2/raw": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "2a1335ee0872fbcc04b9702587a282bdb79aadc6fb44d85270ed5a57b641ad3a"
+    },
+    "frame/2/step/0/combined": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "79c5c6802ceaf82385abb156c6b836539d5711f707e0bc03e36b504c5c83dcf5"
+    },
+    "frame/2/step/0/quantized": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "ca3af4c3440d5c20216b6a867173d2b7d5e281143598ffd0006703e3e7a2150a"
+    },
+    "frame/2/step/0/raw": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "bd6b8577541207bbd3aaffde82479605e02a907b3f67a133516a0de552806346"
+    },
+    "frame/2/step/1/combined": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "5c90b2a71cf3f806173bf805ce58d68763e6ceaefe641a43b85a8d5d5b99865d"
+    },
+    "frame/2/step/1/quantized": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "eb5109df6b1fc8689d0d09c6c4c0fe8c5b07ee1ce4621b2b8d70e66aa5a616f5"
+    },
+    "frame/2/step/1/raw": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "c530d311336eb141ee0ef7678076ab61da49006cd2295aa3544c9f8379e67599"
+    },
+    "frame/2/step/2/combined": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "a200121593a7b90e6063f067e55aa7d73f8cd03a8c6172e8caf3ff5ec5157216"
+    },
+    "frame/2/step/2/quantized": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "c80230ed65540f5cbe047f8139355cdd36e740f25097c945e37ce3f75d8cfbf2"
+    },
+    "frame/2/step/2/raw": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "d751aea58751da9db605e26b8019261c4b3b40021dd9d95446af673a37b5ff2c"
+    }
+  }
+}
