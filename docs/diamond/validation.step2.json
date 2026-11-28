@@ -1,0 +1,53 @@
+{
+  "reference_commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965",
+  "exporter_sha256": "bd7964e8476cd6ac3cd4a22a21d0dc418508dd011de825c0e4153174a77b8cda",
+  "fixture_io_sha256": "046d8bc3316ee6132de580283bbebacc8be14d2d75ebd35affda6410ce07920c",
+  "device": "cpu",
+  "platform": "macOS-15.2-arm64-arm-64bit",
+  "python": "3.10.19 (main, Oct  9 2025, 15:25:03) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "torch": "2.4.1",
+  "numpy": "1.26.0",
+  "checks": {
+    "strict_checkpoint_load": true,
+    "weight_layout_roundtrip": true,
+    "native_sampler_equals_replay_exact": true,
+    "batch2_repeat_exact": true,
+    "needle_parity": false,
+    "cuda": false
+  },
+  "fresh_process_exports": 2,
+  "all_logical_array_hashes_identical": true,
+  "all_auxiliary_file_hashes_identical": true,
+  "full_array_count": 709,
+  "tracked_array_count": 154,
+  "cross_batch_diagnostics": {
+    "direct/raw_model_output": {
+      "max_abs_difference": 5.602836608886719e-06,
+      "different_elements": 10091
+    },
+    "direct/denoised": {
+      "max_abs_difference": 0.00784313678741455,
+      "different_elements": 1
+    },
+    "frame/0/output": {
+      "max_abs_difference": 0.0,
+      "different_elements": 0
+    },
+    "frame/1/output": {
+      "max_abs_difference": 0.0,
+      "different_elements": 0
+    },
+    "frame/2/output": {
+      "max_abs_difference": 0.0,
+      "different_elements": 0
+    }
+  },
+  "scope": "Synthetic denoiser/observation rollout only; no emulator preprocessing, reward/end or policy; no Needle parity or CUDA claims.",
+  "tool_checks": {
+    "fixture_integrity_negative_tests": "3 passed",
+    "runtime_and_harness_numpy_tests": "138 passed",
+    "ruff_reference_tooling": "passed",
+    "git_diff_check": "passed",
+    "compact_verification_without_ml_framework_imports": "passed"
+  }
+}

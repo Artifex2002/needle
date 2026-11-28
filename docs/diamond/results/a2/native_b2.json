@@ -1,0 +1,69 @@
+{
+  "purpose": "CPU numerical parity; no performance claim",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint": {
+    "repository": "https://huggingface.co/eloialonso/diamond",
+    "revision": "5d4abca9af6ab1b3ab1c6fc228cacb7281130f7f",
+    "path": "atari_100k/models/Breakout.pt",
+    "scope": "denoiser only initially; checkpoint also contains reward/end and actor/critic weights"
+  },
+  "backend": "nd",
+  "device": "cpu()",
+  "batch": 2,
+  "weight_tensors": 236,
+  "parameters": 235,
+  "forward_host_readback_guard": "passed",
+  "minimal_graph_matches_standalone": null,
+  "normalization_source_sha256": "d8af8d00267e016bcd18add26680ad203881d516af12910363103964ea7270d5",
+  "retained_autograd": false,
+  "checks": {
+    "raw_model_output": {
+      "pass": true,
+      "max_abs": 9.059906005859375e-06,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    }
+  },
+  "initial_strict_trace_pass": true,
+  "block_precision_checks": {},
+  "block_gate_method": "FP64 oracle; atol=1e-5+reference FP32 max self-error per block; rtol=1e-4",
+  "all_checks_pass": true,
+  "quantized_exact": true,
+  "quantized_different_pixels": 0,
+  "max_quantized_bin_difference": 0,
+  "model_sources_sha256": {
+    "needle_implementation/python/needle/models/diamond/__init__.py": "3a4ffb2eff64ed1a0a592d1492f2d5f656da8774e685e6997395e2de9454ead2",
+    "needle_implementation/python/needle/models/diamond/adapter.py": "30110f46371f38632b785257546507bcc3554f3c02c75eb8ea1cbea3fd246846",
+    "needle_implementation/python/needle/models/diamond/blocks.py": "61e1872d8a0c22f64ee62cbfc7982dcdab5790cb2ed021dac77575a6308d5f5f",
+    "needle_implementation/python/needle/models/diamond/config.py": "a0c8dfda7c03e87b475c3918dd7242da48149feaf96bf572cd86cdc54790aa9b",
+    "needle_implementation/python/needle/models/diamond/loading.py": "a4bc1f863701452ebce6f3c90348b4004a17d7a4d816a195f0731f959ecd3614",
+    "needle_implementation/python/needle/models/diamond/model.py": "842862855b19ee97dd3089b21d3e9cb75b27d425e2b28378618fa18d14bfea0d"
+  },
+  "arrays": {
+    "denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "b941d7ae0edb100b3fccbfc5de32adb77ab0665129512bb17bebcec0d4e62f18"
+    },
+    "inner_model/output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "410832daee59b0f62f888b3f96baea26fc96feeb11fa1009a92e73dbcf61bc22"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint": {
+    "repository": "https://huggingface.co/eloialonso/diamond",
+    "revision": "5d4abca9af6ab1b3ab1c6fc228cacb7281130f7f",
+    "path": "atari_100k/models/Breakout.pt",
+    "scope": "denoiser only initially; checkpoint also contains reward/end and actor/critic weights"
+  },
+  "artifacts": [
+    {
+      "url": "https://huggingface.co/eloialonso/diamond/resolve/5d4abca9af6ab1b3ab1c6fc228cacb7281130f7f/atari_100k/models/Breakout.pt",
+      "cache_path": "checkpoints/Breakout.pt",
+      "size_bytes": 54309405,
+      "sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db"
+    },
+    {
+      "url": "https://huggingface.co/eloialonso/diamond/resolve/5d4abca9af6ab1b3ab1c6fc228cacb7281130f7f/atari_100k/config/agent/default.yaml",
+      "cache_path": "config/agent.yaml",
+      "size_bytes": 819,
+      "sha256": "eb6fffa3b6a5e016f8976b3c2452b0e7366274370107c3eff802e3dae2fdfd6a"
+    },
+    {
+      "url": "https://huggingface.co/eloialonso/diamond/resolve/5d4abca9af6ab1b3ab1c6fc228cacb7281130f7f/atari_100k/config/env/atari.yaml",
+      "cache_path": "config/env.yaml",
+      "size_bytes": 215,
+      "sha256": "20c9c80d164bb89a399755532abbad5a68a4e598da56ea4a1b594d0dc0e65a80"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/eloialonso/diamond/5bcd1599755b4f2fae8e5e079e02f0728e174965/config/trainer.yaml",
+      "cache_path": "config/trainer.yaml",
+      "size_bytes": 3061,
+      "sha256": "020f4a168732700e50fb1dcee2e8c0ace2b6bd2ba52931d53d010ac86644c880"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/eloialonso/diamond/5bcd1599755b4f2fae8e5e079e02f0728e174965/requirements.txt",
+      "cache_path": "requirements.reference.txt",
+      "size_bytes": 210,
+      "sha256": "45a9a85972de736089a74dc46fa6f56d23c46632427f245e61a164b0c0b72bf1"
+    }
+  ],
+  "execution": {
+    "game": "Breakout",
+    "environment_id": "BreakoutNoFrameskip-v4",
+    "device_for_initial_reference": "cpu",
+    "float_dtype": "float32",
+    "action_dtype": "int64",
+    "eval_mode": true,
+    "autograd": false,
+    "autocast": false,
+    "tf32": false,
+    "observation_shape": [
+      "B",
+      4,
+      3,
+      64,
+      64
+    ],
+    "denoiser_observation_shape": [
+      "B",
+      12,
+      64,
+      64
+    ],
+    "noisy_frame_shape": [
+      "B",
+      3,
+      64,
+      64
+    ],
+    "action_shape": [
+      "B",
+      4
+    ],
+    "num_actions_expected": 4,
+    "num_actions_verification": "Verified from checkpoint inner_model.act_emb.0.weight shape (4,64), then strict state_dict load."
+  },
+  "sampler": {
+    "num_steps_denoising": 3,
+    "sigma_min": 0.002,
+    "sigma_max": 5.0,
+    "rho": 7,
+    "order": 1,
+    "s_churn": 0.0,
+    "s_tmin": 0.0,
+    "s_tmax": "inf",
+    "s_noise": 1.0,
+    "initial_noise": "unit standard normal, unscaled, exactly as upstream sample(); save arrays in step 2"
+  },
+  "denoiser": {
+    "sigma_data": 0.5,
+    "sigma_offset_noise": 0.3,
+    "img_channels": 3,
+    "num_steps_conditioning": 4,
+    "cond_channels": 256,
+    "depths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "channels": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "attn_depths": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "middle_attention": true,
+    "group_size": 32,
+    "groupnorm_eps": 1e-05,
+    "attention_head_dim": 8
+  },
+  "preprocessing": {
+    "rgb": true,
+    "frame_skip": 4,
+    "max_pool_last_two_frames": true,
+    "resize": [
+      64,
+      64
+    ],
+    "reference_resize": "cv2.INTER_AREA",
+    "normalization": "uint8 -> float32; divide by 255, multiply by 2, subtract 1",
+    "reference_layout": "NCHW; history B,T,C,H,W oldest to newest",
+    "implementation_layout": "Choose Needle layout explicitly in step 2 and record all conversions."
+  },
+  "status": {
+    "artifacts_verified": true,
+    "checkpoint_deserialized": true,
+    "fixtures_generated": true,
+    "numerical_parity_verified": false,
+    "cuda_verified": false
+  }
+}

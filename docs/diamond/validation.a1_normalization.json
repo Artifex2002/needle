@@ -1,0 +1,30 @@
+{
+  "step": "A1 normalization/activation subset",
+  "device": "cpu",
+  "implementation": "Needle tensor ops and own autograd; no external ML imports",
+  "reference": "isolated torch 2.4.1 / pinned DIAMOND AdaGroupNorm",
+  "reference_cases": 12,
+  "reference_arrays": 104,
+  "numpy_regression_tests": {
+    "passed": 164
+  },
+  "ndarray_regression_tests": {
+    "passed": 177,
+    "skipped": 2,
+    "devices": [
+      "cpu_numpy",
+      "compiled C++ cpu"
+    ],
+    "skip_reason": "float64 finite differences run only on NumPy backend"
+  },
+  "ruff_changed_code": "passed",
+  "fixture_integrity": "passed",
+  "full_diamond_parity": false,
+  "cuda_run": false,
+  "sources_sha256": {
+    "needle_implementation/python/needle/nn/nn_normalization.py": "b9e21d5635a493d231d946d22c0d4074a1b5d4bceb3330bc3065610f24d01790",
+    "needle_implementation/python/needle/nn/nn_activations.py": "a4651d6a0c649693e8dcd1f7ec73e83beeddabb3429118238afac56f7280f74d",
+    "needle_implementation/tests/diamond/test_normalization.py": "5289cb76c328312d19b6ca7d165eedbaf577db86f9bf5f726783b8b51bd7000d",
+    "needle_implementation/tools/reference/export_normalization.py": "aa138f3048e0239b406465e88c12725f027ae1ed585e3242a7d6e6a57bd5fa72"
+  }
+}

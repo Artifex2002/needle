@@ -1,0 +1,559 @@
+{
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "batch": 2,
+  "input_rule": "saved float32 reference states, history, sigma and weights promoted unchanged to float64",
+  "original_float32_fixture_reproduced_exactly": true,
+  "torch": "2.4.1",
+  "numpy": "1.26.0",
+  "python": "3.10.19 (main, Oct  9 2025, 15:25:03) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "device": "cpu",
+  "exporter_sha256": "b81bd9e9dc34c037ad6006ec1c839153166faf8f7e057d185b1dda639af60d4d",
+  "archives": {
+    "arrays.npz": {
+      "float32/frame/0/step/0/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "aa700b9962d97e100d3ba4f314c0098aab428b48b2a59e5f41fab9757e2032b5"
+      },
+      "float32/frame/0/step/0/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "43331a19a629f9b99a9e04b37c52a502a3c1280304903b62c88ceb9e6aac25c0"
+      },
+      "float32/frame/0/step/0/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0f25738ed44c0e8b29e6c0986abe3a5260ce7c9c5b135d802ca28b9074364daa"
+      },
+      "float32/frame/0/step/1/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ed65bac118f139023c19d0f8dc47a4c6a9065369f284a45d4a6790ac14a54c65"
+      },
+      "float32/frame/0/step/1/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "de20e0c8374b2ce308721d6e30955b7858c7c2eb439b6599cde7dc987cfd5408"
+      },
+      "float32/frame/0/step/1/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bd9407deb6a066fdaf417c6bcfc132327526c44f00bedce995bba86776dfcec2"
+      },
+      "float32/frame/0/step/2/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9231b0505006162629eedc9a3a23143484fafccac900649423feb54de7a45ba6"
+      },
+      "float32/frame/0/step/2/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b16171e9ee7f8cceeb78390efb810085caac310bcef7525c1a04fcc3ee90ea4b"
+      },
+      "float32/frame/0/step/2/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a9892e6590e444599ac4b6847e6ee66233552349d80b823dc4b0689cfa857ef1"
+      },
+      "float32/frame/1/step/0/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d43daad20f5f8c65e2d00061aa30f66006747c7912a78020c1c8b5b91ed95246"
+      },
+      "float32/frame/1/step/0/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3d198f90667e1686ba72f1e62225861655a14f8d33e3b9f0bef9d24b687b8374"
+      },
+      "float32/frame/1/step/0/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e93545792861ccae1433a515a6e1bcaa892e23c679bbae83d4c28c8792d50964"
+      },
+      "float32/frame/1/step/1/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "15b075dc14725782fd451421612927e679227a674adfe83a50a24ef9b1b20ba2"
+      },
+      "float32/frame/1/step/1/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ea2d13be0f0c9979cee8395050672de1828d4c5d2784d3c5cf0edf77582d5c10"
+      },
+      "float32/frame/1/step/1/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "518cb03342971eef13ca1a6e621541b3dcc276b37481218f4fccdede5d382765"
+      },
+      "float32/frame/1/step/2/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "40c66d549d2e58619738bb9832736f8afc5ec4b279de6442e0c89f81e9b88850"
+      },
+      "float32/frame/1/step/2/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3d612a5f80daf4487a82c8e36f8eb6b2ed9ddbc2bbf4c05049eea1543e35f89c"
+      },
+      "float32/frame/1/step/2/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a8f83dc44c9e9c2d0067ad1101d047152b39b0457aa8900c0b4afa9b36d0d47f"
+      },
+      "float32/frame/2/step/0/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1593e094f8d296fdb9645f5370388f08f69e4e4a744a63f9321f12203349e54c"
+      },
+      "float32/frame/2/step/0/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "75ef8c26e66d6b7e2150426edc99ab5b96f03122abf3ca04e600f913a825f790"
+      },
+      "float32/frame/2/step/0/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3412c12e5786509ec546b198f952cf7687e8eb43dbf11d7494ef5b80d26d4eae"
+      },
+      "float32/frame/2/step/1/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e2ca7386e292044c6941200a9a3d8e920226f7cc5f8f13543fbde63ef36697c1"
+      },
+      "float32/frame/2/step/1/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b8339ce16b4a0f71e2f7ac26ae172cda79d2b845787ddee1ff7ffc14173466c6"
+      },
+      "float32/frame/2/step/1/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6623b17711ff18e035b257dcf20599288adeeb6f54a03a00ca029320aab6a5b1"
+      },
+      "float32/frame/2/step/2/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f75bdd0eca68764d891184c36723e682767fdcc55fb3ca431b9cb75fd2feff6a"
+      },
+      "float32/frame/2/step/2/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2ac8192b6a8623c7e2b95c6e0f35a967f5ef59b1c44f74a09e52edae18d32553"
+      },
+      "float32/frame/2/step/2/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8029c77516eea682f16e701dd5a62fe3e2665d0f01ff10242b14f30acd418690"
+      },
+      "float64/frame/0/step/0/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "92677923cf8cc622d958e11b28bd83e477c7b3b2075a87d981e6e1f48e3c3cf7"
+      },
+      "float64/frame/0/step/0/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0f18bf355a4f8e6e652ff166c55eff26b5ffc3846e921c5a1c6edde3db93acc2"
+      },
+      "float64/frame/0/step/0/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "67a0dfbed3c98d4a1caed7b2631a11f3972e64ae4eabab37144f0860b477ed2e"
+      },
+      "float64/frame/0/step/1/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "c884cdbfcbe5dce3f09dd3d3acc48db8903843056ce45e4f58dfea69f5f7e1de"
+      },
+      "float64/frame/0/step/1/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "de20e0c8374b2ce308721d6e30955b7858c7c2eb439b6599cde7dc987cfd5408"
+      },
+      "float64/frame/0/step/1/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "c26d992a1279c8523b9e03f9da119d44d4fc133bce9beec5664e887911cf69bf"
+      },
+      "float64/frame/0/step/2/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "c20f94ef68213061090669c1acb7be2ce00ccc9d8031277071b1da6f2c221c11"
+      },
+      "float64/frame/0/step/2/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b16171e9ee7f8cceeb78390efb810085caac310bcef7525c1a04fcc3ee90ea4b"
+      },
+      "float64/frame/0/step/2/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "453156cd4cb74182a0845942861b6a0abf987df80020527bcb73d1697106291b"
+      },
+      "float64/frame/1/step/0/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "6e9a6ea48cb7aa04a26591b21de197f3435a5ea4b154a81d45794e8fc3d08464"
+      },
+      "float64/frame/1/step/0/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3d198f90667e1686ba72f1e62225861655a14f8d33e3b9f0bef9d24b687b8374"
+      },
+      "float64/frame/1/step/0/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "49dc46cabb43bf1005ce6b9e66473231fe14ac24a1f967f929589d905e5f947c"
+      },
+      "float64/frame/1/step/1/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "24702cfe9216c6243a0b40283467293294b843cb2053b4dd9688b7c5990a2e42"
+      },
+      "float64/frame/1/step/1/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ea2d13be0f0c9979cee8395050672de1828d4c5d2784d3c5cf0edf77582d5c10"
+      },
+      "float64/frame/1/step/1/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "7c0db07816e1dce114dfc69e5a1c7fdf07c471af8d6130c6355aa193bbd4173d"
+      },
+      "float64/frame/1/step/2/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "cae793218ae3a5dce4d729cda08e9a44177e8680df931782f4d040372b14a666"
+      },
+      "float64/frame/1/step/2/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9e7bbb85717309f75369ab29d692fe3995ed80ddae8ca7f2299a00352234188f"
+      },
+      "float64/frame/1/step/2/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "8f536da181581ce5f94d64051c9e8eda2b93ce5ce4287fb4caa57301b91ca88f"
+      },
+      "float64/frame/2/step/0/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "4c124a44f82e8ff72fd9be494226bff08bcf8dab4d62cbb7487a518920834f72"
+      },
+      "float64/frame/2/step/0/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "75ef8c26e66d6b7e2150426edc99ab5b96f03122abf3ca04e600f913a825f790"
+      },
+      "float64/frame/2/step/0/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2c34528b7d14b3a1c24405d9f049a1bca682ff44c3fa8acf66d56f0f410af8a2"
+      },
+      "float64/frame/2/step/1/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "5be67bbccf5c8f9ec4d17617b620201321abb0fbc30d85ded231ec7dc435ecae"
+      },
+      "float64/frame/2/step/1/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b8339ce16b4a0f71e2f7ac26ae172cda79d2b845787ddee1ff7ffc14173466c6"
+      },
+      "float64/frame/2/step/1/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "50de5fed5641c153d17253f3bdb19c4c71c6a3c30ab11902378bb0cf025fffa6"
+      },
+      "float64/frame/2/step/2/combined": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "32cb75704669df022b1986daf52ae8014bb65f5dce08bea5730530ad9bd315c6"
+      },
+      "float64/frame/2/step/2/quantized": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2ac8192b6a8623c7e2b95c6e0f35a967f5ef59b1c44f74a09e52edae18d32553"
+      },
+      "float64/frame/2/step/2/raw": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "be9c268241c6897362d61edfd8af542d855941d54879fdb963b27b6fd869c6bf"
+      }
+    }
+  }
+}

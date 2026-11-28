@@ -1,0 +1,638 @@
+{
+  "purpose": "CPU identical-input diagnostic, not a benchmark or relaxed parity gate",
+  "backend": "nd",
+  "batch": 2,
+  "device": "cpu()",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "numpy": "2.4.1",
+  "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "host_readback_guard": "passed for teacher-forced calls",
+  "diagnostic_intervention": {
+    "corrected_pixel_values": 2,
+    "all_free_rollout_states_reference_exact": true,
+    "scope": "diagnostic replacement of known teacher-forced mismatches; not production parity"
+  },
+  "input_rule": "saved float32 reference states, history, sigma and weights promoted unchanged to float64",
+  "checks": {
+    "frame/0/step/0": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 7.063150405883789e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 3.516674041748047e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": false,
+        "max_abs": 0.00784313678741455,
+        "outside_tolerance": 1,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 1,
+        "reference32_vs_reference64": 1,
+        "needle_mismatches_agreeing_reference64": 1,
+        "needle_mismatches_also_reference_precision_sensitive": 1,
+        "maximum_bin_difference": 1,
+        "examples": [
+          {
+            "index": [
+              0,
+              2,
+              27,
+              17
+            ],
+            "needle_prequant": -0.9450979232788086,
+            "reference32_prequant": -0.9450985193252563,
+            "reference64_prequant": -0.9450979495714324,
+            "reference32_distance_to_integer_code": 6.121397018432617e-05,
+            "needle_code": 7,
+            "reference32_code": 6,
+            "reference64_code": 7
+          }
+        ]
+      }
+    },
+    "frame/0/step/1": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 8.493661880493164e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 2.682209014892578e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": false,
+        "max_abs": 0.00784313678741455,
+        "outside_tolerance": 1,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 1,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 1,
+        "examples": [
+          {
+            "index": [
+              1,
+              0,
+              62,
+              10
+            ],
+            "needle_prequant": -0.9450980424880981,
+            "reference32_prequant": -0.945097804069519,
+            "reference64_prequant": -0.9450980075201508,
+            "reference32_distance_to_integer_code": 2.9981136322021484e-05,
+            "needle_code": 6,
+            "reference32_code": 7,
+            "reference64_code": 7
+          }
+        ]
+      }
+    },
+    "frame/0/step/2": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 9.775161743164062e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 2.5033950805664062e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/1/step/0": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 4.291534423828125e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 2.1457672119140625e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/1/step/1": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 6.318092346191406e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 2.0265579223632812e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/1/step/2": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 7.212162017822266e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 1.8775463104248047e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 1,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/2/step/0": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 8.58306884765625e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 4.231929779052734e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/2/step/1": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 5.5283308029174805e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 1.7583370208740234e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    },
+    "frame/2/step/2": {
+      "raw_strict": {
+        "pass": true,
+        "max_abs": 4.16487455368042e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "prequant_strict": {
+        "pass": true,
+        "max_abs": 1.0728836059570312e-06,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "quantized_strict": {
+        "pass": true,
+        "max_abs": 0.0,
+        "outside_tolerance": 0,
+        "elements": 24576,
+        "rtol": 0.0001,
+        "atol": 1e-05
+      },
+      "boundary": {
+        "needle_vs_reference32": 0,
+        "reference32_vs_reference64": 0,
+        "needle_mismatches_agreeing_reference64": 0,
+        "needle_mismatches_also_reference_precision_sensitive": 0,
+        "maximum_bin_difference": 0,
+        "examples": []
+      }
+    }
+  },
+  "raw_strict_pass": true,
+  "quantized_strict_pass": false,
+  "oracle_manifest_sha256": "e90b730b11e026e1f205777f0976aaf08c1d60803887328cd3fde09ff1db29df",
+  "tool_sha256": "f2fd35716c0eafb2a8725751454239406ddff9a5540878796248908239551886",
+  "arrays": {
+    "frame/0/step/0/combined": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "e57c0e72b731d476216d1f8c9f7e3fe1966703999cf4128dcb6eebc40c5de321"
+    },
+    "frame/0/step/0/quantized": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "0f18bf355a4f8e6e652ff166c55eff26b5ffc3846e921c5a1c6edde3db93acc2"
+    },
+    "frame/0/step/0/raw": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "5d1ccfe5bc465b7d45e4dbdf49bc975b22e201a7c0592cc1c865b99a5bbbc430"
+    },
+    "frame/0/step/1/combined": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "d7bebb656f9c1211c1ad2f050d4c57fffa1c518d477496e386f83e357323eef5"
+    },
+    "frame/0/step/1/quantized": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "1c366022812974d876d4dc2b41ab6143f4e65f49f4353a1d22aba17af434c7bd"
+    },
+    "frame/0/step/1/raw": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "202c33815300f1fcf397b4ea9d758ee2931737ceba48690a94aa62896f9dd59e"
+    },
+    "frame/0/step/2/combined": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "5963af1deb293c0ad016b009a79d4f23678846cc2826dd815419e9f15cc6ada7"
+    },
+    "frame/0/step/2/quantized": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "b16171e9ee7f8cceeb78390efb810085caac310bcef7525c1a04fcc3ee90ea4b"
+    },
+    "frame/0/step/2/raw": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "4ff5ab23aa7f46aabbca78bad3dc20697ece84c8908856940bc04759f3c41462"
+    },
+    "frame/1/step/0/combined": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "342598c4917db682c6b5f25c80ff3ee6236952790817ad53045e37a3f4fbac57"
+    },
+    "frame/1/step/0/quantized": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "3d198f90667e1686ba72f1e62225861655a14f8d33e3b9f0bef9d24b687b8374"
+    },
+    "frame/1/step/0/raw": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "0cbd0e4b11025fdc86dc6c915e42d6dcb70ecea2f76be7b54f41941ec93b8797"
+    },
+    "frame/1/step/1/combined": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "1669a71d2692dbbfb88e5fa1beb7ef3f41b8563b431c49e7a776f3317d8bff7b"
+    },
+    "frame/1/step/1/quantized": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "ea2d13be0f0c9979cee8395050672de1828d4c5d2784d3c5cf0edf77582d5c10"
+    },
+    "frame/1/step/1/raw": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "d71f3ba33b4a4078617b7f93878b43fed2fe66368138fd5152ba6497a630edf8"
+    },
+    "frame/1/step/2/combined": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "3912618b0c9c24723d1330bafb901552b45a00b9461b7f26995cb7eb8a053d15"
+    },
+    "frame/1/step/2/quantized": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "3d612a5f80daf4487a82c8e36f8eb6b2ed9ddbc2bbf4c05049eea1543e35f89c"
+    },
+    "frame/1/step/2/raw": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "36493ad63f5e8c561a0d43cd60ae15d9b82ff04cdc847708cd0c426bdbbfd5ff"
+    },
+    "frame/2/step/0/combined": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "3555be5b70a62c4d2971ff01839c39395a7d451d00b420d4100a9fc6719fed18"
+    },
+    "frame/2/step/0/quantized": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "75ef8c26e66d6b7e2150426edc99ab5b96f03122abf3ca04e600f913a825f790"
+    },
+    "frame/2/step/0/raw": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "72a129ff7a79791367c93db97f3a114a1c61421ed983c049db079541dc24ec7f"
+    },
+    "frame/2/step/1/combined": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "ddc07138630d8932c8afdf11aabab10c5072d2af85ec1cfcff43f64ed02a66d6"
+    },
+    "frame/2/step/1/quantized": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "b8339ce16b4a0f71e2f7ac26ae172cda79d2b845787ddee1ff7ffc14173466c6"
+    },
+    "frame/2/step/1/raw": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "9f90768b144620054f88a3e8e1662607133a273843359aa639aa965bdcd7cfa8"
+    },
+    "frame/2/step/2/combined": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "c0e4dadbf67f4038177d7fe20958b8031c1d63aa7528da9c260733dad46bdd7a"
+    },
+    "frame/2/step/2/quantized": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "2ac8192b6a8623c7e2b95c6e0f35a967f5ef59b1c44f74a09e52edae18d32553"
+    },
+    "frame/2/step/2/raw": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "42efde2f4d59e9777a2a8c7017a0d9b53e731d75d6cc97c6e10aabce49289f6a"
+    }
+  }
+}

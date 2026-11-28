@@ -1,0 +1,650 @@
+{
+  "purpose": "CPU numerical frame/rollout validation, not a benchmark",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint": {
+    "repository": "https://huggingface.co/eloialonso/diamond",
+    "revision": "5d4abca9af6ab1b3ab1c6fc228cacb7281130f7f",
+    "path": "atari_100k/models/Breakout.pt",
+    "scope": "denoiser only initially; checkpoint also contains reward/end and actor/critic weights"
+  },
+  "backend": "nd",
+  "device": "cpu()",
+  "batch": 2,
+  "frames": 3,
+  "steps_per_frame": 3,
+  "expected_denoiser_calls": 9,
+  "actual_denoiser_calls": 9,
+  "host_readback_guard": "passed",
+  "history_action_noise_protocol_exact": true,
+  "retained_autograd": false,
+  "frame_errors": [
+    {
+      "frame": 0,
+      "different_pixel_codes": 1,
+      "max_bin_difference": 1,
+      "float_exact": false
+    },
+    {
+      "frame": 1,
+      "different_pixel_codes": 3,
+      "max_bin_difference": 1,
+      "float_exact": false
+    },
+    {
+      "frame": 2,
+      "different_pixel_codes": 5,
+      "max_bin_difference": 1,
+      "float_exact": false
+    }
+  ],
+  "checks": {
+    "sigma_schedule": {
+      "pass": true
+    },
+    "frame/0/output": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 1,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/trajectory": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 4,
+      "elements": 98304,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/step/0/denoised": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 1,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/step/0/raw_model_output": {
+      "pass": true,
+      "max_abs": 7.063150405883789e-06,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/step/0/isolated_euler": {
+      "pass": true,
+      "max_abs": 0.0,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/step/1/denoised": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 2,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/step/1/raw_model_output": {
+      "pass": false,
+      "max_abs": 0.013518571853637695,
+      "outside_tolerance": 97,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/step/1/isolated_euler": {
+      "pass": true,
+      "max_abs": 0.0,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/step/2/denoised": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 1,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/step/2/raw_model_output": {
+      "pass": false,
+      "max_abs": 0.02140522003173828,
+      "outside_tolerance": 126,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/0/step/2/isolated_euler": {
+      "pass": true,
+      "max_abs": 0.0,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/output": {
+      "pass": false,
+      "max_abs": 0.007843144237995148,
+      "outside_tolerance": 3,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/trajectory": {
+      "pass": false,
+      "max_abs": 0.007843144237995148,
+      "outside_tolerance": 24,
+      "elements": 98304,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/step/0/denoised": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 9,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/step/0/raw_model_output": {
+      "pass": false,
+      "max_abs": 0.0023968517780303955,
+      "outside_tolerance": 268,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/step/0/isolated_euler": {
+      "pass": true,
+      "max_abs": 0.0,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/step/1/denoised": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 9,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/step/1/raw_model_output": {
+      "pass": false,
+      "max_abs": 0.014043092727661133,
+      "outside_tolerance": 458,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/step/1/isolated_euler": {
+      "pass": true,
+      "max_abs": 0.0,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/step/2/denoised": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 3,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/step/2/raw_model_output": {
+      "pass": false,
+      "max_abs": 0.021958183497190475,
+      "outside_tolerance": 422,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/1/step/2/isolated_euler": {
+      "pass": true,
+      "max_abs": 0.0,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/output": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 5,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/trajectory": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 21,
+      "elements": 98304,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/step/0/denoised": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 5,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/step/0/raw_model_output": {
+      "pass": false,
+      "max_abs": 0.006279706954956055,
+      "outside_tolerance": 132,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/step/0/isolated_euler": {
+      "pass": true,
+      "max_abs": 0.0,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/step/1/denoised": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 7,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/step/1/raw_model_output": {
+      "pass": false,
+      "max_abs": 0.014713943004608154,
+      "outside_tolerance": 156,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/step/1/isolated_euler": {
+      "pass": true,
+      "max_abs": 0.0,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/step/2/denoised": {
+      "pass": false,
+      "max_abs": 0.00784313678741455,
+      "outside_tolerance": 5,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/step/2/raw_model_output": {
+      "pass": false,
+      "max_abs": 0.02337801456451416,
+      "outside_tolerance": 281,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "frame/2/step/2/isolated_euler": {
+      "pass": true,
+      "max_abs": 0.0,
+      "outside_tolerance": 0,
+      "elements": 24576,
+      "rtol": 0.0001,
+      "atol": 1e-05
+    }
+  },
+  "strict_reference_checks_pass": false,
+  "sources_sha256": {
+    "needle_implementation/python/needle/models/diamond/__init__.py": "3a4ffb2eff64ed1a0a592d1492f2d5f656da8774e685e6997395e2de9454ead2",
+    "needle_implementation/python/needle/models/diamond/adapter.py": "30110f46371f38632b785257546507bcc3554f3c02c75eb8ea1cbea3fd246846",
+    "needle_implementation/python/needle/models/diamond/blocks.py": "61e1872d8a0c22f64ee62cbfc7982dcdab5790cb2ed021dac77575a6308d5f5f",
+    "needle_implementation/python/needle/models/diamond/config.py": "a0c8dfda7c03e87b475c3918dd7242da48149feaf96bf572cd86cdc54790aa9b",
+    "needle_implementation/python/needle/models/diamond/loading.py": "a4bc1f863701452ebce6f3c90348b4004a17d7a4d816a195f0731f959ecd3614",
+    "needle_implementation/python/needle/models/diamond/model.py": "842862855b19ee97dd3089b21d3e9cb75b27d425e2b28378618fa18d14bfea0d",
+    "needle_implementation/python/needle/models/diamond/sampling.py": "e0faa5891d88f8201e98968c1266de7cdd6f834faea85cea8aee83358793acda"
+  },
+  "arrays": {
+    "final_actions": {
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "33dd15150d4efff27184617e8bcf45d229934f9da5fbfbe9950c97d48670caf9"
+    },
+    "final_history": {
+      "shape": [
+        2,
+        4,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "9411f2d79acc0c857f39eee68e597de62a29a65cdebacc7ea51b3abc8ed21a49"
+    },
+    "frame/0/actions": {
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "4b51a354349680c6d805df03e0ad76d05cac74cd65d310fc9a3367be5f733405"
+    },
+    "frame/0/history": {
+      "shape": [
+        2,
+        4,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "e4efd75a485ce80be7b548ff92d14fa0a42ab8b5773e7d560f1cfde4f1859d16"
+    },
+    "frame/0/output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "63083c59120d526070f35e401b6b0585db50e5e368f02a62ea87a0300d049515"
+    },
+    "frame/0/step/0/denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "0f18bf355a4f8e6e652ff166c55eff26b5ffc3846e921c5a1c6edde3db93acc2"
+    },
+    "frame/0/step/0/raw_model_output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "5d1ccfe5bc465b7d45e4dbdf49bc975b22e201a7c0592cc1c865b99a5bbbc430"
+    },
+    "frame/0/step/1/denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "83cff55bc08da2ae09fbb4a5dbbbb4c24ff955f879c1682d23a1316537fcce37"
+    },
+    "frame/0/step/1/raw_model_output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "810a667daa5a51620700f5f646c0b376af774f3b0087431316a74a1b4d6c7b6e"
+    },
+    "frame/0/step/2/denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "4c2247d66f603f11f463785b73f6ebd6e0997e9bfd90e981aa5707c4d1d0f62f"
+    },
+    "frame/0/step/2/raw_model_output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "b0ebf0268d3c9543c2bc9302f7c312107c7c6fbed2853e81002780a23a91e70a"
+    },
+    "frame/0/trajectory": {
+      "shape": [
+        4,
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "04a613b1d510b0e1e2ea0971b7c6d0285b202f73753f21b6be98516d4d918749"
+    },
+    "frame/1/actions": {
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "dda7092eb47b36ac09f9b3cadd932655d173ff8f9bd380ad9e92504293d7ff6d"
+    },
+    "frame/1/history": {
+      "shape": [
+        2,
+        4,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "af368f2aa902e6c499aa9ac52aab3466032ab11613099fee955422cf317bde50"
+    },
+    "frame/1/output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "581babcddc4454c36d3dba2499ad28efd85b39ce2e166fe2206880fd8d7dca8a"
+    },
+    "frame/1/step/0/denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "470aeb9c6fb8b3560b28c745d100e85d84980db5289827678464d65416f59a6e"
+    },
+    "frame/1/step/0/raw_model_output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "957354c2b63f86599f590bfd92a0697c747afe2a986f22bdb562e336bfd356ba"
+    },
+    "frame/1/step/1/denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "8437f2d3430bd43e3283bf3ebe51cd3234489f96c040c50e79619f867865d097"
+    },
+    "frame/1/step/1/raw_model_output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "21db5f5ab7e7e0f113aa1236ed679f1121417dbf2379991d18e358b74693a850"
+    },
+    "frame/1/step/2/denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "cb0055dee01c6768bd06a930afa9cecc77457c972ec59ce4f48f18b28d831b85"
+    },
+    "frame/1/step/2/raw_model_output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "73a4252c919c4be4c32b0b0c69bab949f5ffda5614babfa15a6d8fc0734c2a7d"
+    },
+    "frame/1/trajectory": {
+      "shape": [
+        4,
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "0f13eb703b029b7e2c7013ad1cbc82a992c5d0f80ec32cf3a0204dc2ab8170b3"
+    },
+    "frame/2/actions": {
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "a80acde3768e7e5f76aa24132ce844747ee58d21c25b23053a58b6d69f74168e"
+    },
+    "frame/2/history": {
+      "shape": [
+        2,
+        4,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "350e6a91a4e785b7152d0d69c741fb4888768484f6d260884d68d78bee961aff"
+    },
+    "frame/2/output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "4857c5c7eb9668eca2a0502a8db978862f6ecacad8088b21e2d7925f43cfbc90"
+    },
+    "frame/2/step/0/denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "e988d692dc8ac7f19576dbfd524b07e858b951a5c5c2100c37d08d00e68c12b9"
+    },
+    "frame/2/step/0/raw_model_output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "08a5355a5f94d0819ed9015633172f19a7f08135b9edadfe952c19837e9e4ee9"
+    },
+    "frame/2/step/1/denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "d3b43d9c192d9cc88ebbd0e050ca9196cd402faff60d66fe9f420af5a3c2d852"
+    },
+    "frame/2/step/1/raw_model_output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "e58c4a652e3dc60ad1168154f01a18c2cc94c08223deaee40915f95d1f00ed63"
+    },
+    "frame/2/step/2/denoised": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "158baa881c4bf0924468f739312838374903edea585c784096e897005e91719f"
+    },
+    "frame/2/step/2/raw_model_output": {
+      "shape": [
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "b0effecac30ec65d1e3fbbc8aa07b6f7e7a6185b878cef3c7d77dbb654fd62cc"
+    },
+    "frame/2/trajectory": {
+      "shape": [
+        4,
+        2,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "510840854851d01ef4e941dd5f53cbf0842a96b320180b396b73480cf220b67d"
+    },
+    "sigmas": {
+      "shape": [
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "983a8f20ba2a9c079274a7dc6bdf9f6f62745f1264b8f3df75f5b48a3a68fdb7"
+    }
+  }
+}

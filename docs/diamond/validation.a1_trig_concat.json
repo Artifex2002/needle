@@ -1,0 +1,35 @@
+{
+  "step": "A1 trigonometry and concatenation subset",
+  "implementation": "Needle autograd, device-native concat/splits, own native elementwise kernels",
+  "reference_cases": 10,
+  "reference_arrays": 55,
+  "reference": "isolated torch 2.4.1 and unmodified pinned DIAMOND FourierFeatures with checkpoint buffer",
+  "numpy_regression_tests": {
+    "passed": 186,
+    "skipped": 1
+  },
+  "ndarray_regression_tests": {
+    "passed": 213,
+    "skipped": 4,
+    "devices": [
+      "cpu_numpy",
+      "compiled C++ cpu"
+    ]
+  },
+  "ruff_new_code": "passed",
+  "fixture_integrity": "passed",
+  "cuda_source_added": true,
+  "cuda_compiled": false,
+  "cuda_executed": false,
+  "full_needle_denoiser_parity": false,
+  "sources_sha256": {
+    "needle_implementation/python/needle/ops/ops_trigonometric.py": "7a59f89d4028834fbb0ba782bf72ed9a5ce9d2b3df8415d112061a39bdced9b4",
+    "needle_implementation/python/needle/ops/ops_concat.py": "7b6664633d220aaad0eb98f6cefd3ae8f9c3c56038c1ec5ff0ef857f6b238ee4",
+    "needle_implementation/python/needle/backend_ndarray/ndarray.py": "35424bda29ed882880568e9caf982c715a88ee9dee3176a4fa4a8f939fcd701e",
+    "needle_implementation/python/needle/backend_ndarray/ndarray_backend_numpy.py": "72575bf8a3af0c1e066107b7db62e012c0396089953d56a4d386013b0eeefcfc",
+    "needle_implementation/src/ndarray_backend_cpu.cc": "f82249560832547a935b63da8bacccc097759d13aca58ed702c95df676cd0b81",
+    "needle_implementation/src/ndarray_backend_cuda.cu": "9f876c84d99b8904214f6262696d2584086d9dc25ca9c6ce1a2cb3208b720fa1",
+    "needle_implementation/tests/diamond/test_trig_concat.py": "58935c15026be41095abe5ce745ba11389a60fba6d277fd81154c7bc40ede582",
+    "needle_implementation/tools/reference/export_trig_concat.py": "2f3b7888e133ea4ccd7d9be26d9496df7556d05f3b85f6ecdf81fe75dc1ef7ae"
+  }
+}

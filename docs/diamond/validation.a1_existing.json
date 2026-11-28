@@ -1,0 +1,44 @@
+{
+  "step": "A1 existing DIAMOND operator audit",
+  "source_repository": "https://github.com/eloialonso/diamond",
+  "source_commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965",
+  "reference_cases": 14,
+  "reference_arrays": 145,
+  "reference_torch": "2.4.1",
+  "numpy_regression_tests": {
+    "passed": 229,
+    "skipped": 1
+  },
+  "ndarray_regression_tests": {
+    "passed": 281,
+    "skipped": 7,
+    "devices": [
+      "cpu_numpy",
+      "compiled C++ cpu"
+    ]
+  },
+  "legacy_convolution_selection": {
+    "passed": 46,
+    "deselected": 139,
+    "device": "cpu",
+    "local_reference_torch": "2.7.1"
+  },
+  "fixture_integrity_tests": 4,
+  "covered_cpu_numerical_gate": "passed",
+  "correctness_fixes": [
+    "odd stride-2 convolution backward extent",
+    "NumPy scalar classification",
+    "scalar fixture shape metadata"
+  ],
+  "remaining_embedding_host_readback": true,
+  "cuda_executed": false,
+  "full_needle_denoiser_parity": false,
+  "sources_sha256": {
+    "needle_implementation/python/needle/ops/ops_mathematic.py": "661848578ab1b709aba0cb523bf32b141b3cbb3ae7992ae9db32a01b57094966",
+    "needle_implementation/tests/diamond/test_existing_ops.py": "55036ba8757ce4b2c5bf14495884f8f261c77bf03a648a3f70cf88c10a4ad7aa",
+    "needle_implementation/tools/reference/export_existing_ops.py": "e98088c3ed455a314b648fa4f936ea13d95f06dbb25064e7509b927e65628f86",
+    "needle_implementation/tools/reference/fixture_io.py": "ef4e913cbc8dc1bb04659ac134cfbc43af80ff9d4ead9de994476d99649a6bba",
+    "needle_implementation/tools/reference/test_fixture_io.py": "4a0b1aa47c6b93801ba6006639d9fa1fa32affb50599fd6fde676ff708ad879d",
+    "needle_implementation/tests/hw4/test_conv.py": "c4d30389294f1b7d5640feb2dc07474cdb45da9320e56a6790f48d9f84776a9c"
+  }
+}

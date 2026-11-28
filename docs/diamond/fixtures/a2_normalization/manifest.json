@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "exporter_sha256": "cd9c286394e9687d8e54bd61c74c8a05ab5a9ffcdb84f7e143ac8822375bc5b1",
+  "purpose": "identical-input high-resolution adaptive normalization regression",
+  "archives": {
+    "arrays.npz": {
+      "cond": {
+        "shape": [
+          1,
+          256
+        ],
+        "dtype": "float32",
+        "sha256": "adc536d4f91a97e1726452d81df3998e20db96808ba6c6e0854f0fad3adf3846"
+      },
+      "linear.bias": {
+        "shape": [
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "67d33be3267956223f548e634b0341f9d5afb1f10e0c7d2d471084a9e112fd00"
+      },
+      "linear.weight": {
+        "shape": [
+          128,
+          256
+        ],
+        "dtype": "float32",
+        "sha256": "f1d7b26644210ce37b76226044fa77e4f105c36ced8ba915056a3e3abf951a07"
+      },
+      "mean64": {
+        "shape": [
+          1,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "a6f49b41b4940f3f2e68a3bdd1be19b58528ef5e785bed400928e20b933ca264"
+      },
+      "normalized": {
+        "shape": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9b4e5931aeb2ac5627995a5481fa1e5b03f29d6ecc362dc0791f2fbe3f919df5"
+      },
+      "output": {
+        "shape": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6c838524b02537825387617d9c11d8b43cff6e464f9e9e47a1fca053f734f4a4"
+      },
+      "variance64": {
+        "shape": [
+          1,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "3b0ceffd42f29ff6e91fa69fdca04f849d3c5b8f4bbcdf67def5f341ea3238fa"
+      },
+      "x": {
+        "shape": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ed3d5b15c7becef09b782386371d76328d70febb5fada2fb8d4de70bb4461074"
+      }
+    }
+  },
+  "files_sha256": {}
+}
