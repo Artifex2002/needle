@@ -117,3 +117,9 @@ DIAMOND quantization fixtures, including uint8-bin boundaries. See
 embedding, full middle-attention, and EDM coefficient oracles. See
 `docs/diamond/a1_existing_ops.md` for the targeted CPU gate, regression fixes,
 float64 long-reduction oracle, and remaining device-readback follow-up.
+
+`export_a2_reference.py` reproduces original float32 blocks exactly and exports
+independent float64 precision oracles plus the actual 64x64 normalization probe.
+The Needle-only `tools/diamond_parity.py` checks full calls and the early one-node
+graph. See `docs/diamond/a2_model.md` for gates, quantized boundary differences,
+CPU regeneration commands and the remaining A3 work.

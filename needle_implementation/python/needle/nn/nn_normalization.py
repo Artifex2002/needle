@@ -35,11 +35,16 @@ class GroupNorm(Module):
         if len(x.shape) < 2 or x.shape[1] != self.num_channels or any(d < 1 for d in x.shape):
             raise ValueError("GroupNorm expects nonempty (N, num_channels, ...) input")
         count = math.prod(x.shape[1:]) // self.num_groups
-        grouped = x.reshape((x.shape[0], self.num_groups, count))
-        stats_shape = (x.shape[0], self.num_groups, 1)
-        mean = (grouped.sum(axes=(2,)) / count).reshape(stats_shape)
+        # Keep channel/spatial axes separate. A single native float32 sum over
+        # C/group*H*W accumulates avoidable error at 64x64; bounded per-axis
+        # reductions compute the same population statistics more accurately.
+        grouped = x.reshape((x.shape[0], self.num_groups, self.num_channels//self.num_groups)
+                            + tuple(x.shape[2:]))
+        axes = tuple(range(2, len(grouped.shape)))
+        stats_shape = (x.shape[0], self.num_groups)+(1,)*len(axes)
+        mean = (grouped.sum(axes=axes) / count).reshape(stats_shape)
         centered = grouped - mean.broadcast_to(grouped.shape)
-        variance = (centered * centered).sum(axes=(2,)) / count
+        variance = (centered * centered).sum(axes=axes) / count
         inverse_std = ((variance + self.eps) ** -0.5).reshape(stats_shape)
         normalized = (centered * inverse_std.broadcast_to(grouped.shape)).reshape(x.shape)
         if self.weight is None:

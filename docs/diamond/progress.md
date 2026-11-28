@@ -2,12 +2,12 @@
 
 ## Current position
 
-A0 is complete for the CPU reference. A1's normalization/activation, trig/concat,
-and image-operator batches are implemented and CPU-tested. The covered
-existing-operator audit also passes. The next gate is assembling the actual
-Needle denoiser and comparing per-block outputs. There is no
-full Needle DIAMOND numerical parity, CUDA validation, or real-model serving
-performance result yet.
+A0/A1 CPU reference and operator work is complete for the pinned target. A2's
+own Needle observation denoiser, checkpoint-array loader and early graph node
+are implemented. First raw denoiser calls pass the original CPU tolerance at
+batches 1 and 2. One batch-1 quantized pixel differs by one bin; batch 2 is exact
+after quantization. Next are a full three-step frame and a short rollout (A3).
+CUDA, full runtime-loop integration and real-model benchmarks remain pending.
 
 | Milestone | Status | Evidence / remaining gate |
 | --- | --- | --- |
@@ -19,8 +19,8 @@ performance result yet.
 | A1 sin/cos/concat/splits | Implemented and CPU-validated | Outputs, first/second derivatives, unequal splits and saved-checkpoint Fourier calculation. |
 | A1 nearest upsample/clamp/floor/quantization | Implemented and CPU-validated | Exact output/reference equality, gradients where defined, all uint8 bins and boundary cases. |
 | A1 existing-operator audit | Covered CPU gate passed | Checkpoint-backed convolution/embedding/conditioning/middle attention and scalar/per-row EDM checks; see [audit](a1_existing_ops.md). |
-| A2 blocks, U-Net and Needle weight loader | Pending | Assemble from our own code, load exported arrays, compare per-block outputs. |
-| A3 one call / one frame / rollout | Pending for Needle | Same actions/noise as the reference; batch sizes 1 and 2; wrap first matching call as a Component immediately. |
+| A2 blocks, U-Net and Needle weight loader | Implemented for pinned config | All 235 parameters/Fourier buffer loaded; raw-output gates pass; blocks checked against independent reference precision. See [A2 report](a2_model.md). |
+| A3 one call / one frame / rollout | First-call and early graph checkpoints reached | Raw calls at batches 1/2 pass; one-node graph matches standalone exactly. Full frame/rollout still pending. |
 | A4 performance groundwork | Pending | Profile actual U-Net and replace Python-loop batched matmul as justified; GPU experiments through user-run Colab. |
 | Stage 7 integrated Diamond runtime | Pending | Nested rollout/denoise loops, history ownership/edges, mixed-step sigma correctness. |
 | Stage 8 full real-model validation | Pending | Isolation, arrivals, mixed limits, stream accounting, failure/cancellation cleanup. |
@@ -29,15 +29,15 @@ performance result yet.
 ## Current validation
 
 On this Mac, all work was CPU-only. Current combined runtime/harness/Diamond
-primitive suites: **229 passed, 1 skipped** on the NumPy backend;
-**281 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
+primitive suites: **255 passed, 1 skipped** on the NumPy backend;
+**312 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
 The CPU-only legacy convolution selection also passes 46 cases. Counts differ because NDArray parametrizes both CPU devices. Skips concern
 float64/device-specific checks. New reference exporters are isolated; implementation
 and tests load plain arrays without PyTorch. Ruff and integrity checks passed.
 
 Reports: [normalization](a1_normalization.md), [trig/concat](a1_trig_concat.md),
 [image operations](a1_image.md), [existing-operator audit](a1_existing_ops.md),
-[operator checklist](operator_audit.md).
+[operator checklist](operator_audit.md), [A2 model/loader/parity](a2_model.md).
 
 Reference subtleties are recorded rather than hidden: low-variance GroupNorm
 checks use float64 accuracy oracles, and one reference direct-call pixel changes
@@ -74,16 +74,18 @@ not establish that these follow-ups are resolved.
 | 5ac5485 | Needle GroupNorm, adaptive GroupNorm and stable SiLU. |
 | ad22308 | Differentiable trigonometry, native CPU support and concatenation. |
 | cdd4d94 | Integer nearest upsampling, clamp/floor, exact DIAMOND quantization. |
+| db96370 | DIAMOND operator audits, scalar/stride fixes and fixture integrity. |
 
-The existing-operator audit, narrow correctness fixes, and its fixtures are currently uncommitted. No changes have
+The A2 model, loader/adapter, precision regression and validation reports are currently uncommitted. No changes have
 been pushed. CUDA trig/floor source is present but has not been compiled or run;
 notify the user and provide a Colab notebook before any GPU experiment or baseline.
 
 ## Immediate next work
 
-Implement A2 conditional residual/attention blocks, Fourier/conditioning module,
-down/up blocks, U-Net, and the framework-independent checkpoint-array loader.
-Use the pinned reference traces for per-block parity. Resolve the existing action
-embedding one-hot host readback before device-pure execution/capture; its CPU
-numerical behavior already matches the reference. The first
-complete matching denoiser call is the next integration checkpoint.
+Implement the standalone three-step Euler frame sampler and short rollout with
+fixed supplied noise/actions (A3), keeping histories invariant during denoising.
+Preserve the documented one-pixel quantization boundary diagnostic rather than
+claiming bitwise reference equality. The DIAMOND action embedding host readback
+is resolved by its new device-resident path; the generic legacy embedding is
+unchanged. Full loop/state integration, earlier runtime review follow-ups, native
+batched-kernel performance work and CUDA/benchmark validation remain pending.

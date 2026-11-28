@@ -166,6 +166,15 @@ clamp/floor, and detached float32 uint8-grid quantization. See
 [normalization validation](a1_normalization.md) and
 [trig/concat validation](a1_trig_concat.md), [image operations](a1_image.md),
 and [overall progress](progress.md). The [existing-operator audit](a1_existing_ops.md)
-now passes the covered CPU numerical gate. Next: A2 blocks, U-Net and the
-checkpoint-array loader. Embedding host readback/native batched-kernel work remain
-open; CUDA is unvalidated.
+passes the covered CPU numerical gate. A2 assembly and the DIAMOND-specific
+action lookup are now implemented; see below. Native batched-kernel work and
+CUDA validation remain open.
+
+## A2 observation denoiser implemented
+
+The full from-scratch Needle observation denoiser, strict plain-array loader, and
+one-node runtime checkpoint are implemented. Raw CPU calls at batches 1/2 pass
+the original reference tolerance. The graph matches standalone execution exactly;
+one batch-1 quantized pixel differs from the reference by one bin. See
+[A2 results and precision methodology](a2_model.md). Next is A3 frame sampling and
+a short supplied-action/noise rollout. CUDA remains unvalidated.

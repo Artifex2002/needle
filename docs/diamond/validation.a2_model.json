@@ -1,0 +1,71 @@
+{
+  "step": "A2 pinned DIAMOND observation denoiser",
+  "parameters": 235,
+  "checkpoint_buffers": 1,
+  "scope": "float32 Atari observation denoiser; CPU only",
+  "numpy_regression_tests": {
+    "passed": 255,
+    "skipped": 1
+  },
+  "ndarray_regression_tests": {
+    "passed": 312,
+    "skipped": 7,
+    "devices": [
+      "cpu_numpy",
+      "compiled C++ cpu"
+    ]
+  },
+  "full_call_runs": {
+    "native_b1": {
+      "all_checks_pass": true,
+      "initial_strict_trace_pass": false,
+      "quantized_exact": false,
+      "quantized_different_pixels": 1,
+      "max_quantized_bin_difference": 1,
+      "minimal_graph_matches_standalone": true,
+      "forward_host_readback_guard": "passed",
+      "retained_autograd": false
+    },
+    "native_b2": {
+      "all_checks_pass": true,
+      "initial_strict_trace_pass": true,
+      "quantized_exact": true,
+      "quantized_different_pixels": 0,
+      "max_quantized_bin_difference": 0,
+      "minimal_graph_matches_standalone": null,
+      "forward_host_readback_guard": "passed",
+      "retained_autograd": false
+    },
+    "numpy_b1": {
+      "all_checks_pass": true,
+      "initial_strict_trace_pass": false,
+      "quantized_exact": false,
+      "quantized_different_pixels": 1,
+      "max_quantized_bin_difference": 1,
+      "minimal_graph_matches_standalone": true,
+      "forward_host_readback_guard": "passed",
+      "retained_autograd": false
+    }
+  },
+  "raw_gate": {
+    "rtol": 0.0001,
+    "atol": 1e-05
+  },
+  "block_gate": "Independent FP64 oracle; per-block atol=1e-5+max reference FP32 self-error; rtol=1e-4. Initial strict diagnostics retained.",
+  "normalization_identical_input_error_before": 0.0002422332763671875,
+  "normalization_identical_input_error_after": 2.384185791015625e-06,
+  "cuda_executed": false,
+  "full_frame_or_rollout_verified": false,
+  "sources_sha256": {
+    "needle_implementation/python/needle/models/diamond/loading.py": "a4bc1f863701452ebce6f3c90348b4004a17d7a4d816a195f0731f959ecd3614",
+    "needle_implementation/python/needle/models/diamond/config.py": "a0c8dfda7c03e87b475c3918dd7242da48149feaf96bf572cd86cdc54790aa9b",
+    "needle_implementation/python/needle/models/diamond/adapter.py": "30110f46371f38632b785257546507bcc3554f3c02c75eb8ea1cbea3fd246846",
+    "needle_implementation/python/needle/models/diamond/__init__.py": "3a4ffb2eff64ed1a0a592d1492f2d5f656da8774e685e6997395e2de9454ead2",
+    "needle_implementation/python/needle/models/diamond/model.py": "842862855b19ee97dd3089b21d3e9cb75b27d425e2b28378618fa18d14bfea0d",
+    "needle_implementation/python/needle/models/diamond/blocks.py": "61e1872d8a0c22f64ee62cbfc7982dcdab5790cb2ed021dac77575a6308d5f5f",
+    "needle_implementation/python/needle/nn/nn_normalization.py": "d8af8d00267e016bcd18add26680ad203881d516af12910363103964ea7270d5",
+    "needle_implementation/tools/diamond_parity.py": "18bbab62bf1b551fdbc7269810d3cdcfb578db891989412dd0669f7af51e51e5",
+    "needle_implementation/tools/reference/export_a2_reference.py": "cd9c286394e9687d8e54bd61c74c8a05ab5a9ffcdb84f7e143ac8822375bc5b1",
+    "needle_implementation/tests/diamond/test_model_loading.py": "08da22df6324b5c1cd96c7b8d3418e42553d86a2d836940e6cbf5b896d5ecc9b"
+  }
+}

@@ -10,7 +10,7 @@
 - **Done — Stage 4** (Akshita): `Scheduler` with fair node selection, `batch_key` grouping, row/request caps, admission and refill between rounds, padding/masks, device-native concat/split, per-round traces. See `needle_implementation/docs/stage4_scheduler.md`.
 - **Done — Stage 5** (Akshita): model registry, YAML/JSON deployment config, `Server` (`submit` / `poll` / `result` / `cancel`, background mode, bounded request-tagged events incl. streamed partials), three generality demos. See `needle_implementation/docs/stage5_serving.md`.
 - **Started — Track C tooling** (Varun): validation + benchmark harness in `needle_implementation/python/needle/harness/`, see `needle_implementation/docs/track_c_harness.md`. Runs on a DIAMOND-shaped toy model; waits on Stages 6–7 for the real one.
-- **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). The covered A1 CPU numerical audit passes; A2 full Needle model assembly, Stage 7 integration, and Stages 8–9 on real DIAMOND remain pending.
+- **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). The covered A1 CPU numerical audit and A2 observation-denoiser assembly/load are complete; first full raw calls pass CPU reference tolerances at batches 1/2 and the early one-node graph matches standalone. See [A2 report](diamond/a2_model.md). A3 full-frame/rollout, A4 performance work, Stage 7 loop integration, and Stages 8–9 remain pending.
 
 ### Known gaps carried forward
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
@@ -46,7 +46,7 @@ A0 is complete for the synthetic CPU denoiser/observation-rollout reference: pin
 
 ### A1. Operator audit and missing ops
 
-**CPU numerical gate passed for covered pinned-DIAMOND paths:** GroupNorm/AdaGroupNorm, SiLU, sin/cos, differentiable concat, nearest upsample, clamp/floor/uint8-grid quantization, existing convolution/embedding/conditioning, middle attention, and EDM coefficients. See [normalization](diamond/a1_normalization.md), [trig/concat](diamond/a1_trig_concat.md), [image-op validation](diamond/a1_image.md), and [overall progress](diamond/progress.md). See [existing-operator audit and fixes](diamond/a1_existing_ops.md). Next is A2 model assembly and checkpoint-array loading. The embedding host readback and A4 native-batched-kernel work remain open; CUDA is unvalidated.
+**CPU numerical gate passed for covered pinned-DIAMOND paths:** GroupNorm/AdaGroupNorm, SiLU, sin/cos, differentiable concat, nearest upsample, clamp/floor/uint8-grid quantization, existing convolution/embedding/conditioning, middle attention, and EDM coefficients. See [normalization](diamond/a1_normalization.md), [trig/concat](diamond/a1_trig_concat.md), [image-op validation](diamond/a1_image.md), and [overall progress](diamond/progress.md). See [existing-operator audit and fixes](diamond/a1_existing_ops.md). A2 model assembly/loading and the first-call graph checkpoint are now implemented; see [A2 evidence](diamond/a2_model.md). The DIAMOND action embedding now stays on-device; the generic legacy embedding is unchanged. A4 native-batched-kernel work and CUDA validation remain open.
 
 Starting draft based on DIAMOND's `blocks.py` / `denoiser.py` / `diffusion_sampler.py` vs. our hw4 Needle. **A0's inventory overrides this table.**
 
@@ -71,6 +71,8 @@ Each new op gets forward + backward + a PyTorch parity test, written the same wa
 
 ### A2. Blocks and U-Net
 
+**Implemented for the pinned Atari observation denoiser:** own Needle blocks/U-Net, strict loading of all 235 parameters and the Fourier buffer, device-resident action embedding, CPU first-call parity at batches 1/2, and bit-identical standalone versus one-node graph execution. Per-block gates distinguish measured reference float32 roundoff from exact comparison; one batch-1 quantized pixel differs by one bin. See [A2 report](diamond/a2_model.md).
+
 1. Implement blocks: residual block with adaptive GroupNorm, attention block, down/upsample, Fourier features, action embedding, conditioning projection.
 2. Assemble the conditional U-Net and the denoiser wrapper (EDM scalings, clamp, quantization).
 3. Write the checkpoint → Needle weight loader (layout conversions, buffers).
@@ -78,6 +80,8 @@ Each new op gets forward + backward + a PyTorch parity test, written the same wa
 **Exit:** per-block outputs match the fixtures within documented tolerances.
 
 ### A3. Early go/no-go checkpoints (report to the team as each lands)
+
+**Reached:** first complete denoiser call at batches 1/2 within the original raw-output tolerance, and the early Component/SerialExecutor checkpoint. **Next:** one full Euler frame and short rollout with supplied actions/noise. Quantized boundary differences are recorded; no full-frame/rollout or performance claim yet.
 
 | Checkpoint | What it proves |
 |---|---|
