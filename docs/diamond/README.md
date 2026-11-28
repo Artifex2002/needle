@@ -187,3 +187,6 @@ For remaining runtime work and fair speed comparisons, see
 
 The full runtime rollout graph and real-model harness spec are now implemented.
 See [Stage 7 correctness evidence and usage](stage7_runtime.md).
+
+The pinned-checkpoint Stage 8 CPU campaign now passes all 18 checks on both
+backends; see [validation results and limitations](stage8_validation.md).

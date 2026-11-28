@@ -13,7 +13,9 @@ crossings: all nine raw calls pass at batches 1/2, and correcting only the
 identified crossing values in a diagnostic rerun restores every rollout state
 exactly. See [precision evidence](a3_precision.md); this is not a production fix.
 The full runtime loop graph and real-model harness spec are now implemented;
-see [Stage 7 evidence](stage7_runtime.md). CUDA and real-model benchmarks remain pending.
+see [Stage 7 evidence](stage7_runtime.md). The broader pinned-checkpoint CPU validation campaign now passes all 18 checks
+on both backends; see [Stage 8 evidence](stage8_validation.md). CUDA and real-model
+benchmarks remain pending.
 
 | Milestone | Status | Evidence / remaining gate |
 | --- | --- | --- |
@@ -29,7 +31,7 @@ see [Stage 7 evidence](stage7_runtime.md). CUDA and real-model benchmarks remain
 | A3 one call / one frame / rollout | Sampler/rollout implemented; strict numerical gate open | Independent control oracles pass. Real-checkpoint CPU runs at batches 1/2 finish with 1/3/5 one-bin pixel differences; see [A3 report](a3_sampling.md). |
 | A4 performance groundwork | Pending | Profile actual U-Net and replace Python-loop batched matmul as justified; GPU experiments through user-run Colab. |
 | Stage 7 integrated Diamond runtime | Implemented; initial CPU gate passed | Full nested loops, explicit history edges, row-specific sigma; real Breakout serial/scheduler results exactly match standalone at batches up to 2. |
-| Stage 8 full real-model validation | Spec implemented; broader pinned-checkpoint campaign pending | Full generic harness passes on a small real denoiser; Breakout smoke emits 5 exact frames / 13 denoiser row evaluations. |
+| Stage 8 real-model CPU validation | Covered CPU gate passed; broader hardware/data coverage open | Pinned Breakout passes all 18 checks on native and NumPy CPU, including order, arrivals, mixed limits, cleanup, streams and repeated waves; see [Stage 8 evidence](stage8_validation.md). |
 | Stage 9 real-model benchmarks | Pending | Same-work serial / serial-runtime / fixed-cohort / continuous comparisons, ablations and load sweeps. |
 
 ## Current validation
@@ -44,7 +46,7 @@ and tests load plain arrays without PyTorch. Ruff and integrity checks passed.
 Reports: [normalization](a1_normalization.md), [trig/concat](a1_trig_concat.md),
 [image operations](a1_image.md), [existing-operator audit](a1_existing_ops.md),
 [operator checklist](operator_audit.md), [A2 model/loader/parity](a2_model.md), [A3 sampling](a3_sampling.md), [precision diagnosis](a3_precision.md),
-[benchmark readiness](benchmark_readiness.md), [Stage 7 runtime](stage7_runtime.md).
+[benchmark readiness](benchmark_readiness.md), [Stage 7 runtime](stage7_runtime.md), [Stage 8 validation](stage8_validation.md).
 
 Reference subtleties are recorded rather than hidden: low-variance GroupNorm
 checks use float64 accuracy oracles, and one reference direct-call pixel changes
@@ -98,9 +100,10 @@ each have two. The first crossing also occurs between reference float32/float64;
 the additional crossings do not. All 27 identical-input raw calls pass the
 original tolerance. Keep strict pixel failures visible and expand numerical
 coverage before claiming general fidelity. Stage 7 frame/denoise loops and the real DIAMOND harness spec are now
-implemented with initial CPU correctness evidence. Next expand Stage 8 on the
-pinned checkpoint and fix the benchmark accounting/timing gaps in
+implemented. The pinned-checkpoint CPU Stage 8 campaign now passes on both
+backends with exact comparisons, including cleanup and repeated waves. Next fix
+the benchmark accounting/timing gaps in
 [benchmark readiness](benchmark_readiness.md). The DIAMOND action embedding host readback
 is resolved by its new device-resident path; the generic legacy embedding is
-unchanged. Broader runtime validation, earlier review follow-ups, native
+unchanged. Higher concurrency/data coverage, earlier review follow-ups, native
 batched-kernel performance work and CUDA/benchmark validation remain pending.

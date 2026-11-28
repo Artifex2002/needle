@@ -105,10 +105,11 @@ correctness checks, not throughput benchmarks or CUDA validation.
 
 ## Remaining gates
 
-This lands the full runtime path and a real-model harness spec. Next expand
-Stage 8 on pinned checkpoint requests: reorderings, staggered arrivals, mixed
-limits, repeated waves, failures and cancellation. Keep the existing numerical
-reference discrepancy explicit and broaden observation inputs.
+This lands the full runtime path and a real-model harness spec. The follow-up
+[Stage 8 CPU campaign](stage8_validation.md) now passes all 18 checks on the pinned
+checkpoint on both backends. Keep the independent numerical reference discrepancy
+explicit and broaden observation inputs/concurrency. Benchmark measurement fixes
+remain next.
 
 The adapter pads future noise/action queues to the deployment bound and rotates
 them on device at frame boundaries. This is a bounded implementation baseline,
