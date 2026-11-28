@@ -25,6 +25,16 @@ class FixtureIntegrityTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         verify_arrays(path, records)
 
+    def test_scalar_shape_is_distinct_from_length_one_vector(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'arrays.npz'
+            records = write_arrays(path, {'sigma': np.asarray(5, dtype=np.float32)})
+            self.assertEqual(records['sigma']['shape'], [])
+            verify_arrays(path, records)
+            np.savez_compressed(path, sigma=np.asarray([5], dtype=np.float32))
+            with self.assertRaises(ValueError):
+                verify_arrays(path, records)
+
     def test_rejects_object_and_nonfinite_arrays(self):
         for value in (np.array([object()]), np.array([np.nan]), np.array([np.inf])):
             with self.assertRaises(ValueError):

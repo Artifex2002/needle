@@ -165,5 +165,7 @@ GroupNorm/AdaGroupNorm, SiLU, sin/cos, concat/splits, nearest upsampling,
 clamp/floor, and detached float32 uint8-grid quantization. See
 [normalization validation](a1_normalization.md) and
 [trig/concat validation](a1_trig_concat.md), [image operations](a1_image.md),
-and [overall progress](progress.md). Next: existing convolution, embedding,
-attention and EDM arithmetic audits. A1 is not yet complete; CUDA is unvalidated.
+and [overall progress](progress.md). The [existing-operator audit](a1_existing_ops.md)
+now passes the covered CPU numerical gate. Next: A2 blocks, U-Net and the
+checkpoint-array loader. Embedding host readback/native batched-kernel work remain
+open; CUDA is unvalidated.

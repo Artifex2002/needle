@@ -10,7 +10,7 @@
 - **Done — Stage 4** (Akshita): `Scheduler` with fair node selection, `batch_key` grouping, row/request caps, admission and refill between rounds, padding/masks, device-native concat/split, per-round traces. See `needle_implementation/docs/stage4_scheduler.md`.
 - **Done — Stage 5** (Akshita): model registry, YAML/JSON deployment config, `Server` (`submit` / `poll` / `result` / `cancel`, background mode, bounded request-tagged events incl. streamed partials), three generality demos. See `needle_implementation/docs/stage5_serving.md`.
 - **Started — Track C tooling** (Varun): validation + benchmark harness in `needle_implementation/python/needle/harness/`, see `needle_implementation/docs/track_c_harness.md`. Runs on a DIAMOND-shaped toy model; waits on Stages 6–7 for the real one.
-- **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). A1 operators are in progress; full Needle model implementation, Stage 7 integration, and Stages 8–9 on real DIAMOND remain pending.
+- **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). The covered A1 CPU numerical audit passes; A2 full Needle model assembly, Stage 7 integration, and Stages 8–9 on real DIAMOND remain pending.
 
 ### Known gaps carried forward
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
@@ -46,7 +46,7 @@ A0 is complete for the synthetic CPU denoiser/observation-rollout reference: pin
 
 ### A1. Operator audit and missing ops
 
-**In progress:** Completed CPU primitive batches: GroupNorm/AdaGroupNorm, SiLU, sin/cos, differentiable concat, nearest upsample, clamp/floor/uint8-grid quantization. See [normalization](diamond/a1_normalization.md), [trig/concat](diamond/a1_trig_concat.md), [image-op validation](diamond/a1_image.md), and [overall progress](diamond/progress.md). Existing convolution/embedding/attention/EDM audits remain pending. CUDA is unvalidated.
+**CPU numerical gate passed for covered pinned-DIAMOND paths:** GroupNorm/AdaGroupNorm, SiLU, sin/cos, differentiable concat, nearest upsample, clamp/floor/uint8-grid quantization, existing convolution/embedding/conditioning, middle attention, and EDM coefficients. See [normalization](diamond/a1_normalization.md), [trig/concat](diamond/a1_trig_concat.md), [image-op validation](diamond/a1_image.md), and [overall progress](diamond/progress.md). See [existing-operator audit and fixes](diamond/a1_existing_ops.md). Next is A2 model assembly and checkpoint-array loading. The embedding host readback and A4 native-batched-kernel work remain open; CUDA is unvalidated.
 
 Starting draft based on DIAMOND's `blocks.py` / `denoiser.py` / `diffusion_sampler.py` vs. our hw4 Needle. **A0's inventory overrides this table.**
 
@@ -60,7 +60,7 @@ Starting draft based on DIAMOND's `blocks.py` / `denoiser.py` / `diffusion_sampl
 | Conditioning projection (Linear → SiLU → Linear) | ✅ after SiLU |
 | Concat along channels (frame stacking, U-Net skips) | ✅ differentiable `ops.concatenate`; CPU variable-size forward/backward checks pass. |
 | Nearest-neighbor 2× upsampling | ✅ Needle integer nearest upsample; CPU forward/backward and second derivatives verified. |
-| Self-attention (always present in the U-Net middle blocks) | ❌ needs softmax and a real batched matmul. The current batched matmul loops in Python. |
+| Self-attention (always present in the U-Net middle blocks) | ✅ CPU saved-weight attention values/gradients verified with existing Needle matmul/softmax. Native batched kernel remains A4; current matmul loops in Python. |
 | EDM scalings `c_in`, `c_skip`, `c_out`, `c_noise = log(σ)/4` | ✅ scalar tensor math |
 | Clamp → uint8 round trip (×255, truncate, ÷255) | ✅ clamp/floor and detached float32 quantization implemented; CPU codes and outputs match original wrapper at bin boundaries. |
 | Karras sigma schedule, Euler update (churn = 0) | ✅ NumPy + tensor math |

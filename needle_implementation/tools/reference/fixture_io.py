@@ -7,13 +7,13 @@ import numpy as np
 
 
 def array_record(value):
-    value = np.ascontiguousarray(value)
+    value = np.asarray(value)
     if value.dtype.hasobject:
         raise ValueError('object arrays are not valid fixtures')
     if not np.isfinite(value).all():
         raise ValueError('non-finite fixture values')
     return {'shape': list(value.shape), 'dtype': str(value.dtype),
-            'sha256': hashlib.sha256(value.tobytes()).hexdigest()}
+            'sha256': hashlib.sha256(np.ascontiguousarray(value).tobytes()).hexdigest()}
 
 
 def write_arrays(path, arrays):

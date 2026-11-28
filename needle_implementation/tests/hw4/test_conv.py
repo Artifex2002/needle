@@ -4,7 +4,6 @@ import numpy as np
 import pytest
 from needle import backend_ndarray as nd
 import needle as ndl
-import mugrade
 import itertools
 
 
@@ -434,7 +433,8 @@ def test_op_conv(Z_shape, W_shape, stride, padding, backward, device):
     Ztch.requires_grad=True
     Wtch = torch.Tensor(_W).float()
     Wtch.requires_grad=True
-    out = torch.nn.functional.conv2d(Ztch.permute(0, 3, 1, 2), Wtch.permute(3, 2, 0, 1), padding=padding, stride=stride)
+    # Contiguous reference operands avoid slow_conv2d grad-weight layout errors.
+    out = torch.nn.functional.conv2d(Ztch.permute(0, 3, 1, 2).contiguous(), Wtch.permute(3, 2, 0, 1).contiguous(), padding=padding, stride=stride)
     out2 = out.sum()
     if backward:
         out2.backward()
@@ -511,6 +511,8 @@ def RandC(*shape, entropy=1):
 
 
 def MugradeSubmit(things):
+    import mugrade
+
     mugrade.submit(Prepare(things))
     # print(Prepare(things))
 

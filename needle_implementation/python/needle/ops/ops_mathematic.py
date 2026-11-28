@@ -17,7 +17,7 @@ from .ops_tuple import *
 
 # --- backend helpers: ops work on NDArray (nd) and numpy.ndarray (np) ---------
 def _is_np(a):
-    return isinstance(a, numpy.ndarray)
+    return isinstance(a, (numpy.ndarray, numpy.generic))
 
 
 def _compact(a):
@@ -577,7 +577,17 @@ class Conv(TensorOp):
         X, W = node.inputs
         K = W.shape[0]
         if self.stride > 1:
+            from .ops_concat import split_sections
+
             out_grad = dilate(out_grad, (1, 2), self.stride - 1)
+            # Dilate appends stride-1 zeros. Keep only the extent that belongs
+            # to the input's padded convolution lattice; odd sizes need less
+            # trailing padding than even sizes. The same crop fixes X/W grads.
+            for axis in (1, 2):
+                target = X.shape[axis] + 2 * self.padding - K + 1
+                extra = out_grad.shape[axis] - target
+                if extra > 0:
+                    out_grad = split_sections(out_grad, (target, extra), axis)[0]
         # grad wrt X: full conv of out_grad with flipped, transposed kernel
         W_flip = transpose(flip(W, (0, 1)), (2, 3))
         X_grad = conv(out_grad, W_flip, padding=K - 1 - self.padding)
