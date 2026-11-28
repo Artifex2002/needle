@@ -83,8 +83,8 @@ python needle_implementation/tools/reference/verify_diamond.py docs/diamond/fixt
 
 ## Next
 
-A1 remains in progress. Next implement differentiable sin/cos for Fourier
-features and model-facing concatenation, followed by nearest upsampling and
-quantization. Then verify attention and existing convolutions/embeddings before
+Subsequent A1 work implemented differentiable sin/cos and concatenation; see
+[trig/concat validation](a1_trig_concat.md). A1 remains in progress. Next are
+nearest upsampling and quantization. Then verify attention and existing convolutions/embeddings before
 assembling DIAMOND blocks. No complete Needle denoiser parity or GPU claim is
 made by these primitive tests.

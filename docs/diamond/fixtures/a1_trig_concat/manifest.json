@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "purpose": "CPU trig/concat/Fourier forward/backward reference",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "torch": "2.4.1",
+  "numpy": "1.26.0",
+  "python": "3.10.19 (main, Oct  9 2025, 15:25:03) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "platform": "macOS-15.2-arm64-arm-64bit",
+  "device": "cpu",
+  "seed": 20261130,
+  "exporter_sha256": "2f3b7888e133ea4ccd7d9be26d9496df7556d05f3b85f6ecdf81fe75dc1ef7ae",
+  "cases": [
+    {
+      "name": "sin_angles",
+      "op": "sin",
+      "transpose": false
+    },
+    {
+      "name": "sin_transposed",
+      "op": "sin",
+      "transpose": true
+    },
+    {
+      "name": "cos_angles",
+      "op": "cos",
+      "transpose": false
+    },
+    {
+      "name": "cos_transposed",
+      "op": "cos",
+      "transpose": true
+    },
+    {
+      "name": "concat_batch",
+      "op": "concat",
+      "axis": 0,
+      "inputs": 3
+    },
+    {
+      "name": "concat_channels",
+      "op": "concat",
+      "axis": 1,
+      "inputs": 3
+    },
+    {
+      "name": "concat_last_axis",
+      "op": "concat",
+      "axis": -1,
+      "inputs": 2
+    },
+    {
+      "name": "concat_vectors",
+      "op": "concat",
+      "axis": -1,
+      "inputs": 3
+    },
+    {
+      "name": "concat_single_input",
+      "op": "concat",
+      "axis": 1,
+      "inputs": 1
+    },
+    {
+      "name": "diamond_fourier",
+      "op": "fourier"
+    }
+  ],
+  "archives": {
+    "arrays.npz": {
+      "concat_batch/upstream": {
+        "shape": [
+          6,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "46c5d429fd4c413227fa99271ca4f6c39cd0de4fa8fb1c4275a1376a08312ada"
+      },
+      "concat_batch/x0": {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "e20a5de6ee9eefab8a65801e2ed99a8d1cd033c2684d36acaba64b208e5f0751"
+      },
+      "concat_batch/x0_grad": {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "9ebd9871aa64d552a61980ce901d69f7b276753020c2fb834a0b7cbab9273ca6"
+      },
+      "concat_batch/x1": {
+        "shape": [
+          3,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "91e95ddeabb4225cac51e90b63fe54ca2bcc337178c10f7e82edda838737f5c0"
+      },
+      "concat_batch/x1_grad": {
+        "shape": [
+          3,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "1217e84d25ef609ad7c207d26ce7cfdb3dbc27a7a8c7214468e67ee138682187"
+      },
+      "concat_batch/x2": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "4e85cdff240eae332138f04253df481e2efaf26494a5e496196bed65125453aa"
+      },
+      "concat_batch/x2_grad": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "96966c615be7fdec5f0a0c016f786b7a777f86c10d250e32a2576f99aec739fe"
+      },
+      "concat_batch/y": {
+        "shape": [
+          6,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "c144f1c7741a84b76fbf8d3a2b4c0dbd7729bfaa82c9c8c322e6f0ba187f2919"
+      },
+      "concat_channels/upstream": {
+        "shape": [
+          2,
+          7,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "2d36cd34a8aad30a6a73723d8ed5c8858b5469365d013f55c7b9a664bf786af9"
+      },
+      "concat_channels/x0": {
+        "shape": [
+          2,
+          1,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "2cdea5c298ff79a12be661647ccd0ea7cec6271e1d6baa7565079f2f71cf3ad7"
+      },
+      "concat_channels/x0_grad": {
+        "shape": [
+          2,
+          1,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "881ff6155ac854dfe44beba0db92e68eb514e6818aa5dc26206c8a27ac181553"
+      },
+      "concat_channels/x1": {
+        "shape": [
+          2,
+          4,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "74e086544550f624ececa20fb62b25dd2d40dcc7f46b15bda6dbb69480a61b55"
+      },
+      "concat_channels/x1_grad": {
+        "shape": [
+          2,
+          4,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "59e69336c8cfee221d3f47811ca37581e6c0e716c9b4da157a6bdbf8d0dc8f61"
+      },
+      "concat_channels/x2": {
+        "shape": [
+          2,
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "4978e353e061ba95ad3f0a9c0fd4359d1f9b16d09cad8232b0eb5fd1c74d4ebb"
+      },
+      "concat_channels/x2_grad": {
+        "shape": [
+          2,
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "cfdaeea77666382be767d2e11e3ebbf7d3c439f2b064ddc76cba3d3e882a9bab"
+      },
+      "concat_channels/y": {
+        "shape": [
+          2,
+          7,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "dbfd23881b0075e254fdf1d84edf71d3ec42c1a8b143f7c858b4ad714b954970"
+      },
+      "concat_last_axis/upstream": {
+        "shape": [
+          2,
+          3,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "2356d014a24290ccce2a2668d215b1847e81b667ac372418a70a597c08b4f4fa"
+      },
+      "concat_last_axis/x0": {
+        "shape": [
+          2,
+          3,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "22efa274f932376ba25e9d58ca6dda25daf632f0bb20b89006867aed7c646341"
+      },
+      "concat_last_axis/x0_grad": {
+        "shape": [
+          2,
+          3,
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "bc2df101dde4e15a1e3cdb5792dcf9ee5bd9bae9d71126531d2f7f9e22fba238"
+      },
+      "concat_last_axis/x1": {
+        "shape": [
+          2,
+          3,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "c6c509fd539241952bc195c25f41897f1b58c858e1fe9d05d0e7802a75878ff6"
+      },
+      "concat_last_axis/x1_grad": {
+        "shape": [
+          2,
+          3,
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "8ae2945ded021c09e35f42c36ef9bb9a4382ce7ba636166afb64313fc8438d92"
+      },
+      "concat_last_axis/y": {
+        "shape": [
+          2,
+          3,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "ce62a8cd673f7ef28b5d090f39bebac2a20dec542559bc60597080fe03329267"
+      },
+      "concat_single_input/upstream": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "c991a41d42dab6cbea9cbd0dc40fc2d6816229139d02c7671ea82a70418d4075"
+      },
+      "concat_single_input/x0": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "560a45815b10852a2270a8320112e5dde68ccd9f8eadeb22d98f84df487c6efa"
+      },
+      "concat_single_input/x0_grad": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "c991a41d42dab6cbea9cbd0dc40fc2d6816229139d02c7671ea82a70418d4075"
+      },
+      "concat_single_input/y": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "560a45815b10852a2270a8320112e5dde68ccd9f8eadeb22d98f84df487c6efa"
+      },
+      "concat_vectors/upstream": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "57f6aaf4af6fa9e1c4b676a04ef3517aac00c8c14f2064cdd59ac8830ad4d46b"
+      },
+      "concat_vectors/x0": {
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "6ccc2f9b5fdded603ad1bc618b2e443ee268058e0429a193062d6921dccaf1d0"
+      },
+      "concat_vectors/x0_grad": {
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "0f2dbb60caa4f75d4463932d3f2e01ed8ea9a1af22f3ce3a8be7d72e34d60ed1"
+      },
+      "concat_vectors/x1": {
+        "shape": [
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "32a25d110988862c243315df39a52b55a231051a04db06f3dce288f292b36b03"
+      },
+      "concat_vectors/x1_grad": {
+        "shape": [
+          1
+        ],
+        "dtype": "float32",
+        "sha256": "f08c42f05aa992e697c33551e8a2d1a0336c51ff778370607b9a071158a55285"
+      },
+      "concat_vectors/x2": {
+        "shape": [
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "e98c4b3d07c220390d63163d9d21b00c950433ab8924519f4c4678ae4915450e"
+      },
+      "concat_vectors/x2_grad": {
+        "shape": [
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "79654ebb7fbb1fa1cece696f7332d0b1b277bff91d221c1c668f744a8bbe811e"
+      },
+      "concat_vectors/y": {
+        "shape": [
+          9
+        ],
+        "dtype": "float32",
+        "sha256": "103fd6ec2ae56a9cc246c205ea2d9975c5059cbe126dc53ccf264d16d5da5400"
+      },
+      "cos_angles/upstream": {
+        "shape": [
+          11
+        ],
+        "dtype": "float32",
+        "sha256": "287bd4b12afc0bf9a94d447ad7cb19bffccc365b82752cf9cc40cfeee10b74f0"
+      },
+      "cos_angles/x": {
+        "shape": [
+          11
+        ],
+        "dtype": "float32",
+        "sha256": "7d8da65821d51288734c2678328c43b3ff1f7c2bedcfa364133dbb6da7ddeacf"
+      },
+      "cos_angles/x_grad": {
+        "shape": [
+          11
+        ],
+        "dtype": "float32",
+        "sha256": "8c0363afe67186675abe50e743d5c62bcd9daf7147391bc35f268510455e223d"
+      },
+      "cos_angles/y": {
+        "shape": [
+          11
+        ],
+        "dtype": "float32",
+        "sha256": "39bdffa719bd997844d0d3a787d4764fdc117694413f4786b5f6ec66aa310f21"
+      },
+      "cos_transposed/upstream": {
+        "shape": [
+          5,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "214c0084aa8339f84a1364d033d7556e0c38ac42264358296197c4ca5c716374"
+      },
+      "cos_transposed/x": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "8e72a8cfcef876e24525a5fc99c5b2f89c6d278437c21ac6809189db858688bc"
+      },
+      "cos_transposed/x_grad": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "4f4b34395910c222c784448f94f0ff546451bbc16821463e16b6bfbb681c06d6"
+      },
+      "cos_transposed/y": {
+        "shape": [
+          5,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "08375c5c4179d208c606381149278c2281c889ca5e4821d638e745f908b8ad2e"
+      },
+      "diamond_fourier/upstream": {
+        "shape": [
+          3,
+          256
+        ],
+        "dtype": "float32",
+        "sha256": "bed5799c524bcaa1fa890e52c6602b0d55605fb4ccd6e76e3cd881d0470e27ae"
+      },
+      "diamond_fourier/weight": {
+        "shape": [
+          1,
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "d6d8302d64f7eb185ac0e6dc8be4af5217a0257ac0953399e50e23cda662a626"
+      },
+      "diamond_fourier/x": {
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "3a8f2ad66acb9efa17dd88672757e8871aa94642ab46f2ee18f9d3750cbd59e5"
+      },
+      "diamond_fourier/x_grad": {
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "8b64acf5cace5036309778b8bb48447ea12c4ad851435ba0270a104f27852797"
+      },
+      "diamond_fourier/y": {
+        "shape": [
+          3,
+          256
+        ],
+        "dtype": "float32",
+        "sha256": "2f436f0f15b9ef1726495f2c45f05915105b62a60b8d40938b0558c73967c449"
+      },
+      "sin_angles/upstream": {
+        "shape": [
+          11
+        ],
+        "dtype": "float32",
+        "sha256": "4dc33556dd8fbceac96c80a9546301074dc6f9fc21d7bfbf53330d7045d01268"
+      },
+      "sin_angles/x": {
+        "shape": [
+          11
+        ],
+        "dtype": "float32",
+        "sha256": "7d8da65821d51288734c2678328c43b3ff1f7c2bedcfa364133dbb6da7ddeacf"
+      },
+      "sin_angles/x_grad": {
+        "shape": [
+          11
+        ],
+        "dtype": "float32",
+        "sha256": "7ec9f35d3a8fa7930debea03464dcfdaa340974169376db0977f48e650d4e499"
+      },
+      "sin_angles/y": {
+        "shape": [
+          11
+        ],
+        "dtype": "float32",
+        "sha256": "ca0f32f9f21aac38446c3ce2efa1d839c8e6ae7fc625c3396904ad719efaea9d"
+      },
+      "sin_transposed/upstream": {
+        "shape": [
+          5,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "d70ff68e6b221f94a354a6d2eb84a995fbba8f181d31f831d8ddee935d3bd632"
+      },
+      "sin_transposed/x": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "efb96db18aa8172cdaec4642c38bf93bf7da06ace79afef42d6478631454df52"
+      },
+      "sin_transposed/x_grad": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float32",
+        "sha256": "77c699aff6b63f457e95032922af84824f541a486b420c26dbb55b1e2402fe6b"
+      },
+      "sin_transposed/y": {
+        "shape": [
+          5,
+          3
+        ],
+        "dtype": "float32",
+        "sha256": "000029dcdb4fd4871cd92ba3d9e4eecbda3897af28487b46cf5f88100ae81fcc"
+      }
+    }
+  },
+  "files_sha256": {}
+}

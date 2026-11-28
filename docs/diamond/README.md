@@ -160,6 +160,8 @@ exercise a minimal graph, preserving the early integration checkpoint in plan.md
 
 ## A1 implementation progress
 
-GroupNorm, AdaGroupNorm, and SiLU are implemented using Needle operations and
-CPU-validated against forward/backward reference fixtures. See
-[A1 validation and next operators](a1_normalization.md). A1 is not yet complete.
+GroupNorm, AdaGroupNorm, SiLU, sin/cos, and differentiable concatenation are
+implemented and CPU-validated against forward/backward reference fixtures. See
+[normalization validation](a1_normalization.md) and
+[trig/concat validation](a1_trig_concat.md). Next: nearest upsampling and
+quantization. A1 is not yet complete; CUDA remains unvalidated.

@@ -13,8 +13,8 @@ forward/backward tests and reference comparisons.
 | Action embedding | `nn/nn_sequence.py` | Verify `(B,T)` action ordering, supported index representation, and flattening to 256 features. Checkpoint embedding is `(4,64)`. |
 | GroupNorm / adaptive GroupNorm | Implemented in `nn/nn_normalization.py`; CPU forward/backward reference checks pass | Initial A1 primitive gate passed; see [validation](a1_normalization.md). Integrate with actual DIAMOND blocks next. |
 | SiLU | Implemented in `nn/nn_activations.py` using Needle ops; CPU forward/backward and extreme-input checks pass | Initial A1 primitive gate passed; see [validation](a1_normalization.md). |
-| Fourier sin/cos | No matching sin/cos ops identified | Implement both, preserve the saved `(1,128)` buffer and `2*pi` scaling. |
-| Channel concatenation | Runtime has inference-only `concat_rows`; stack/split ops exist | Implement or compose a model-facing differentiable concat; include backward. |
+| Fourier sin/cos | `ops.sin` / `ops.cos` implemented with native CPU kernels and autograd | CPU forward/backward and actual saved Fourier-buffer math verified; see [validation](a1_trig_concat.md). Model layer integration pending. |
+| Channel concatenation | `ops.concatenate` and differentiable `split_sections` implemented | CPU variable-size/negative-axis concat and backward checked; see [validation](a1_trig_concat.md). |
 | Nearest-neighbor 2x upsample | No matching model op | Implement exact index replication and backward sum over replicated cells. |
 | Attention matmul | General batched matmul exists but loops over matrices; transformer helper uses broadcast/reduce | Establish correct shapes/gradients first. A4 profiles and implements a native batched kernel; no speed claim yet. |
 | Softmax | Transformer has a four-dimensional helper; LogSoftmax/LogSumExp also exist | Audit/reuse compatible Needle math, verify the attention axis and gradients; do not use an external softmax. |
@@ -24,12 +24,13 @@ forward/backward tests and reference comparisons.
 | Padding and slicing | Backend support and ops exist | Verify the model path; at 64x64 the U-Net's divisibility padding has zero extent. |
 | Karras schedule, Euler, bounded history | Scalar/control logic plus Needle tensor math | Match saved schedules, states, unit normal initial noise, and action/history update order. |
 
-GroupNorm/AdaGroupNorm and SiLU are implemented and CPU-validated. Next: sin/cos and
-concat; nearest upsample and quantization; attention compatibility; then blocks,
+GroupNorm/AdaGroupNorm, SiLU, sin/cos, and concatenation are implemented and
+CPU-validated. Next: nearest upsample and quantization; attention compatibility; then blocks,
 checkpoint-array loading, and one complete denoiser call. Existing operations
 should receive model-specific parity checks as they are used.
 
 The middle U-Net blocks execute `SelfAttention2d` even though all per-resolution
 `attn_depths` entries are zero. The observed trace confirms attention is required.
 Reference export itself added no model operations. Subsequent A1 work has implemented
-GroupNorm/AdaGroupNorm and SiLU; the other missing operations remain pending.
+GroupNorm/AdaGroupNorm, SiLU, sin/cos, and concatenation; the other missing
+operations remain pending. CUDA trig source is present but unvalidated.

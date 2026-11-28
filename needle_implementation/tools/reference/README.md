@@ -104,3 +104,7 @@ budget or excuse errors in its operators. See manifest diagnostics for exact val
 `export_normalization.py` exports CPU forward/backward fixtures for GroupNorm,
 DIAMOND AdaGroupNorm, and SiLU. It includes float64 accuracy oracles for low-variance
 stress cases. See `docs/diamond/a1_normalization.md` for regeneration and validation.
+
+`export_trig_concat.py` exports sin/cos, variable-size concatenation, and actual
+DIAMOND Fourier-buffer output/input-gradient oracles. See
+`docs/diamond/a1_trig_concat.md` for CPU validation and regeneration commands.

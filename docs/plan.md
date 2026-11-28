@@ -10,7 +10,7 @@
 - **Done — Stage 4** (Akshita): `Scheduler` with fair node selection, `batch_key` grouping, row/request caps, admission and refill between rounds, padding/masks, device-native concat/split, per-round traces. See `needle_implementation/docs/stage4_scheduler.md`.
 - **Done — Stage 5** (Akshita): model registry, YAML/JSON deployment config, `Server` (`submit` / `poll` / `result` / `cancel`, background mode, bounded request-tagged events incl. streamed partials), three generality demos. See `needle_implementation/docs/stage5_serving.md`.
 - **Started — Track C tooling** (Varun): validation + benchmark harness in `needle_implementation/python/needle/harness/`, see `needle_implementation/docs/track_c_harness.md`. Runs on a DIAMOND-shaped toy model; waits on Stages 6–7 for the real one.
-- **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). Needle operators/model implementation (A1–A4), Stage 7 integration, and Stages 8–9 on real DIAMOND remain pending.
+- **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). A1 operators are in progress; full Needle model implementation, Stage 7 integration, and Stages 8–9 on real DIAMOND remain pending.
 
 ### Known gaps carried forward
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
@@ -46,7 +46,7 @@ A0 is complete for the synthetic CPU denoiser/observation-rollout reference: pin
 
 ### A1. Operator audit and missing ops
 
-**In progress:** GroupNorm, AdaGroupNorm, and SiLU are implemented in Needle with CPU forward/backward reference checks on NumPy and compiled C++ CPU backends. See [A1 validation and remaining work](diamond/a1_normalization.md). The remaining audit rows are still pending.
+**In progress:** GroupNorm, AdaGroupNorm, SiLU, sin/cos, and differentiable concatenation are implemented in Needle with CPU forward/backward reference checks on NumPy and compiled C++ CPU backends. See [normalization validation](diamond/a1_normalization.md) and [trig/concat validation](diamond/a1_trig_concat.md). Nearest upsampling, quantization, and remaining model-specific audits are still pending. CUDA is unvalidated.
 
 Starting draft based on DIAMOND's `blocks.py` / `denoiser.py` / `diffusion_sampler.py` vs. our hw4 Needle. **A0's inventory overrides this table.**
 
@@ -55,10 +55,10 @@ Starting draft based on DIAMOND's `blocks.py` / `denoiser.py` / `diffusion_sampl
 | Conv 3×3, Conv 1×1, stride-2 downsample conv | ✅ exists. Weights need a layout change from PyTorch `(O,I,k,k)` to needle `(k,k,I,O)`. |
 | GroupNorm, adaptive GroupNorm (scale/shift from a linear on the conditioning vector) | ✅ implemented in Needle; CPU forward/backward reference checks pass. DIAMOND block integration pending. |
 | SiLU | ✅ stable Needle composition; CPU forward/backward and extreme-input checks pass. |
-| Fourier noise features (fixed random buffer → `cat(cos, sin)`) | ❌ need `sin`, `cos`, concat |
+| Fourier noise features (fixed random buffer → `cat(cos, sin)`) | ✅ sin/cos/concat implemented; CPU output/input-gradient checks use actual saved Fourier buffer. Model layer integration pending. |
 | Action embedding over the past frames, flattened | ✅ `Embedding` |
 | Conditioning projection (Linear → SiLU → Linear) | ✅ after SiLU |
-| Concat along channels (frame stacking, U-Net skips) | ❌ build |
+| Concat along channels (frame stacking, U-Net skips) | ✅ differentiable `ops.concatenate`; CPU variable-size forward/backward checks pass. |
 | Nearest-neighbor 2× upsampling | ❌ build (backward = sum-pool) |
 | Self-attention (always present in the U-Net middle blocks) | ❌ needs softmax and a real batched matmul. The current batched matmul loops in Python. |
 | EDM scalings `c_in`, `c_skip`, `c_out`, `c_noise = log(σ)/4` | ✅ scalar tensor math |

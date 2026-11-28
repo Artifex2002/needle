@@ -309,6 +309,8 @@ SCALAR_BINARY(Ge, (scalar_t)(x >= y))
 EWISE_UNARY(Log, logf(x))
 EWISE_UNARY(Exp, expf(x))
 EWISE_UNARY(Tanh, tanhf(x))
+EWISE_UNARY(Sin, sinf(x))
+EWISE_UNARY(Cos, cosf(x))
 
 ////////////////////////////////////////////////////////////////////////////////
 // Matrix multiplication
@@ -491,6 +493,8 @@ PYBIND11_MODULE(ndarray_backend_cuda, m) {
   m.def("ewise_log", EwiseLog);
   m.def("ewise_exp", EwiseExp);
   m.def("ewise_tanh", EwiseTanh);
+  m.def("ewise_sin", EwiseSin);
+  m.def("ewise_cos", EwiseCos);
 
   m.def("matmul", Matmul);
 

@@ -115,3 +115,11 @@ def reduce_max(a, out, reduce_size):
 
 def reduce_sum(a, out, reduce_size):
     out.array[:] = a.array[:].reshape(-1, reduce_size).sum(axis=1)
+
+
+def ewise_sin(a, out):
+    out.array[:] = np.sin(a.array)
+
+
+def ewise_cos(a, out):
+    out.array[:] = np.cos(a.array)
