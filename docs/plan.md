@@ -81,7 +81,7 @@ Each new op gets forward + backward + a PyTorch parity test, written the same wa
 
 ### A3. Early go/no-go checkpoints (report to the team as each lands)
 
-**Reached:** first complete denoiser call at batches 1/2 within the original raw-output tolerance, and the early Component/SerialExecutor checkpoint. **Implemented:** a full three-step Euler frame and short supplied-action rollout, with independent control-oracle tests. **Open:** strict checkpoint rollout parity; all three CPU runs have 1/3/5 one-bin pixel differences across the frames. See [A3 diagnostics](diamond/a3_sampling.md) and the [identical-input precision diagnosis](diamond/a3_precision.md). Initial numerical divergence is isolated; strict failures remain visible. Full runtime loops and a real-model harness spec are now implemented with initial CPU parity; see [Stage 7 evidence](diamond/stage7_runtime.md). The covered pinned-checkpoint CPU validation campaign now passes; see [Stage 8 evidence](diamond/stage8_validation.md). Benchmark accounting/timing fixes are next. See [benchmark prerequisites](diamond/benchmark_readiness.md). No performance claim.
+**Reached:** first complete denoiser call at batches 1/2 within the original raw-output tolerance, and the early Component/SerialExecutor checkpoint. **Implemented:** a full three-step Euler frame and short supplied-action rollout, with independent control-oracle tests. **Open:** strict checkpoint rollout parity; all three CPU runs have 1/3/5 one-bin pixel differences across the frames. See [A3 diagnostics](diamond/a3_sampling.md) and the [identical-input precision diagnosis](diamond/a3_precision.md). Initial numerical divergence is isolated; strict failures remain visible. Full runtime loops and a real-model harness spec are now implemented with initial CPU parity; see [Stage 7 evidence](diamond/stage7_runtime.md). The covered pinned-checkpoint CPU validation campaign now passes; see [Stage 8 evidence](diamond/stage8_validation.md). CPU benchmark accounting/timing fixes and the initial four-mode pilot are complete; see [pilot results](diamond/cpu_benchmark_pilot.md). No consistent CPU throughput gain was observed. Profiling, workload/load sweeps, ablations and CUDA validation remain next. See [benchmark prerequisites](diamond/benchmark_readiness.md). No performance claim.
 
 | Checkpoint | What it proves |
 |---|---|
@@ -212,6 +212,9 @@ Loop("rollout", cap="horizon", body=Sequential([
 - No autograd history retained in long runs; Stage 5 demos still pass.
 
 ### Stage 9 — Benchmarks (Varun)
+
+**Initial CPU pilot complete:** exact work/results across all four modes on clean revision `9344032`, three alternating repeats, four requests and concurrency/batch cap two. No consistent throughput improvement; batched latency is higher. See [numbers and limits](diamond/cpu_benchmark_pilot.md). Next profile actual components and expand workload/load/ablation coverage; GPU work requires a user-run Colab notebook.
+
 Baselines: handwritten serial Needle → serial graph executor → fixed-cohort batched → continuously batched (→ optional handwritten continuous scheduler).
 
 - Hold model, checkpoint, backend, dtype, actions/noise and work constant.

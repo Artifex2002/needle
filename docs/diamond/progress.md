@@ -32,7 +32,7 @@ benchmarks remain pending.
 | A4 performance groundwork | Pending | Profile actual U-Net and replace Python-loop batched matmul as justified; GPU experiments through user-run Colab. |
 | Stage 7 integrated Diamond runtime | Implemented; initial CPU gate passed | Full nested loops, explicit history edges, row-specific sigma; real Breakout serial/scheduler results exactly match standalone at batches up to 2. |
 | Stage 8 real-model CPU validation | Covered CPU gate passed; broader hardware/data coverage open | Pinned Breakout passes all 18 checks on native and NumPy CPU, including order, arrivals, mixed limits, cleanup, streams and repeated waves; see [Stage 8 evidence](stage8_validation.md). |
-| Stage 9 real-model benchmarks | CPU measurement contract implemented; pilot next | Consistent frames/denoiser work, streaming first-frame timing and every-repeat correctness gates; see [measurement contract](benchmark_measurement.md). Ablations/load sweeps/CUDA remain pending. |
+| Stage 9 real-model benchmarks | Initial CPU pilot complete; no consistent gain | All four modes pass every-repeat result/work gates; throughput roughly 0.48 frames/s across modes on Apple M3, with no consistent batching/refill gain and higher batched latency. See [pilot data](cpu_benchmark_pilot.md). Profiling/ablations/load sweeps/CUDA remain pending. |
 
 ## Current validation
 
@@ -101,9 +101,9 @@ the additional crossings do not. All 27 identical-input raw calls pass the
 original tolerance. Keep strict pixel failures visible and expand numerical
 coverage before claiming general fidelity. Stage 7 frame/denoise loops and the real DIAMOND harness spec are now
 implemented. The pinned-checkpoint CPU Stage 8 campaign now passes on both
-backends with exact comparisons, including cleanup and repeated waves. CPU benchmark accounting/timing is now fixed and regression-tested. Next run
-the clean-revision CPU pilot described in [measurement contract](benchmark_measurement.md),
-then expand workload/load/ablation coverage from
+backends with exact comparisons, including cleanup and repeated waves. CPU benchmark accounting/timing is now fixed and regression-tested. The clean-revision [CPU pilot](cpu_benchmark_pilot.md) is complete and shows no
+consistent throughput gain. Next profile component execution, then expand
+workload/load/ablation coverage from
 [benchmark readiness](benchmark_readiness.md). The DIAMOND action embedding host readback
 is resolved by its new device-resident path; the generic legacy embedding is
 unchanged. Higher concurrency/data coverage, earlier review follow-ups, native

@@ -192,3 +192,6 @@ The pinned-checkpoint Stage 8 CPU campaign now passes all 18 checks on both
 backends; see [validation results and limitations](stage8_validation.md).
 
 CPU benchmark accounting and timing now use the [schema 2 measurement contract](benchmark_measurement.md).
+
+The [initial CPU benchmark pilot](cpu_benchmark_pilot.md) is complete: all work/result
+gates pass, with no consistent throughput gain on this CPU.

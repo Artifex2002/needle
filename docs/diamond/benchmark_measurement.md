@@ -2,7 +2,9 @@
 
 The CPU harness now measures the four execution modes with consistent units and
 checks every repetition. No model kernel or scheduler was optimized in this
-step. This establishes measurement plumbing, not a speedup.
+step. This establishes measurement plumbing, not a speedup. The completed
+[initial CPU pilot](cpu_benchmark_pilot.md) finds no consistent throughput gain
+and records the latency cost explicitly.
 
 ## Corrected paths
 
