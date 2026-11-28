@@ -11,7 +11,7 @@ The original PyTorch DIAMOND may run in a separate reference environment for
 numerical validation and benchmarking. Reference-only tooling may decode its
 checkpoint and export named plain arrays (`.npz` plus JSON metadata). The Needle
 loader must consume those arrays without importing a framework or wrapping the
-reference model. No reference dependencies were installed for step 1.
+reference model. No reference dependencies were installed for step 1; step 2 uses a separate ignored CPU reference environment.
 
 ## Step 1 completed: choose and pin the reference
 
@@ -97,12 +97,36 @@ git clone https://github.com/eloialonso/diamond.git .reference/diamond/upstream
 git -C .reference/diamond/upstream checkout --detach 5bcd1599755b4f2fae8e5e079e02f0728e174965
 ```
 
-Artifact checksums have been verified. The checkpoint has not yet been decoded,
-and the denoiser has not been executed. No numerical parity or GPU performance
-claim follows from step 1. This completes the reference-pinning portion of A0;
-A0's inventory/fixture exit gate remains open.
+Artifact checksums have been verified. Step 2 subsequently decoded the checkpoint
+and executed the original denoiser on CPU; see the results below. No Needle
+numerical parity or GPU performance claim follows from these reference runs.
 
-## Step 2 next: reference inventory and fixtures (remaining A0)
+## Step 2 completed: CPU reference inventory and fixtures (A0)
+
+The following workflow has been implemented and run. See the
+[reference tooling guide](../../needle_implementation/tools/reference/README.md)
+for exact regeneration commands, [executed inventory](fixtures/inventory.md),
+[weight mapping](fixtures/weight_mapping.json), and
+[validation results](validation.step2.json).
+
+- Original checkpoint loaded strictly: 235 parameter tensors, one Fourier buffer,
+  action embedding `(4,64)` confirming four actions.
+- Saved batch-1 and batch-2 direct-call fixtures and three-frame supplied-action
+  rollouts, including raw model outputs, EDM coefficients, quantized predictions,
+  Euler trajectories, and per-block outputs.
+- Native sampler and explicit saved-noise replay agree exactly. Two fresh CPU
+  exporter processes produced identical logical hashes for all 709 exported arrays.
+- Compact inputs/expected outputs/metadata live in `docs/diamond/fixtures/`;
+  large weight/block arrays remain under ignored `.reference/diamond/fixtures/`.
+- Synthetic observations establish a numerical oracle, not visual quality, emulator
+  preprocessing parity, Needle correctness, or serving performance.
+
+One reference direct-call pixel crosses a quantization boundary between batches:
+raw output max difference is about 5.6e-6, quantized difference is 2/255. The first
+row's three rollout frames match exactly. Compare raw outputs and quantized bins
+separately when implementing Needle; do not demand bitwise batch invariance.
+
+Implemented workflow:
 
 1. Create a separate reference-only environment using Python 3.10 and the pinned
    direct dependencies. Install only what the fixture runner imports; record
@@ -127,8 +151,9 @@ A0's inventory/fixture exit gate remains open.
    Run the reference exporter twice on the same supplied arrays to check
    reproducibility. Do not claim Needle parity until Needle implements the path.
 
-Exit: reference inventory, framework-independent weight export, and reproducible
-fixtures for one call, one frame, and a short rollout. Then proceed to A1/A2:
+A0 exit achieved: reference inventory, framework-independent weight export, and
+reproducible fixtures for one call, one frame, and a short rollout. Next is A1/A2
+(see [operator audit](operator_audit.md)):
 implement missing operators and blocks in Needle, checking against these arrays.
 As soon as the first Needle denoiser call matches, wrap it as a Component and
 exercise a minimal graph, preserving the early integration checkpoint in plan.md.

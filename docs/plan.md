@@ -10,7 +10,7 @@
 - **Done — Stage 4** (Akshita): `Scheduler` with fair node selection, `batch_key` grouping, row/request caps, admission and refill between rounds, padding/masks, device-native concat/split, per-round traces. See `needle_implementation/docs/stage4_scheduler.md`.
 - **Done — Stage 5** (Akshita): model registry, YAML/JSON deployment config, `Server` (`submit` / `poll` / `result` / `cancel`, background mode, bounded request-tagged events incl. streamed partials), three generality demos. See `needle_implementation/docs/stage5_serving.md`.
 - **Started — Track C tooling** (Varun): validation + benchmark harness in `needle_implementation/python/needle/harness/`, see `needle_implementation/docs/track_c_harness.md`. Runs on a DIAMOND-shaped toy model; waits on Stages 6–7 for the real one.
-- **Not started:** Stages 6–7 (DIAMOND, Ashutosh); Stages 8–9 on DIAMOND (Varun).
+- **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). Needle operators/model implementation (A1–A4), Stage 7 integration, and Stages 8–9 on real DIAMOND remain pending.
 
 ### Known gaps carried forward
 - CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
@@ -32,7 +32,7 @@ Every stage has one owner; others review. All three tracks run **in parallel**. 
 
 Implementation rule: model/runtime code uses our own Needle and code written from scratch. External ML frameworks are restricted to separate reference validation, fixture/checkpoint export, and benchmark tooling; see [AGENTS.md](../AGENTS.md).
 
-Reference pinning (A0 item 1) is complete: see [DIAMOND reference and next steps](diamond/README.md) and [the artifact lock](diamond/reference.lock.json). Inventory, checkpoint decoding, fixtures, and numerical parity remain pending.
+A0 is complete for the synthetic CPU denoiser/observation-rollout reference: pinned source/checkpoint/config, strict checkpoint decoding, executed-path inventory, weight mappings, and reproducible fixtures. See [DIAMOND reference and next steps](diamond/README.md), [artifact lock](diamond/reference.lock.json), and [operator audit](diamond/operator_audit.md). Needle numerical parity and CUDA validation remain pending.
 
 ### A0. Pin the reference and build an inventory from the model actually running
 

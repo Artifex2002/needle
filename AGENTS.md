@@ -15,3 +15,7 @@
   Do not add reference-only frameworks to runtime dependencies or imports.
 - Record pinned upstream revisions, checkpoint/config hashes, inputs, tolerances,
   hardware, commands, and actual test results for correctness/performance claims.
+
+- This development machine is a Mac. Before any CUDA experiments, baseline data
+  collection, or GPU benchmarks, tell the user and provide a Colab notebook for
+  them to run. Do not assume local CUDA hardware or launch CUDA runs autonomously.

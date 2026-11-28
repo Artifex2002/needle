@@ -1,0 +1,4977 @@
+{
+  "modules": {
+    "inner_model.noise_emb": {
+      "type": "FourierFeatures",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.act_emb.0": {
+      "type": "Embedding",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            4,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.act_emb.1": {
+      "type": "Flatten",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.act_emb": {
+      "type": "Sequential",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.cond_proj.0": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.cond_proj.1": {
+      "type": "SiLU",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.cond_proj.2": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.cond_proj": {
+      "type": "Sequential",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.conv_in": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.downsamples.0": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.0.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.0.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.0.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.0.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.0.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.0.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.0.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.0.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.0": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.1.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.1.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.1.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.1.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.1.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.1.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.1.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.1.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0.resblocks.1": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.0": {
+      "type": "ResBlocks",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.downsamples.1.conv": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.downsamples.1": {
+      "type": "Downsample",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.0.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.0.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.0.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.0.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.0.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.0.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.0.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.0.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.0": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.1.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.1.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.1.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.1.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.1.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.1.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.1.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.1.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1.resblocks.1": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.1": {
+      "type": "ResBlocks",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.downsamples.2.conv": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.downsamples.2": {
+      "type": "Downsample",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.0.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.0.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.0.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.0.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.0.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.0.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.0.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.0.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.0": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.1.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.1.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.1.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.1.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.1.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.1.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.1.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.1.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2.resblocks.1": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.2": {
+      "type": "ResBlocks",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.downsamples.3.conv": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.downsamples.3": {
+      "type": "Downsample",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.0.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.0.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.0.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.0.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.0.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.0.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.0.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.0.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.0": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.1.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.1.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.1.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.1.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.1.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.1.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.1.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.1.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3.resblocks.1": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.d_blocks.3": {
+      "type": "ResBlocks",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.attn.norm.norm": {
+      "type": "GroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.attn.norm": {
+      "type": "GroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.attn.qkv_proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            192,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.attn.out_proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0.attn": {
+      "type": "SelfAttention2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.0": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.proj": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.attn.norm.norm": {
+      "type": "GroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.attn.norm": {
+      "type": "GroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.attn.qkv_proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            192,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.attn.out_proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1.attn": {
+      "type": "SelfAttention2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks.resblocks.1": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.mid_blocks": {
+      "type": "ResBlocks",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.upsamples.0": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.0.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.0.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.0.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.0.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.0.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.0.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.0.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.0.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.0": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.1.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.1.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.1.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.1.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.1.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.1.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.1.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.1.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.1": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.2.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.2.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.2.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.2.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.2.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.2.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.2.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.2.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0.resblocks.2": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.0": {
+      "type": "ResBlocks",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/2",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.upsamples.1.conv": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.upsamples.1": {
+      "type": "Upsample",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.0.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.0.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.0.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.0.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.0.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.0.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.0.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.0.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.0": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.1.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.1.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.1.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.1.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.1.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.1.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.1.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.1.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.1": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.2.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.2.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.2.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.2.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.2.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.2.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.2.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.2.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1.resblocks.2": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.1": {
+      "type": "ResBlocks",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/2",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.upsamples.2.conv": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.upsamples.2": {
+      "type": "Upsample",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.0.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.0.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.0.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.0.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.0.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.0.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.0.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.0.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.0": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.1.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.1.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.1.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.1.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.1.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.1.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.1.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.1.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.1": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.2.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.2.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.2.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.2.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.2.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.2.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.2.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.2.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2.resblocks.2": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.2": {
+      "type": "ResBlocks",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/2",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.upsamples.3.conv": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.upsamples.3": {
+      "type": "Upsample",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.0.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.0.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.0.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.0.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.0.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.0.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.0.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.0.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.0": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.1.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.1.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.1.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.1.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.1.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.1.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.1.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.1.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.1": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.2.proj": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.2.norm1.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.2.norm1": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.2.conv1": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.2.norm2.linear": {
+      "type": "Linear",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.2.norm2": {
+      "type": "AdaGroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.2.conv2": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.2.attn": {
+      "type": "Identity",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3.resblocks.2": {
+      "type": "ResBlock",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet.u_blocks.3": {
+      "type": "ResBlocks",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/2",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.unet": {
+      "type": "UNet",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output/0",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0/0",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0/1",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/0/2",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1/0",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1/1",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/1/2",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/2/0",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/2/1",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/2/2",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/3/0",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/3/1",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/1/3/2",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/0/0",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/0/1",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/0/2",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/0/3",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/1/0",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/1/1",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/1/2",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/1/3",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/2/0",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/2/1",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/2/2",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/2/3",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/3/0",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/3/1",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/3/2",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "name": "output/2/3/3",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.norm_out.norm": {
+      "type": "GroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.norm_out": {
+      "type": "GroupNorm",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model.conv_out": {
+      "type": "Conv2d",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            3,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    },
+    "inner_model": {
+      "type": "InnerModel",
+      "calls": 1,
+      "outputs": [
+        {
+          "name": "output",
+          "shape": [
+            1,
+            3,
+            64,
+            64
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    }
+  },
+  "aten_operations": {
+    "aten.add.Tensor": {
+      "calls": 118,
+      "example_input_shapes": [
+        [
+          1
+        ]
+      ]
+    },
+    "aten.alias.default": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          1,
+          64,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.cat.default": {
+      "calls": 14,
+      "example_input_shapes": [
+        [
+          1,
+          128
+        ],
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    "aten.chunk.default": {
+      "calls": 46,
+      "example_input_shapes": [
+        [
+          1,
+          128,
+          1,
+          1
+        ]
+      ]
+    },
+    "aten.clamp.default": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          1,
+          3,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.contiguous.default": {
+      "calls": 2,
+      "example_input_shapes": [
+        [
+          1,
+          24,
+          64,
+          8
+        ]
+      ]
+    },
+    "aten.conv2d.default": {
+      "calls": 68,
+      "example_input_shapes": [
+        [
+          1,
+          15,
+          64,
+          64
+        ],
+        [
+          64,
+          15,
+          3,
+          3
+        ],
+        [
+          64
+        ]
+      ]
+    },
+    "aten.cos.default": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    "aten.div.Tensor": {
+      "calls": 6,
+      "example_input_shapes": [
+        [
+          1
+        ]
+      ]
+    },
+    "aten.embedding.default": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          4,
+          64
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    "aten.flatten.using_ints": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          1,
+          4,
+          64
+        ]
+      ]
+    },
+    "aten.group_norm.default": {
+      "calls": 47,
+      "example_input_shapes": [
+        [
+          1,
+          64,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.lift_fresh.default": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1,
+          3,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.linear.default": {
+      "calls": 46,
+      "example_input_shapes": [
+        [
+          1,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256
+        ]
+      ]
+    },
+    "aten.log.default": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          1
+        ]
+      ]
+    },
+    "aten.matmul.default": {
+      "calls": 5,
+      "example_input_shapes": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    "aten.mul.Tensor": {
+      "calls": 53,
+      "example_input_shapes": [
+        [
+          1
+        ]
+      ]
+    },
+    "aten.pad.default": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          1,
+          64,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.pow.Tensor_Scalar": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1
+        ]
+      ]
+    },
+    "aten.reciprocal.default": {
+      "calls": 2,
+      "example_input_shapes": [
+        [
+          1
+        ]
+      ]
+    },
+    "aten.reshape.default": {
+      "calls": 7,
+      "example_input_shapes": [
+        [
+          1,
+          4,
+          3,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.silu.default": {
+      "calls": 46,
+      "example_input_shapes": [
+        [
+          1,
+          256
+        ]
+      ]
+    },
+    "aten.sin.default": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    "aten.slice.Tensor": {
+      "calls": 88,
+      "example_input_shapes": [
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    "aten.softmax.int": {
+      "calls": 2,
+      "example_input_shapes": [
+        [
+          1,
+          8,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.sqrt.default": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1
+        ]
+      ]
+    },
+    "aten.sub.Tensor": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          1,
+          3,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.to.dtype": {
+      "calls": 1,
+      "example_input_shapes": [
+        [
+          1,
+          3,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.transpose.int": {
+      "calls": 6,
+      "example_input_shapes": [
+        [
+          1,
+          24,
+          8,
+          64
+        ]
+      ]
+    },
+    "aten.unsqueeze.default": {
+      "calls": 89,
+      "example_input_shapes": [
+        [
+          1
+        ]
+      ]
+    },
+    "aten.upsample_nearest2d.vec": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1,
+          64,
+          8,
+          8
+        ]
+      ]
+    },
+    "aten.view.default": {
+      "calls": 2,
+      "example_input_shapes": [
+        [
+          1,
+          192,
+          8,
+          8
+        ]
+      ]
+    }
+  },
+  "frame_aten_operations": {
+    "aten.add.Tensor": {
+      "calls": 357,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.alias.default": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1,
+          64,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.cat.default": {
+      "calls": 42,
+      "example_input_shapes": [
+        [
+          1,
+          128
+        ],
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    "aten.chunk.default": {
+      "calls": 138,
+      "example_input_shapes": [
+        [
+          1,
+          128,
+          1,
+          1
+        ]
+      ]
+    },
+    "aten.clamp.default": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1,
+          3,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.contiguous.default": {
+      "calls": 6,
+      "example_input_shapes": [
+        [
+          1,
+          24,
+          64,
+          8
+        ]
+      ]
+    },
+    "aten.conv2d.default": {
+      "calls": 204,
+      "example_input_shapes": [
+        [
+          1,
+          15,
+          64,
+          64
+        ],
+        [
+          64,
+          15,
+          3,
+          3
+        ],
+        [
+          64
+        ]
+      ]
+    },
+    "aten.cos.default": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    "aten.div.Tensor": {
+      "calls": 21,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.embedding.default": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          4,
+          64
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    "aten.flatten.using_ints": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1,
+          4,
+          64
+        ]
+      ]
+    },
+    "aten.ge.Scalar": {
+      "calls": 3,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.group_norm.default": {
+      "calls": 141,
+      "example_input_shapes": [
+        [
+          1,
+          64,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.is_nonzero.default": {
+      "calls": 6,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.le.Scalar": {
+      "calls": 3,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.linear.default": {
+      "calls": 138,
+      "example_input_shapes": [
+        [
+          1,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256
+        ]
+      ]
+    },
+    "aten.log.default": {
+      "calls": 3,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.matmul.default": {
+      "calls": 15,
+      "example_input_shapes": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    "aten.mul.Tensor": {
+      "calls": 165,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.ones.default": {
+      "calls": 1,
+      "example_input_shapes": []
+    },
+    "aten.pad.default": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1,
+          64,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.pow.Tensor_Scalar": {
+      "calls": 9,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.reciprocal.default": {
+      "calls": 6,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.reshape.default": {
+      "calls": 19,
+      "example_input_shapes": [
+        [
+          1,
+          4,
+          3,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.silu.default": {
+      "calls": 138,
+      "example_input_shapes": [
+        [
+          1,
+          256
+        ]
+      ]
+    },
+    "aten.sin.default": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1,
+          128
+        ]
+      ]
+    },
+    "aten.slice.Tensor": {
+      "calls": 266,
+      "example_input_shapes": [
+        [
+          4
+        ]
+      ]
+    },
+    "aten.softmax.int": {
+      "calls": 6,
+      "example_input_shapes": [
+        [
+          1,
+          8,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.sqrt.default": {
+      "calls": 9,
+      "example_input_shapes": [
+        []
+      ]
+    },
+    "aten.sub.Tensor": {
+      "calls": 9,
+      "example_input_shapes": [
+        [
+          1,
+          3,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.to.dtype": {
+      "calls": 3,
+      "example_input_shapes": [
+        [
+          1,
+          3,
+          64,
+          64
+        ]
+      ]
+    },
+    "aten.transpose.int": {
+      "calls": 18,
+      "example_input_shapes": [
+        [
+          1,
+          24,
+          8,
+          64
+        ]
+      ]
+    },
+    "aten.unbind.int": {
+      "calls": 2,
+      "example_input_shapes": [
+        [
+          3
+        ]
+      ]
+    },
+    "aten.unsqueeze.default": {
+      "calls": 267,
+      "example_input_shapes": [
+        [
+          1
+        ]
+      ]
+    },
+    "aten.upsample_nearest2d.vec": {
+      "calls": 9,
+      "example_input_shapes": [
+        [
+          1,
+          64,
+          8,
+          8
+        ]
+      ]
+    },
+    "aten.view.default": {
+      "calls": 6,
+      "example_input_shapes": [
+        [
+          1,
+          192,
+          8,
+          8
+        ]
+      ]
+    }
+  }
+}

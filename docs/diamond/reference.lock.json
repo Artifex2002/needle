@@ -76,7 +76,7 @@
       4
     ],
     "num_actions_expected": 4,
-    "num_actions_verification": "Confirm against checkpoint action-embedding weight shape in step 2."
+    "num_actions_verification": "Verified from checkpoint inner_model.act_emb.0.weight shape (4,64), then strict state_dict load."
   },
   "sampler": {
     "num_steps_denoising": 3,
@@ -134,8 +134,8 @@
   },
   "status": {
     "artifacts_verified": true,
-    "checkpoint_deserialized": false,
-    "fixtures_generated": false,
+    "checkpoint_deserialized": true,
+    "fixtures_generated": true,
     "numerical_parity_verified": false,
     "cuda_verified": false
   }
