@@ -1,0 +1,19 @@
+{
+  "status": "prepared; actual CUDA execution pending user-run Colab evidence",
+  "code_commit": "404416e1e9aff21e06cf3ce0474070d61d1cb75c",
+  "notebook_sha256": "81e13982fc76dc25758a5f63c67532e8e1313578baf8d6fcf908d99080c95328",
+  "local_only": {
+    "notebook_schema_valid": true,
+    "all_code_cells_compile": true,
+    "code_cells_executed": false,
+    "numpy_suite": "341 passed, 13 skipped",
+    "ndarray_suite": "412 passed, 19 skipped",
+    "new_cuda_tests_skipped_locally": 12,
+    "orchestration_tests_passed": 4,
+    "cmake_cpu_build_import_and_execution": "passed in temporary source/build directories",
+    "native_cpu_96_call_numerical_recheck": true
+  },
+  "cuda_experiment_performed": false,
+  "benchmark_performed": false,
+  "required_next_input": "User downloads the Colab evidence ZIP, including failed gate logs, and returns it for review"
+}
