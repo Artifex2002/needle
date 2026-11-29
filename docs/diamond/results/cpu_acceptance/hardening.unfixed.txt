@@ -1,0 +1,303 @@
+FFFFFFFFFFFF..FFF                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_fully_declined_node_cannot_starve_ready_peer[oldest] ___________
+
+policy = 'oldest'
+
+    @pytest.mark.parametrize('policy', ['oldest', 'round_robin'])
+    def test_fully_declined_node_cannot_starve_ready_peer(policy):
+        model = FairModel()
+        engine = Engine(model)
+        scheduler = Scheduler(engine, SchedulerConfig(policy=policy))
+        scheduler.submit(req('blocked', 'parallel'))
+        scheduler.step()
+>       assert model.z.calls == [1]
+E       assert [] == [1]
+E         
+E         Right contains one more item: 1
+E         Use -v to get more diff
+
+needle_implementation/tests/runtime/test_hardening.py:66: AssertionError
+________ test_fully_declined_node_cannot_starve_ready_peer[round_robin] ________
+
+policy = 'round_robin'
+
+    @pytest.mark.parametrize('policy', ['oldest', 'round_robin'])
+    def test_fully_declined_node_cannot_starve_ready_peer(policy):
+        model = FairModel()
+        engine = Engine(model)
+        scheduler = Scheduler(engine, SchedulerConfig(policy=policy))
+        scheduler.submit(req('blocked', 'parallel'))
+        scheduler.step()
+>       assert model.z.calls == [1]
+E       assert [] == [1]
+E         
+E         Right contains one more item: 1
+E         Use -v to get more diff
+
+needle_implementation/tests/runtime/test_hardening.py:66: AssertionError
+________ test_declined_head_cannot_lend_age_to_younger_executable_rows _________
+
+    def test_declined_head_cannot_lend_age_to_younger_executable_rows():
+        model = FairModel()
+        engine = Engine(model)
+        scheduler = Scheduler(engine)
+        scheduler.submit(req('blocked', ticks=20))
+        scheduler.submit(req('peer', 'z', ticks=20))
+        scheduler.step()
+        scheduler.submit(req('younger', ticks=20))
+        for _ in range(5):
+            scheduler.step()
+>       assert len(model.z.calls) >= 2
+E       assert 0 >= 2
+E        +  where 0 = len([])
+E        +    where [] = <test_hardening.Gate object at 0x10709d130>.calls
+E        +      where <test_hardening.Gate object at 0x10709d130> = <test_hardening.FairModel object at 0x107094190>.z
+
+needle_implementation/tests/runtime/test_hardening.py:83: AssertionError
+________ test_retained_bound_reserves_slots_for_all_active_completions _________
+
+    def test_retained_bound_reserves_slots_for_all_active_completions():
+        engine = Engine(FairModel(), limits=EngineLimits(max_active=4, max_retained=1))
+        for i in range(4):
+            engine.submit(req(str(i)))
+        engine.run_until_idle()
+>       assert engine.stats()['retained'] == 1
+E       assert 4 == 1
+
+needle_implementation/tests/runtime/test_hardening.py:92: AssertionError
+____ test_pending_cancellation_waits_for_result_capacity_without_executing _____
+
+    def test_pending_cancellation_waits_for_result_capacity_without_executing():
+        model = FairModel()
+        engine = Engine(model, limits=EngineLimits(max_active=4, max_retained=1))
+        engine.submit(req('first'))
+        engine.submit(req('cancel'))
+        engine.run_until_idle()
+>       assert engine.cancel('cancel')
+E       AssertionError: assert False
+E        +  where False = cancel('cancel')
+E        +    where cancel = <needle.runtime.engine.Engine object at 0x1070d1ba0>.cancel
+
+needle_implementation/tests/runtime/test_hardening.py:108: AssertionError
+_ test_state_snapshots_and_staged_inputs_cannot_mutate_committed_values[cpu_numpy()] _
+
+device = cpu_numpy()
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1070d2b10>
+
+    @pytest.mark.parametrize('device', devices(), ids=str)
+    def test_state_snapshots_and_staged_inputs_cannot_mutate_committed_values(device, monkeypatch):
+        initial = ndl.Tensor([[1.]], device=device, requires_grad=False)
+        state = RequestState('r', [StateSpec('x', 'node', (1, 1))], {'x': initial}, device=device)
+        overwrite(initial, 99)
+        handle = state.handle('node')
+        assert handle.read('x').numpy().item() == 1
+        read = handle.read('x')
+        overwrite(read, 88)
+>       assert state.value('x').numpy().item() == 1
+E       AssertionError: assert 88.0 == 1
+E        +  where 88.0 = <built-in method item of numpy.ndarray object at 0x1070ab9f0>()
+E        +    where <built-in method item of numpy.ndarray object at 0x1070ab9f0> = array([[88.]], dtype=float32).item
+E        +      where array([[88.]], dtype=float32) = numpy()
+E        +        where numpy = needle.Tensor([[88.]]).numpy
+E        +          where needle.Tensor([[88.]]) = value('x')
+E        +            where value = <needle.runtime.state.RequestState object at 0x10701f6b0>.value
+
+needle_implementation/tests/runtime/test_hardening.py:142: AssertionError
+_ test_state_snapshots_and_staged_inputs_cannot_mutate_committed_values[cpu()] _
+
+device = cpu()
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1070d2d70>
+
+    @pytest.mark.parametrize('device', devices(), ids=str)
+    def test_state_snapshots_and_staged_inputs_cannot_mutate_committed_values(device, monkeypatch):
+        initial = ndl.Tensor([[1.]], device=device, requires_grad=False)
+        state = RequestState('r', [StateSpec('x', 'node', (1, 1))], {'x': initial}, device=device)
+        overwrite(initial, 99)
+        handle = state.handle('node')
+        assert handle.read('x').numpy().item() == 1
+        read = handle.read('x')
+        overwrite(read, 88)
+>       assert state.value('x').numpy().item() == 1
+E       AssertionError: assert 88.0 == 1
+E        +  where 88.0 = <built-in method item of numpy.ndarray object at 0x1070abe10>()
+E        +    where <built-in method item of numpy.ndarray object at 0x1070abe10> = array([[88.]], dtype=float32).item
+E        +      where array([[88.]], dtype=float32) = numpy()
+E        +        where numpy = needle.Tensor([[88.]]).numpy
+E        +          where needle.Tensor([[88.]]) = value('x')
+E        +            where value = <needle.runtime.state.RequestState object at 0x1070dd010>.value
+
+needle_implementation/tests/runtime/test_hardening.py:142: AssertionError
+_______ test_many_pending_cancellations_cannot_overfill_terminal_storage _______
+
+    def test_many_pending_cancellations_cannot_overfill_terminal_storage():
+        engine = Engine(FairModel(), limits=EngineLimits(max_active=8, max_pending=6, max_retained=2))
+        for i in range(6):
+            engine.submit(req(str(i)))
+        engine.admit()
+>       assert engine.stats()['active'] == 2
+E       assert 6 == 2
+
+needle_implementation/tests/runtime/test_hardening.py:176: AssertionError
+_____ test_history_and_read_only_shared_values_are_snapshots[cpu_numpy()] ______
+
+device = cpu_numpy()
+
+    @pytest.mark.parametrize('device', devices(), ids=str)
+    def test_history_and_read_only_shared_values_are_snapshots(device):
+        tensor = ndl.Tensor([[3.]], device=device, requires_grad=False)
+        specs = [StateSpec('history', 'node', (1, 1), capacity=2),
+                 StateSpec('shared', 'node', (1, 1), lifetime='shared', intent='read')]
+        state = RequestState('r', specs, {'history': [tensor]}, shared={'shared': tensor}, device=device)
+        handle = state.handle('node')
+        history = handle.read('history')
+        overwrite(history[0], 8)
+        history.clear()
+        shared = handle.read('shared')
+        overwrite(shared, 9)
+>       assert handle.read('history')[0].numpy().item() == 3
+E       assert 8.0 == 3
+E        +  where 8.0 = <built-in method item of numpy.ndarray object at 0x10710c330>()
+E        +    where <built-in method item of numpy.ndarray object at 0x10710c330> = array([[8.]], dtype=float32).item
+E        +      where array([[8.]], dtype=float32) = numpy()
+E        +        where numpy = needle.Tensor([[8.]]).numpy
+
+needle_implementation/tests/runtime/test_hardening.py:206: AssertionError
+________ test_history_and_read_only_shared_values_are_snapshots[cpu()] _________
+
+device = cpu()
+
+    @pytest.mark.parametrize('device', devices(), ids=str)
+    def test_history_and_read_only_shared_values_are_snapshots(device):
+        tensor = ndl.Tensor([[3.]], device=device, requires_grad=False)
+        specs = [StateSpec('history', 'node', (1, 1), capacity=2),
+                 StateSpec('shared', 'node', (1, 1), lifetime='shared', intent='read')]
+        state = RequestState('r', specs, {'history': [tensor]}, shared={'shared': tensor}, device=device)
+        handle = state.handle('node')
+        history = handle.read('history')
+        overwrite(history[0], 8)
+        history.clear()
+        shared = handle.read('shared')
+        overwrite(shared, 9)
+>       assert handle.read('history')[0].numpy().item() == 3
+E       assert 8.0 == 3
+E        +  where 8.0 = <built-in method item of numpy.ndarray object at 0x10710c810>()
+E        +    where <built-in method item of numpy.ndarray object at 0x10710c810> = array([[8.]], dtype=float32).item
+E        +      where array([[8.]], dtype=float32) = numpy()
+E        +        where numpy = needle.Tensor([[8.]]).numpy
+
+needle_implementation/tests/runtime/test_hardening.py:206: AssertionError
+____________ test_result_capacity_requires_a_positive_integer[True] ____________
+
+value = True
+
+    @pytest.mark.parametrize('value', [True, 1.5, 0, -1])
+    def test_result_capacity_requires_a_positive_integer(value):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+needle_implementation/tests/runtime/test_hardening.py:217: Failed
+____________ test_result_capacity_requires_a_positive_integer[1.5] _____________
+
+value = 1.5
+
+    @pytest.mark.parametrize('value', [True, 1.5, 0, -1])
+    def test_result_capacity_requires_a_positive_integer(value):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+needle_implementation/tests/runtime/test_hardening.py:217: Failed
+__________ test_mutation_before_failed_forward_does_not_corrupt_retry __________
+
+    def test_mutation_before_failed_forward_does_not_corrupt_retry():
+        class Mutator(Gate):
+            attempts = 0
+            def forward_with_state(self, tensors, metas, states):
+                self.attempts += 1
+                read = states[0].read('state')
+                overwrite(read, 99)
+                states[0].write('state', to_tensor([[3.]]))
+                if self.attempts == 1:
+                    raise RuntimeError('fail after mutating snapshot and staging')
+                return {'y': states[0].read('state')}
+        class ModelWithState(FairModel):
+            def __init__(self):
+                super().__init__()
+                self.a = Mutator()
+            def declare_state(self):
+                return [StateSpec('state', 'a', (1, 1))]
+            def initial_state(self, request):
+                return {'state': to_tensor([[1.]])}
+        engine = Engine(ModelWithState(), limits=EngineLimits(max_attempts=2))
+        engine.submit(req('retry'))
+        engine.step()
+>       assert engine.state_of('retry')['state'].numpy().item() == 1
+E       assert 99.0 == 1
+E        +  where 99.0 = <built-in method item of numpy.ndarray object at 0x10710ce70>()
+E        +    where <built-in method item of numpy.ndarray object at 0x10710ce70> = array([[99.]], dtype=float32).item
+E        +      where array([[99.]], dtype=float32) = numpy()
+E        +        where numpy = needle.Tensor([[99.]]).numpy
+
+needle_implementation/tests/runtime/test_hardening.py:243: AssertionError
+______________________ test_state_reset_failure_is_atomic ______________________
+
+    def test_state_reset_failure_is_atomic():
+        state = RequestState('r', [StateSpec('x', 'node', (1, 1)),
+            StateSpec('scratch', 'node', (-1,), lifetime='step')],
+            {'x': [[1.]], 'scratch': [0.]})
+        handle = state.handle('node')
+        handle.write('x', to_tensor([[2.]]))
+        with pytest.raises(StateError, match='wildcard'):
+            state.commit([handle])
+        assert state.version == 0
+>       assert state.value('x').numpy().item() == 1
+E       AssertionError: assert 2.0 == 1
+E        +  where 2.0 = <built-in method item of numpy.ndarray object at 0x1070abd50>()
+E        +    where <built-in method item of numpy.ndarray object at 0x1070abd50> = array([[2.]], dtype=float32).item
+E        +      where array([[2.]], dtype=float32) = numpy()
+E        +        where numpy = needle.Tensor([[2.]]).numpy
+E        +          where needle.Tensor([[2.]]) = value('x')
+E        +            where value = <needle.runtime.state.RequestState object at 0x106fcb020>.value
+
+needle_implementation/tests/runtime/test_hardening.py:257: AssertionError
+_______________ test_shared_state_input_is_owned_once_by_engine ________________
+
+    def test_shared_state_input_is_owned_once_by_engine():
+        class SharedModel(FairModel):
+            def declare_state(self):
+                return [StateSpec('w', 'a', (1, 1), lifetime='shared', intent='read')]
+        supplied = to_tensor([[1.]])
+        engine = Engine(SharedModel(), shared_state={'w': supplied})
+        overwrite(supplied, 99)
+        engine.submit(req('one'))
+        engine.admit()
+        handle = engine._active['one'].state.handle('a')
+>       assert handle.read('w').numpy().item() == 1
+E       AssertionError: assert 99.0 == 1
+E        +  where 99.0 = <built-in method item of numpy.ndarray object at 0x10710e3d0>()
+E        +    where <built-in method item of numpy.ndarray object at 0x10710e3d0> = array([[99.]], dtype=float32).item
+E        +      where array([[99.]], dtype=float32) = numpy()
+E        +        where numpy = needle.Tensor([[99.]]).numpy
+E        +          where needle.Tensor([[99.]]) = read('w')
+E        +            where read = <needle.runtime.state.StateHandle object at 0x10709a360>.read
+
+needle_implementation/tests/runtime/test_hardening.py:270: AssertionError
+=========================== short test summary info ============================
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_fully_declined_node_cannot_starve_ready_peer[oldest]
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_fully_declined_node_cannot_starve_ready_peer[round_robin]
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_declined_head_cannot_lend_age_to_younger_executable_rows
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_retained_bound_reserves_slots_for_all_active_completions
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_pending_cancellation_waits_for_result_capacity_without_executing
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_state_snapshots_and_staged_inputs_cannot_mutate_committed_values[cpu_numpy()]
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_state_snapshots_and_staged_inputs_cannot_mutate_committed_values[cpu()]
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_many_pending_cancellations_cannot_overfill_terminal_storage
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_history_and_read_only_shared_values_are_snapshots[cpu_numpy()]
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_history_and_read_only_shared_values_are_snapshots[cpu()]
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_result_capacity_requires_a_positive_integer[True]
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_result_capacity_requires_a_positive_integer[1.5]
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_mutation_before_failed_forward_does_not_corrupt_retry
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_state_reset_failure_is_atomic
+FAILED needle_implementation/tests/runtime/test_hardening.py::test_shared_state_input_is_owned_once_by_engine
+15 failed, 2 passed in 1.10s

@@ -1,0 +1,201 @@
+{
+  "cases": [
+    {
+      "name": "real0",
+      "kind": "real ALE observations",
+      "start_row": 65536,
+      "frames": 8,
+      "episode_id": "940d81e4404a4843b89f9dbbe908dca8"
+    },
+    {
+      "name": "real1",
+      "kind": "real ALE observations",
+      "start_row": 67536,
+      "frames": 8,
+      "episode_id": "940d81e4404a4843b89f9dbbe908dca8"
+    },
+    {
+      "name": "synthetic3301",
+      "kind": "synthetic",
+      "seed": 3301,
+      "frames": 8
+    },
+    {
+      "name": "synthetic3302",
+      "kind": "synthetic",
+      "seed": 3302,
+      "frames": 8
+    }
+  ],
+  "dataset": {
+    "repository": "tsilva/gymrec__BreakoutNoFrameskip_dash_v4",
+    "revision": "3796b13864b097f00a3aef72b7441927af11cdb4",
+    "file": "data/train-00000-of-00001.parquet",
+    "sha256": "0012dc56aecc1a0158e808b6a073049605ed745338cf7e8fd6a3db5f107044ae"
+  },
+  "preprocessing": "four held-action raw steps; max last two RGB observations; OpenCV INTER_AREA to 64x64; CHW uint8",
+  "preprocessing_source": "DIAMOND 5bcd1599755b4f2fae8e5e079e02f0728e174965 src/envs/atari_preprocessing.py",
+  "numpy": "2.4.1",
+  "opencv": "4.12.0",
+  "pyarrow": "21.0.0",
+  "archives": {
+    "arrays.npz": {
+      "real0/actions": {
+        "shape": [
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "66aa5265fb25a9151e9b998b2153e6a19358611fed4e7bdc7b0885ef36ca04de"
+      },
+      "real0/history_uint8": {
+        "shape": [
+          4,
+          3,
+          64,
+          64
+        ],
+        "dtype": "uint8",
+        "sha256": "f4d752d32f15f55fc7826cce54ec5575f18f3d03e669b3d9bfbbc1ed589d9a84"
+      },
+      "real0/next_actions": {
+        "shape": [
+          8
+        ],
+        "dtype": "float32",
+        "sha256": "4f05df05f8da9356bd66425351f166a5f7305b7c805e6900d9ec0f50790c9886"
+      },
+      "real0/noise": {
+        "shape": [
+          8,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a966f6e453143a504d2361a9bb4e578f9a2bdbddd34ddc08a5b01455d5ca390f"
+      },
+      "real0/observed_future_uint8": {
+        "shape": [
+          8,
+          3,
+          64,
+          64
+        ],
+        "dtype": "uint8",
+        "sha256": "85315481b4231f67aa1b85246f80fb84f715a31a968bbf0463be6f627a5513b4"
+      },
+      "real1/actions": {
+        "shape": [
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "66aa5265fb25a9151e9b998b2153e6a19358611fed4e7bdc7b0885ef36ca04de"
+      },
+      "real1/history_uint8": {
+        "shape": [
+          4,
+          3,
+          64,
+          64
+        ],
+        "dtype": "uint8",
+        "sha256": "c5f914b3a05c3e33cffb74c222f5a110084700773a3951cf89a39391b7794674"
+      },
+      "real1/next_actions": {
+        "shape": [
+          8
+        ],
+        "dtype": "float32",
+        "sha256": "4f05df05f8da9356bd66425351f166a5f7305b7c805e6900d9ec0f50790c9886"
+      },
+      "real1/noise": {
+        "shape": [
+          8,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5bd153ea514774b367c0e0cde10d7ba9d6f3ec38b62a59ae2e8946c4a407f171"
+      },
+      "real1/observed_future_uint8": {
+        "shape": [
+          8,
+          3,
+          64,
+          64
+        ],
+        "dtype": "uint8",
+        "sha256": "a9047762d9f363c32836275a71fc21b4a0a27beaf466d543d241f5b966ce925e"
+      },
+      "synthetic3301/actions": {
+        "shape": [
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "bb19b26cfa4b396fc3171fa1f4dcbab395eb19f9f1078723367c0df2a44aeb34"
+      },
+      "synthetic3301/history_uint8": {
+        "shape": [
+          4,
+          3,
+          64,
+          64
+        ],
+        "dtype": "uint8",
+        "sha256": "ffc752a3605c801f0c9818eaa452ef0dea76f0ac56057def82668d8e07fcd425"
+      },
+      "synthetic3301/next_actions": {
+        "shape": [
+          8
+        ],
+        "dtype": "float32",
+        "sha256": "5ef00590fe22b72cda40ff306e0a4b8a7fb827cf92e9979a27003234a492ddc2"
+      },
+      "synthetic3301/noise": {
+        "shape": [
+          8,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "fad0864153d7f4775a4bc41ee935b618fd46c623d432d4cf299eb5f3148b7b0a"
+      },
+      "synthetic3302/actions": {
+        "shape": [
+          4
+        ],
+        "dtype": "float32",
+        "sha256": "4c9c4f354e74153db012329d71c8562ec23e498148174b2c49de58f45d47cdbe"
+      },
+      "synthetic3302/history_uint8": {
+        "shape": [
+          4,
+          3,
+          64,
+          64
+        ],
+        "dtype": "uint8",
+        "sha256": "071a54af70424f2c753960cf12d3ecadb79a1c988f68bbabdb3b43be6d4ce07f"
+      },
+      "synthetic3302/next_actions": {
+        "shape": [
+          8
+        ],
+        "dtype": "float32",
+        "sha256": "73682ed04b33fcbf3390222cc167c4f186508bffa51f52a41b9ac017d11b07ea"
+      },
+      "synthetic3302/noise": {
+        "shape": [
+          8,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2d91d40e96837efe641c705b12ac3c37080e09d5d37f9575e1d042d062fe72d1"
+      }
+    }
+  }
+}

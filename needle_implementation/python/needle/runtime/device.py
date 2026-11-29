@@ -5,7 +5,7 @@ The runtime only ever runs forward passes. Tensors it creates are built with
 no autograd history is retained across iterations of a long-running request.
 """
 import contextlib
-from typing import Any, Optional, Sequence
+from typing import Any, Sequence
 
 import numpy as np
 
@@ -36,9 +36,11 @@ def to_tensor(value: Any, device: Any = None, dtype: Any = None) -> "ndl.Tensor"
     """Wrap ``value`` as an inference tensor (no autograd tracking)."""
     if isinstance(value, ndl.Tensor):
         if device is None and dtype is None:
-            return value
+            return value.detach()
         device = value.device if device is None else device
         dtype = value.dtype if dtype is None else dtype
+        if value.device == resolve_device(device) and str(value.dtype) == resolve_dtype(dtype):
+            return value.detach()
         value = value.numpy()
     return ndl.Tensor(
         value,
@@ -73,6 +75,16 @@ def freeze(module: Any) -> Any:
 def _const(data) -> "ndl.Tensor":
     """Wrap backend data as a detached inference tensor without copying."""
     return ndl.Tensor.make_const(data)
+
+
+def copy_tensor(value):
+    """An independent inference snapshot on the same device, without host I/O."""
+    data = value.realize_cached_data()
+    if isinstance(data, np.ndarray):
+        return _const(data.copy())
+    out = data.device.empty(data.shape)
+    out[tuple(slice(None) for _ in data.shape)] = data
+    return _const(out)
 
 
 def _full_index(ndim: int, axis: int, sl: slice):

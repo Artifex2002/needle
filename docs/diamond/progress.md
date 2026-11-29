@@ -2,6 +2,12 @@
 
 ## Current position
 
+Steps 1 and 2 now pass their pinned CPU gates: [runtime hardening](runtime_hardening.md)
+and [expanded numerical acceptance](cpu_acceptance.md). The latter uses an explicit
+precision-aware local mapping policy; strict free-rollout equality still fails
+and is retained in reports/plots. CUDA, native memory/timing and performance
+coverage remain next.
+
 A0/A1 CPU reference and operator work is complete for the pinned target. A2's
 own Needle observation denoiser, checkpoint-array loader and early graph node
 are implemented. First raw denoiser calls pass the original CPU tolerance at
@@ -37,8 +43,8 @@ benchmarks remain pending.
 ## Current validation
 
 On this Mac, all work was CPU-only. Current combined runtime/harness/Diamond
-suites: **317 passed, 1 skipped** on the NumPy backend;
-**386 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
+suites: **337 passed, 1 skipped** on the NumPy backend;
+**408 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
 The CPU-only legacy convolution selection passes 92 cases (training dataset cases excluded); the legacy NDArray course suite cannot collect without mugrade. The direct backend suite now has 24 cases: 17 bit-level copy tests and seven original-kernel matmul regressions. Counts differ because NDArray parametrizes both CPU devices. Skips concern
 float64/device-specific checks. New reference exporters are isolated; implementation
 and tests load plain arrays without PyTorch. Ruff and integrity checks passed.
@@ -53,27 +59,16 @@ checks use float64 accuracy oracles, and one reference direct-call pixel changes
 quantized bin across batch sizes despite only about 5.6e-6 raw-output difference.
 Synthetic reference fixtures do not measure rollout quality or Atari preprocessing.
 
-## Runtime review follow-ups still open
+## Runtime review follow-ups
 
-The operator work has not fixed the earlier runtime review findings:
+The declined-queue fairness, strict retained-result bounds, compatible-device
+conversion and mutable state-read issues are fixed; see [mechanisms and negative
+controls](runtime_hardening.md). State snapshots cost device copies; no speedup
+is claimed. DIAMOND retains explicit edge ownership for history.
 
-1. The default oldest-node scheduler can repeatedly select a declined queue and
-   starve executable work.
-2. max_retained is an admission threshold rather than a strict retained-result
-   bound when already-active requests finish.
-3. Existing state validation can call Tensor.numpy even for compatible tensors;
-   the runtime state path needs device-resident handling before CUDA measurement.
-4. State reads expose mutable committed tensors; the rollback/mutation contract
-   needs to be explicit and tested.
-DIAMOND history ownership is now resolved through explicit graph edges, without
-changing the owner-only StateHandle contract. The generic state issues above
-remain open; this adapter declares no persistent StateStore entries.
-
-The reference harness also needs its real-model measurement checks before Stage 9:
-consistent frame/evaluation accounting, device memory measurement, and timing
-that does not add an output-to-host copy after every component. Batch-failure
-isolation remains a documented policy question. Passing current CPU tests does
-not establish that these follow-ups are resolved.
+Native device-memory accounting and GPU synchronization/timing remain open.
+Batch failure continues to apply the documented group-level retry policy; these
+CPU gates do not establish per-row failure isolation or CUDA correctness.
 
 ## Local commits and working state
 
@@ -94,22 +89,15 @@ notify the user and provide a Colab notebook before any GPU experiment or baseli
 
 ## Immediate next work
 
-The initial precision investigation is complete for these fixtures. Native
-batch 1 has one local quantization crossing; native batch 2 and NumPy batch 1
-each have two. The first crossing also occurs between reference float32/float64;
-the additional crossings do not. All 27 identical-input raw calls pass the
-original tolerance. Keep strict pixel failures visible and expand numerical
-coverage before claiming general fidelity. Stage 7 frame/denoise loops and the real DIAMOND harness spec are now
-implemented. The pinned-checkpoint CPU Stage 8 campaign now passes on both
-backends with exact comparisons, including cleanup and repeated waves. CPU benchmark accounting/timing is now fixed and regression-tested. The clean-revision [CPU pilot](cpu_benchmark_pilot.md) is complete and shows no
-consistent throughput gain. CPU compaction profiling and controlled A/B now demonstrate a backend gain,
-while initial mixed-budget scheduling ablations remain near throughput parity.
-The next shape-level profile and row-accumulator trial are complete; the slower
-candidate was discarded and production remains on the proven kernel. Eight-request
-arrival/burst tests and reproducible PNG/SVG evidence are now recorded. Next
-prioritize [runtime hardening and GPU correctness preparation](remaining_work.md),
-then broader workload/load coverage from
-[benchmark readiness](benchmark_readiness.md). The DIAMOND action embedding host readback
-is resolved by its new device-resident path; the generic legacy embedding is
-unchanged. Higher concurrency/data coverage, earlier review follow-ups, native
-batched-kernel performance work and CUDA/benchmark validation remain pending.
+The requested runtime and pinned-checkpoint numerical CPU gates are complete.
+[Expanded acceptance](cpu_acceptance.md) covers real observations, more synthetic
+seeds and eight-frame rollouts on both backends. Raw strict tolerances pass;
+quantized boundary crossings and propagated free-run differences remain explicit.
+The full suites pass 337 NumPy and 408 NDArray tests, with existing skips.
+
+Proceed to step 3: prepare a user-run Colab CUDA correctness notebook. Then step
+4 validates native synchronization/timing and memory counters; step 5 expands
+performance workloads and the original-framework baseline on identical hardware.
+No CUDA experiments may run before notifying the user and providing the notebook.
+More CPU kernel work should follow a measured bottleneck; the rejected tiled
+candidate remains discarded. See [remaining work](remaining_work.md).
