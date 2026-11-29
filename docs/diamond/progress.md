@@ -95,7 +95,8 @@ seeds and eight-frame rollouts on both backends. Raw strict tolerances pass;
 quantized boundary crossings and propagated free-run differences remain explicit.
 The full suites pass 337 NumPy and 408 NDArray tests, with existing skips.
 
-Proceed to step 3: prepare a user-run Colab CUDA correctness notebook. Then step
+Step 3 now has a [user-run Colab CUDA correctness notebook and runner](cuda_correctness.md);
+actual CUDA build/numerical/lifecycle results are pending the user-run evidence ZIP. Then step
 4 validates native synchronization/timing and memory counters; step 5 expands
 performance workloads and the original-framework baseline on identical hardware.
 No CUDA experiments may run before notifying the user and providing the notebook.

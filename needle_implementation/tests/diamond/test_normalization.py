@@ -5,21 +5,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from devices import devices
+
 import needle as ndl
 from needle import nn
 from needle.backend_selection import BACKEND
 
 FIXTURES = Path(__file__).resolve().parents[3] / 'docs/diamond/fixtures/a1_normalization'
 CASES = json.loads((FIXTURES / 'manifest.json').read_text())['cases']
-
-
-def devices():
-    if BACKEND == 'np':
-        return [ndl.cpu()]
-    result = [ndl.cpu_numpy()]
-    if ndl.cpu().enabled():
-        result.append(ndl.cpu())
-    return result
 
 
 @pytest.mark.parametrize('device', devices(), ids=str)

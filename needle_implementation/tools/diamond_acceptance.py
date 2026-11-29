@@ -1,4 +1,4 @@
-"""CPU numerical acceptance tools; plain-array oracle comparisons, no ML framework."""
+"""Device-specific numerical acceptance tools; plain-array oracle comparisons, no ML framework."""
 import argparse
 from contextlib import ExitStack
 import hashlib
@@ -55,7 +55,9 @@ def collect(args):
     fixture = verify_directory(ROOT/'docs/diamond/fixtures')
     inputs_manifest = verify_directory(ROOT/'docs/diamond/fixtures/acceptance')
     cfg = fixture['denoiser_config']
-    device = ndl.cpu()
+    if args.device == 'cuda' and (BACKEND != 'nd' or not ndl.cuda().enabled()):
+        raise RuntimeError('CUDA explicitly requested but compiled backend is unavailable')
+    device = ndl.cuda() if args.device == 'cuda' else ndl.cpu()
     model = Denoiser(DenoiserConfig(InnerModelConfig(**cfg['inner_model']), cfg['sigma_data'], cfg['sigma_offset_noise']), device)
     weights = ROOT/'.reference/diamond/fixtures'
     load_weights(model, weights/'weights.needle.npz', weights/'manifest.json')
@@ -101,7 +103,7 @@ def collect(args):
             arrays[f'{name}/frame{index}'] = record.sample.frame.numpy().copy()
         arrays[name+'/final_history'] = result.final_history.numpy().copy()
     args.out.mkdir(parents=True)
-    manifest = dict(source=fixture['source'], checkpoint=fixture['checkpoint'], backend=BACKEND,
+    manifest = dict(source=fixture['source'], checkpoint=fixture['checkpoint'], backend=BACKEND, device=str(device),
         cases=inputs_manifest['cases'], input_manifest_sha256=hashlib.sha256((ROOT/'docs/diamond/fixtures/acceptance/manifest.json').read_bytes()).hexdigest(),
         host_readback_guard='passed', archives={'arrays.npz':write_arrays(args.out/'arrays.npz', arrays)})
     (args.out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
@@ -166,7 +168,7 @@ def check(args):
             a, b = own[key], reference['free/'+key]
             diff = np.abs(a.astype('float64')-b.astype('float64'))
             free_rollouts[key] = dict(exact=bool(np.array_equal(a,b)), different_values=int((a != b).sum()), max_abs=float(diff.max()))
-    report = dict(protocol_checks=protocols, free_rollouts_diagnostic=free_rollouts, policy='docs/diamond/numerical_acceptance.md', backend=own_manifest['backend'],
+    report = dict(protocol_checks=protocols, free_rollouts_diagnostic=free_rollouts, policy='docs/diamond/numerical_acceptance.md', backend=own_manifest['backend'], device=own_manifest.get('device','cpu()'),
         scope='identical-input reference replay on own eight-frame rollout states; no reference substitution',
         cases=own_manifest['cases'], checks=checks, passed=all(protocols.values()) and all(v['passed'] for c in checks.values() for v in c.values()),
         strict32_raw_failures=sum(not c['raw'].get('strict32_pass',False) for c in checks.values()),
@@ -188,6 +190,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--trace', type=Path)
     parser.add_argument('--oracle', type=Path)
+    parser.add_argument('--device',choices=['cpu','cuda'],default='cpu')
     args = parser.parse_args()
     if args.out.exists():
         parser.error('--out must be new')

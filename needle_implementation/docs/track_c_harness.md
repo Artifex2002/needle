@@ -13,7 +13,7 @@ python -m needle.harness validate                       # all checks, both modes
 python -m needle.harness validate --model decoder       # toy | fusion | decoder | nested
 python -m needle.harness bench --n 16 --ablations --out bench_results/toy
 python -m pytest tests/harness -q
-python tools/cuda_check.py                              # on a Colab GPU runtime
+python tools/cuda_check.py --reference-python /path/to/reference/bin/python --out /tmp/new-cuda-check  # correctness only
 ```
 
 ## Validation (Stage 8 gate)

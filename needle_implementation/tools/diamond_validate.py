@@ -1,7 +1,7 @@
-"""Reproducible CPU Stage 8 campaign on the pinned real DIAMOND checkpoint.
+"""Reproducible device-specific Stage 8 campaign on the pinned real DIAMOND checkpoint.
 
 Correctness instrumentation only. Durations in the validation report are not
-throughput/latency benchmark results. No reference framework or CUDA is used.
+throughput/latency benchmark results. No reference framework is imported here.
 """
 import argparse
 from dataclasses import asdict
@@ -28,12 +28,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--seed', type=int, default=1)
+    parser.add_argument('--device',choices=['cpu','cuda'],default='cpu')
     args = parser.parse_args()
     if args.out.exists():
         parser.error('--out must be new')
     baseline = verify_directory(ROOT/'docs/diamond/fixtures')
     cfg = baseline['denoiser_config']
-    device = ndl.cpu()
+    if args.device == 'cuda' and (BACKEND != 'nd' or not ndl.cuda().enabled()):
+        raise RuntimeError('CUDA explicitly requested but compiled backend is unavailable')
+    device = ndl.cuda() if args.device == 'cuda' else ndl.cpu()
     if hasattr(device, 'enabled') and not device.enabled():
         parser.error('build the native CPU backend or use NEEDLE_BACKEND=np')
     module = Denoiser(DenoiserConfig(InnerModelConfig(**cfg['inner_model']), cfg['sigma_data'],
@@ -80,7 +83,7 @@ def main():
             return detail
         return run
     traced_checks = {name: (wrapped_check(name, fn), modes) for name, (fn, modes) in CHECKS.items()}
-    print(f'Starting pinned Breakout CPU validation on {BACKEND}; comparisons remain exact.', flush=True)
+    print(f'Starting pinned Breakout validation on {BACKEND}/{device}; comparisons remain exact.', flush=True)
     # Only this diagnostic process gets progress wrappers; production harness
     # functions, execution decisions and exception handling remain unchanged.
     with patch.dict(CHECKS, traced_checks):
@@ -88,7 +91,7 @@ def main():
     paths = [Path(__file__)]+list((ROOT/'needle_implementation/python/needle/models/diamond').glob('*.py'))
     paths += list((ROOT/'needle_implementation/python/needle/harness').glob('*.py'))
     paths += list((ROOT/'needle_implementation/python/needle/runtime').glob('*.py'))
-    report = dict(purpose='CPU real-checkpoint correctness campaign, not a performance benchmark',
+    report = dict(purpose='device-specific real-checkpoint correctness campaign, not a performance benchmark',
         backend=BACKEND, device=str(device), source=baseline['source'], checkpoint_sha256=weights['checkpoint_sha256'],
         python=sys.version, numpy=np.__version__, platform=platform.platform(), config=asdict(config),
         comparison_tolerance={'rtol': spec.rtol, 'atol': spec.atol}, validation=result.to_dict(),

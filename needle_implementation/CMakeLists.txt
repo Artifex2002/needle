@@ -1,21 +1,22 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.18)
 project(needle C CXX)
 if(POLICY CMP0146)
   cmake_policy(SET CMP0146 OLD)
 endif()
 
 # find correct version of Python
-execute_process(COMMAND python3-config --prefix
-  OUTPUT_VARIABLE Python_ROOT_DIR)
-find_package(Python COMPONENTS Development Interpreter REQUIRED)
+find_package(Python COMPONENTS Interpreter Development.Module REQUIRED)
 include_directories(${Python_INCLUDE_DIRS})
 
 # find pybind
-execute_process(COMMAND python3 -m pybind11 --cmakedir
+execute_process(COMMAND ${Python_EXECUTABLE} -m pybind11 --cmakedir
   RESULT_VARIABLE __pybind_exit_code
   OUTPUT_VARIABLE __pybind_path
   OUTPUT_STRIP_TRAILING_WHITESPACE)
-find_package(pybind11 PATHS ${__pybind_path})
+if(NOT __pybind_exit_code EQUAL 0)
+  message(FATAL_ERROR "pybind11 is required in ${Python_EXECUTABLE}")
+endif()
+find_package(pybind11 CONFIG REQUIRED PATHS ${__pybind_path})
 
 
 if(NOT MSVC)

@@ -2,6 +2,8 @@
 import numpy as np
 import pytest
 
+from devices import devices
+
 import needle as ndl
 from needle.backend_selection import BACKEND, array_api
 from needle.runtime import (Component, Engine, EngineLimits, GenerationSettings, Graph, GraphNode,
@@ -115,11 +117,6 @@ def test_pending_cancellation_waits_for_result_capacity_without_executing():
     assert model.a.calls == [1]
     assert not any(engine.stats().values())
 
-
-def devices():
-    if BACKEND == 'np':
-        return [ndl.cpu()]
-    return [ndl.cpu_numpy()]+([ndl.cpu()] if ndl.cpu().enabled() else [])
 
 
 def overwrite(tensor, value):

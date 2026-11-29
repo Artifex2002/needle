@@ -4,18 +4,14 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+from devices import devices
+
 import needle as ndl
 from needle.backend_selection import BACKEND, array_api
 from needle.models.diamond import Denoiser, DenoiserConfig, InnerModelConfig, load_weights, named_tensors
 from needle.models.diamond.rollout import DiamondRolloutModel
 from needle.models.diamond.sampling import EulerSampler, SamplerConfig
 from needle.runtime import Engine, GenerationSettings, InputPart, Request, RequestCancelled, SerialExecutor
-
-
-def devices():
-    if BACKEND == 'np':
-        return [ndl.cpu()]
-    return [ndl.cpu_numpy()]+([ndl.cpu()] if ndl.cpu().enabled() else [])
 
 
 @pytest.fixture(params=devices(), ids=str)
