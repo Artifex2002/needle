@@ -32,14 +32,14 @@ benchmarks remain pending.
 | A4 performance groundwork | Pending | Profile actual U-Net and replace Python-loop batched matmul as justified; GPU experiments through user-run Colab. |
 | Stage 7 integrated Diamond runtime | Implemented; initial CPU gate passed | Full nested loops, explicit history edges, row-specific sigma; real Breakout serial/scheduler results exactly match standalone at batches up to 2. |
 | Stage 8 real-model CPU validation | Covered CPU gate passed; broader hardware/data coverage open | Pinned Breakout passes all 18 checks on native and NumPy CPU, including order, arrivals, mixed limits, cleanup, streams and repeated waves; see [Stage 8 evidence](stage8_validation.md). |
-| Stage 9 real-model benchmarks | CPU profile, kernel A/B and first ablations complete | The initial pilot had no scheduling gain. Profile-guided CPU compaction now improves handwritten/continuous throughput by paired medians 1.54×/1.51×; mixed-budget ablations show grouping without a material scheduling gain. See [controlled evidence](cpu_compaction.md). Broader load sweeps, memory counters and CUDA remain open. |
+| Stage 9 real-model benchmarks | CPU profile, kernel A/B and first ablations complete | The initial pilot had no scheduling gain. Profile-guided CPU compaction now improves handwritten/continuous throughput by paired medians 1.54×/1.51×; mixed-budget ablations show grouping without a material scheduling gain. See [controlled evidence](cpu_compaction.md). A row-accumulator matmul trial is rejected after slowdown; new eight-request arrivals at active/batch caps four show small throughput effects and latency trade-offs. See [current evidence](tiled_matmul_and_arrivals.md) and [remaining gates](remaining_work.md). Broader sweeps, memory counters and CUDA remain open. |
 
 ## Current validation
 
 On this Mac, all work was CPU-only. Current combined runtime/harness/Diamond
-suites: **310 passed, 1 skipped** on the NumPy backend;
-**379 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
-The CPU-only legacy convolution selection passes 92 cases (training dataset cases excluded); the legacy NDArray course suite cannot collect without mugrade. The new direct backend suite adds 17 bit-level tests. Counts differ because NDArray parametrizes both CPU devices. Skips concern
+suites: **317 passed, 1 skipped** on the NumPy backend;
+**386 passed, 7 skipped** on NDArray (NumPy device plus compiled C++ CPU device).
+The CPU-only legacy convolution selection passes 92 cases (training dataset cases excluded); the legacy NDArray course suite cannot collect without mugrade. The direct backend suite now has 24 cases: 17 bit-level copy tests and seven original-kernel matmul regressions. Counts differ because NDArray parametrizes both CPU devices. Skips concern
 float64/device-specific checks. New reference exporters are isolated; implementation
 and tests load plain arrays without PyTorch. Ruff and integrity checks passed.
 
@@ -104,8 +104,11 @@ implemented. The pinned-checkpoint CPU Stage 8 campaign now passes on both
 backends with exact comparisons, including cleanup and repeated waves. CPU benchmark accounting/timing is now fixed and regression-tested. The clean-revision [CPU pilot](cpu_benchmark_pilot.md) is complete and shows no
 consistent throughput gain. CPU compaction profiling and controlled A/B now demonstrate a backend gain,
 while initial mixed-budget scheduling ablations remain near throughput parity.
-Next profile tiled matmul and remaining layout conversions, then expand
-workload/load coverage from
+The next shape-level profile and row-accumulator trial are complete; the slower
+candidate was discarded and production remains on the proven kernel. Eight-request
+arrival/burst tests and reproducible PNG/SVG evidence are now recorded. Next
+prioritize [runtime hardening and GPU correctness preparation](remaining_work.md),
+then broader workload/load coverage from
 [benchmark readiness](benchmark_readiness.md). The DIAMOND action embedding host readback
 is resolved by its new device-resident path; the generic legacy embedding is
 unchanged. Higher concurrency/data coverage, earlier review follow-ups, native

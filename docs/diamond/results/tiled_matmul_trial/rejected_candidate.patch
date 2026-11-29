@@ -1,0 +1,96 @@
+diff --git a/needle_implementation/src/ndarray_backend_cpu.cc b/needle_implementation/src/ndarray_backend_cpu.cc
+index 34ecd55..7add395 100644
+--- a/needle_implementation/src/ndarray_backend_cpu.cc
++++ b/needle_implementation/src/ndarray_backend_cpu.cc
+@@ -253,71 +253,29 @@ void Matmul(const AlignedArray& a, const AlignedArray& b, AlignedArray* out, uin
+   /// END SOLUTION
+ }
+ 
+-inline void AlignedDot(const float* __restrict__ a,
+-                       const float* __restrict__ b,
+-                       float* __restrict__ out) {
+-
+-  /**
+-   * Multiply together two TILE x TILE matrices, and _add _the result to out (it is important to add
+-   * the result to the existing out, which you should not set to zero beforehand).  We are including
+-   * the compiler flags here that enable the compile to properly use vector operators to implement
+-   * this function.  Specifically, the __restrict__ keyword indicates to the compile that a, b, and
+-   * out don't have any overlapping memory (which is necessary in order for vector operations to be
+-   * equivalent to their non-vectorized counterparts (imagine what could happen otherwise if a, b,
+-   * and out had overlapping memory).  Similarly the __builtin_assume_aligned keyword tells the
+-   * compiler that the input array will be aligned to the appropriate blocks in memory, which also
+-   * helps the compiler vectorize the code.
+-   *
+-   * Args:
+-   *   a: compact 2D array of size TILE x TILE
+-   *   b: compact 2D array of size TILE x TILE
+-   *   out: compact 2D array of size TILE x TILE to write to
+-   */
+-
+-  a = (const float*)__builtin_assume_aligned(a, TILE * ELEM_SIZE);
+-  b = (const float*)__builtin_assume_aligned(b, TILE * ELEM_SIZE);
+-  out = (float*)__builtin_assume_aligned(out, TILE * ELEM_SIZE);
+-
+-  /// BEGIN SOLUTION
+-  for (int i = 0; i < TILE; i++)
+-    for (int k = 0; k < TILE; k++) {
+-      float av = a[i * TILE + k];
+-      for (int j = 0; j < TILE; j++) out[i * TILE + j] += av * b[k * TILE + j];
+-    }
+-  /// END SOLUTION
+-}
+-
+ void MatmulTiled(const AlignedArray& a, const AlignedArray& b, AlignedArray* out, uint32_t m,
+                  uint32_t n, uint32_t p) {
+-  /**
+-   * Matrix multiplication on tiled representations of array.  In this setting, a, b, and out
+-   * are all *4D* compact arrays of the appropriate size, e.g. a is an array of size
+-   *   a[m/TILE][n/TILE][TILE][TILE]
+-   * You should do the multiplication tile-by-tile to improve performance of the array (i.e., this
+-   * function should call `AlignedDot()` implemented above).
+-   *
+-   * Note that this function will only be called when m, n, p are all multiples of TILE, so you can
+-   * assume that this division happens without any remainder.
+-   *
+-   * Args:
+-   *   a: compact 4D array of size m/TILE x n/TILE x TILE x TILE
+-   *   b: compact 4D array of size n/TILE x p/TILE x TILE x TILE
+-   *   out: compact 4D array of size m/TILE x p/TILE x TILE x TILE to write to
+-   *   m: rows of a / out
+-   *   n: columns of a / rows of b
+-   *   p: columns of b / out
+-   *
+-   */
+-  /// BEGIN SOLUTION
+-  uint32_t mt = m / TILE, nt = n / TILE, pt = p / TILE;
++  // Packed layout: [tile row, tile column, row within tile, column within tile].
++  // Keep one output row live across the full reduction. The k order is unchanged
++  // from AlignedDot's tile-k/inner-k sequence; no reduction reassociation is used.
++  const uint32_t mt = m / TILE, nt = n / TILE, pt = p / TILE;
+   const size_t T2 = TILE * TILE;
+-  for (size_t i = 0; i < out->size; i++) out->ptr[i] = 0;
+-  for (uint32_t i = 0; i < mt; i++)
+-    for (uint32_t j = 0; j < pt; j++)
+-      for (uint32_t k = 0; k < nt; k++)
+-        AlignedDot(a.ptr + (i * nt + k) * T2, b.ptr + (k * pt + j) * T2,
+-                   out->ptr + (i * pt + j) * T2);
+-  /// END SOLUTION
++  for (uint32_t i = 0; i < mt; ++i) {
++    for (uint32_t j = 0; j < pt; ++j) {
++      for (uint32_t row = 0; row < TILE; ++row) {
++        alignas(ALIGNMENT) scalar_t accum[TILE] = {};
++        for (uint32_t kt = 0; kt < nt; ++kt) {
++          const scalar_t* ar = a.ptr + (i * nt + kt) * T2 + row * TILE;
++          const scalar_t* bt = b.ptr + (kt * pt + j) * T2;
++          for (uint32_t k = 0; k < TILE; ++k) {
++            const scalar_t av = ar[k];
++            for (uint32_t col = 0; col < TILE; ++col) accum[col] += av * bt[k * TILE + col];
++          }
++        }
++        std::memcpy(out->ptr + (i * pt + j) * T2 + row * TILE, accum, TILE * ELEM_SIZE);
++      }
++    }
++  }
+ }
+ 
+ void ReduceMax(const AlignedArray& a, AlignedArray* out, size_t reduce_size) {

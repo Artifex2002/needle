@@ -93,6 +93,8 @@ Each new op gets forward + backward + a PyTorch parity test, written the same wa
 
 ### A4. Performance groundwork
 
+**Latest experiment:** shape-level CPU profiling, a rejected slower tiled-matmul candidate, and arrival/burst tests at concurrency/batch cap four are recorded with PNG/SVG plots. Production retains the proven copy optimization. See [evidence](diamond/tiled_matmul_and_arrivals.md) and [remaining gates](diamond/remaining_work.md).
+
 **CPU progress:** profiling found compaction dominant; contiguous-run copying now passes bit-level tests and improves paired end-to-end throughput by 1.54× handwritten / 1.51× continuous on Apple M3. This is a shared backend gain, not a scheduling win. First mixed-budget ablations are measured. See [evidence and remaining work](diamond/cpu_compaction.md).
 
 - Replace the Python-loop batched matmul with a real kernel (CPU and CUDA).

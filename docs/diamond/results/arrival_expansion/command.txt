@@ -1,0 +1,1 @@
+needle_implementation/tools/diamond_benchmark.py --requests 8 --frames 2 --repeats 3 --max-active 4 --batch-cap 4 --gap 1 --workloads staggered bursts --executors handwritten continuous --out .reference/diamond/arrival-expansion-cpu-v1

@@ -70,14 +70,25 @@ def main():
             output = run()
             durations.append(time.perf_counter()-start)
             np.testing.assert_array_equal(output.numpy(), expected)
-        primitives = {}
+        primitives, layouts = {}, {}
         def wrapped(name, original):
             def call(*values, **kwargs):
                 start = time.perf_counter()
                 result = original(*values, **kwargs)
+                elapsed = time.perf_counter()-start
                 record = primitives.setdefault(name, dict(calls=0, seconds=0.0))
                 record['calls'] += 1
-                record['seconds'] += time.perf_counter()-start
+                record['seconds'] += elapsed
+                if name in ('matmul', 'matmul_tiled'):
+                    key = json.dumps(dict(primitive=name, m=values[3], n=values[4], p=values[5]), sort_keys=True)
+                elif name == 'compact':
+                    key = json.dumps(dict(primitive=name, shape=list(values[2]), strides=list(values[3])), sort_keys=True)
+                else:
+                    key = None
+                if key is not None:
+                    group = layouts.setdefault(key, dict(calls=0, seconds=0.0))
+                    group['calls'] += 1
+                    group['seconds'] += elapsed
                 return result
             return call
         with ExitStack() as stack:
@@ -100,6 +111,8 @@ def main():
         functions.sort(key=lambda value: value['self_seconds'], reverse=True)
         result = dict(unprofiled_seconds=durations, unprofiled_median=statistics.median(durations),
             primitive_profile_wall=profiled_wall, primitives=primitives,
+            layouts=[dict(**json.loads(key), **value) for key, value in
+                     sorted(layouts.items(), key=lambda item: item[1]['seconds'], reverse=True)],
             cprofile_top_self=functions[:30], cprofile_total_seconds=stats.total_tt,
             profiled_outputs_identical=True, host_readback_guard='passed')
         results[str(batch)] = result

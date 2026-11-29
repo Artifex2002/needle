@@ -94,3 +94,7 @@ use repeated alternating executor order and publish run-to-run spread. A gain
 means a repeatable improvement on the target latency/throughput objective at
 equal completed work and acceptable correctness, with regressions in other
 workloads disclosed. A single faster configuration is not a general speedup.
+
+The [next experiment report](tiled_matmul_and_arrivals.md) records a rejected
+matmul candidate and eight-request arrival/burst tests with repeat/latency plots.
+The [remaining-work checklist](remaining_work.md) gives the next concrete gates.

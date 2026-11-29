@@ -1,0 +1,19 @@
+{
+  "matplotlib": "3.10.8",
+  "numpy": "2.4.1",
+  "script_sha256": "14536fe262b482dbb8e884b3282185a78202504e38dddaaf370a982d28dabeb6",
+  "inputs_sha256": {
+    "docs/diamond/results/cpu_compaction/profile_before.json": "6009be3cbb6f17f04aaf7203502299a46a55a0f08251b78c528654492329e817",
+    "docs/diamond/results/tiled_matmul_trial/control.json": "71c84c305684a60f2c4bd5d7f51b1ca8441c16366b56ca884d7270c88154b309",
+    "docs/diamond/results/tiled_matmul_trial/candidate.json": "1d481e487f338269b97f1a37611bd3369188b04d57ae1e9858dc001db07b150a",
+    "docs/diamond/results/cpu_compaction/comparison.json": "e70c294e76dc46a3d4eb7948af27d4392fbf274fed9b370aaf14bf3d4f7eb85e",
+    "docs/diamond/results/arrival_expansion/results.json": "ea81b24076c7aadaf5777752334f7082fb4228d498a975c8c4c406c74a411c03"
+  },
+  "outputs_sha256": {
+    "cpu_evidence.png": "b7e43747fee8df8f3cc7ea4a370a2b33d6a030d0a2a4cb983d63aac822a19e5d",
+    "cpu_evidence.svg": "9354271f0509e5fc4ec8ba0e99a0433d901bcae03decf4f73aa874caee9acdfc",
+    "cpu_evidence.data.json": "d8e8f645162f4adee6bd5827ff755dfd59bdc29edb71f60f2fda578518fcc8e4",
+    "cpu_arrival_latency.png": "5800ec72060109cc8fbd9c302fc84751bb07d7bd6f3f7014817219e24c88f923",
+    "cpu_arrival_latency.svg": "bf92b43341edf54d836b71f16a69d6640f3dc6b0ee5427902749b264f4ddac45"
+  }
+}

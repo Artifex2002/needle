@@ -198,3 +198,6 @@ gates pass, with no consistent throughput gain on this CPU.
 
 [Profile-guided CPU compaction and controlled A/B](cpu_compaction.md) now show a
 backend throughput gain; the first mixed-budget scheduling ablations remain near parity.
+
+See [the rejected matmul trial, arrival tests and graphs](tiled_matmul_and_arrivals.md)
+and [the ordered remaining-work checklist](remaining_work.md).
