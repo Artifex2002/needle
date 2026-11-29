@@ -7,6 +7,7 @@ registered models (apps/stage5_demos.py) and YAML configs (configs/).
 import os
 import sys
 import threading
+import time
 
 import numpy as np
 import pytest
@@ -90,6 +91,12 @@ def test_all_three_demos_run_concurrently_through_the_serving_interface():
         for rid, t in zip(f_ids, texts):
             assert servers["fusion_demo"].result(rid, timeout=20) == pytest.approx(fusion_reference(t), abs=1e-5)
         for rid, (p, st, stop) in zip(d_ids, decoders):
+            # events() is a snapshot; result() frees its buffer. Wait for the
+            # background request to finish before snapshotting, then collect.
+            deadline = time.monotonic()+20
+            while servers["decoder_demo"].poll(rid) in (RequestStatus.PENDING, RequestStatus.ACTIVE):
+                assert time.monotonic() < deadline, "decoder request did not finish"
+                time.sleep(.001)
             events = servers["decoder_demo"].events(rid, clear=False)
             value = servers["decoder_demo"].result(rid, timeout=20)
             ref, emitted = decoder_reference(p, st, stop, 20)
