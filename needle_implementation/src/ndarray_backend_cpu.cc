@@ -86,6 +86,26 @@ void Compact(const AlignedArray& a, AlignedArray* out, std::vector<int32_t> shap
    *  function will implement here, so we won't repeat this note.)
    */
   /// BEGIN SOLUTION
+  // Compact always writes a fresh allocation. Copy each contiguous suffix as
+  // one run, preserving every bit, instead of recomputing its address per float.
+  // Singleton axes have no address effect; broadcast/negative/gapped strides
+  // stop the suffix and retain the existing general strided traversal.
+  size_t first = shape.size();
+  size_t span = 1;
+  while (first > 0) {
+    size_t d = first - 1;
+    if (shape[d] != 1 && static_cast<int64_t>(strides[d]) != static_cast<int64_t>(span)) break;
+    span *= shape[d];
+    --first;
+  }
+  if (span > 1) {
+    std::vector<int32_t> outer_shape(shape.begin(), shape.begin() + first);
+    std::vector<int32_t> outer_strides(strides.begin(), strides.begin() + first);
+    StridedApply(outer_shape, outer_strides, offset, [&](size_t cnt, size_t idx) {
+      std::memcpy(out->ptr + cnt * span, a.ptr + idx, span * ELEM_SIZE);
+    });
+    return;
+  }
   StridedApply(shape, strides, offset, [&](size_t cnt, size_t idx) { out->ptr[cnt] = a.ptr[idx]; });
   /// END SOLUTION
 }

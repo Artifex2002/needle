@@ -195,3 +195,6 @@ CPU benchmark accounting and timing now use the [schema 2 measurement contract](
 
 The [initial CPU benchmark pilot](cpu_benchmark_pilot.md) is complete: all work/result
 gates pass, with no consistent throughput gain on this CPU.
+
+[Profile-guided CPU compaction and controlled A/B](cpu_compaction.md) now show a
+backend throughput gain; the first mixed-budget scheduling ablations remain near parity.

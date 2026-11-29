@@ -93,6 +93,8 @@ Each new op gets forward + backward + a PyTorch parity test, written the same wa
 
 ### A4. Performance groundwork
 
+**CPU progress:** profiling found compaction dominant; contiguous-run copying now passes bit-level tests and improves paired end-to-end throughput by 1.54× handwritten / 1.51× continuous on Apple M3. This is a shared backend gain, not a scheduling win. First mixed-budget ablations are measured. See [evidence and remaining work](diamond/cpu_compaction.md).
+
 - Replace the Python-loop batched matmul with a real kernel (CPU and CUDA).
 - Profile one U-Net forward on a Colab GPU and fix the worst hotspot (likely conv im2col or attention).
 
@@ -213,7 +215,7 @@ Loop("rollout", cap="horizon", body=Sequential([
 
 ### Stage 9 — Benchmarks (Varun)
 
-**Initial CPU pilot complete:** exact work/results across all four modes on clean revision `9344032`, three alternating repeats, four requests and concurrency/batch cap two. No consistent throughput improvement; batched latency is higher. See [numbers and limits](diamond/cpu_benchmark_pilot.md). Next profile actual components and expand workload/load/ablation coverage; GPU work requires a user-run Colab notebook.
+**Initial CPU pilot complete:** exact work/results across all four modes on clean revision `9344032`, three alternating repeats, four requests and concurrency/batch cap two. No consistent throughput improvement; batched latency is higher. See [numbers and limits](diamond/cpu_benchmark_pilot.md). Follow-up profiles and a bit-preserving CPU compaction change show a shared backend gain, with initial mixed-budget ablations near parity; see [controlled A/B](diamond/cpu_compaction.md). Next profile tiled matmul/layout conversion and expand workload/load coverage; GPU work requires a user-run Colab notebook.
 
 Baselines: handwritten serial Needle → serial graph executor → fixed-cohort batched → continuously batched (→ optional handwritten continuous scheduler).
 

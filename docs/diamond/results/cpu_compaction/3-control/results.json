@@ -1,0 +1,2455 @@
+{
+ "meta": {
+  "timestamp": "2026-11-29T00:25:51+00:00",
+  "command": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/tools/diamond_benchmark.py --requests 4 --frames 2 --repeats 1 --max-active 2 --batch-cap 2 --workloads equal --executors handwritten continuous --out .reference/diamond/compact-controlled-v1/3-control",
+  "python": "3.13.9",
+  "numpy": "2.4.1",
+  "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "cpu_count": 8,
+  "NEEDLE_BACKEND": "nd",
+  "git_commit": "7d53506fadc07603dd3d30bc9aaa08181c14e4ce",
+  "git_dirty": true,
+  "benchmark_schema": 2,
+  "execution_order": [
+   {
+    "workload": "equal",
+    "repeat": 0,
+    "executors": [
+     "handwritten",
+     "continuous"
+    ]
+   }
+  ],
+  "output_unit": "frames",
+  "evaluation_unit": "denoiser_rows",
+  "evaluation_nodes": [
+   "denoise_step"
+  ],
+  "timing": "synchronous CPU wall clock; no per-component output readback",
+  "memory": "tracemalloc Python-tracked allocations only; native/device bytes unavailable",
+  "purpose": "initial CPU pilot; not a general scheduler speedup or GPU claim",
+  "source": {
+   "repository": "https://github.com/eloialonso/diamond",
+   "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "input_records": {
+   "equal": [
+    {
+     "request_id": "diamond-0",
+     "time": 0.0,
+     "limits": {
+      "rollout": 2,
+      "denoise": 3
+     },
+     "inputs": {
+      "history": {
+       "shape": [
+        4,
+        3,
+        64,
+        64
+       ],
+       "dtype": "float32",
+       "sha256": "77a571cb6fd12115c6b1b3cc746c0c03e1c584f4331edf3ea585fdc5ae0c97f1"
+      },
+      "actions": {
+       "shape": [
+        4
+       ],
+       "dtype": "int64",
+       "sha256": "f0526f642820375114d675eb09032a2e65dd10684f4662b4da1db17e811446f7"
+      },
+      "next_actions": {
+       "shape": [
+        2
+       ],
+       "dtype": "int64",
+       "sha256": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db"
+      },
+      "noises": {
+       "shape": [
+        2,
+        3,
+        64,
+        64
+       ],
+       "dtype": "float32",
+       "sha256": "801dc0458b8a6880cdf3d0dff8a92259c63096b8ced7dbb69281b7326d629017"
+      }
+     }
+    },
+    {
+     "request_id": "diamond-1",
+     "time": 0.0,
+     "limits": {
+      "rollout": 2,
+      "denoise": 3
+     },
+     "inputs": {
+      "history": {
+       "shape": [
+        4,
+        3,
+        64,
+        64
+       ],
+       "dtype": "float32",
+       "sha256": "f657de58cbf4fafee812ecd3494f8c911fde4378f68659dd4afa427aa8fcb64a"
+      },
+      "actions": {
+       "shape": [
+        4
+       ],
+       "dtype": "int64",
+       "sha256": "369ce3b01a4aec20f78515a32c91ea3f4962cff0a19d1d464833265a4155cd11"
+      },
+      "next_actions": {
+       "shape": [
+        2
+       ],
+       "dtype": "int64",
+       "sha256": "c571327cb01ac1de6972713cbf6cc1fc3c2cab8b581ee0bc3fe6d8b56963fd5b"
+      },
+      "noises": {
+       "shape": [
+        2,
+        3,
+        64,
+        64
+       ],
+       "dtype": "float32",
+       "sha256": "583068f2fc7d290406f8e02e01b5e33d9a3989fce2b28185e72e923177838eef"
+      }
+     }
+    },
+    {
+     "request_id": "diamond-2",
+     "time": 0.0,
+     "limits": {
+      "rollout": 2,
+      "denoise": 3
+     },
+     "inputs": {
+      "history": {
+       "shape": [
+        4,
+        3,
+        64,
+        64
+       ],
+       "dtype": "float32",
+       "sha256": "87561bbba5e126bebb69320c30b3be1621585b473ae46f8dbd72591c6a3b14ed"
+      },
+      "actions": {
+       "shape": [
+        4
+       ],
+       "dtype": "int64",
+       "sha256": "45a9157e73c20b7d027d0c3d494e17ab9d957322deb326fff3791607f5943417"
+      },
+      "next_actions": {
+       "shape": [
+        2
+       ],
+       "dtype": "int64",
+       "sha256": "96fb5e4a2704b410bbf097c41e40ff8118ef0bc819ccf4344f31f694d12d536a"
+      },
+      "noises": {
+       "shape": [
+        2,
+        3,
+        64,
+        64
+       ],
+       "dtype": "float32",
+       "sha256": "8a0a7992a6cf0be7ea0f1a6864872decb446bfc573ab51fe25e1246819fa8c08"
+      }
+     }
+    },
+    {
+     "request_id": "diamond-3",
+     "time": 0.0,
+     "limits": {
+      "rollout": 2,
+      "denoise": 3
+     },
+     "inputs": {
+      "history": {
+       "shape": [
+        4,
+        3,
+        64,
+        64
+       ],
+       "dtype": "float32",
+       "sha256": "ae6b71ca1b25f615e929a5eff4b180bce391f4b817fc1e5e4050a9a1b518fc39"
+      },
+      "actions": {
+       "shape": [
+        4
+       ],
+       "dtype": "int64",
+       "sha256": "3c2609c68d72f61e983fe01c42d73970b91e315ccccd5620470576e121ea15d4"
+      },
+      "next_actions": {
+       "shape": [
+        2
+       ],
+       "dtype": "int64",
+       "sha256": "fe6d3d3bb5dd778af1128cc7b2b33668d51b9a52dfc8f2342be37ddc06a0072d"
+      },
+      "noises": {
+       "shape": [
+        2,
+        3,
+        64,
+        64
+       ],
+       "dtype": "float32",
+       "sha256": "a0218da168e3e5ebbf94cc7b5734e5ed3fe7d72317eea4d7947a7d5a28488e0a"
+      }
+     }
+    }
+   ]
+  },
+  "comparison_tolerance": {
+   "rtol": 0,
+   "atol": 0
+  },
+  "sources_sha256": {
+   "needle_implementation/python/needle/__init__.py": "f8a77a4c915d8869a5232b499bf54ab78b2eed7cffd2fc36b9e863519a802def",
+   "needle_implementation/python/needle/autograd.py": "b1e9891b6ec4c51d454a63ab76aa434c025fb1b14ca5016653049aaa1bbdfb3c",
+   "needle_implementation/python/needle/backend_ndarray/__init__.py": "4df44fc5dcfcdd8d6872a4090c30b1632ce9286eedc2e3a49bb938f71ced2d2b",
+   "needle_implementation/python/needle/backend_ndarray/ndarray.py": "09f3b42e2d9de16431d2ba21796a3e001a08899b38a25f18f9cf287e85b67905",
+   "needle_implementation/python/needle/backend_ndarray/ndarray_backend_numpy.py": "7fe913d6d3776b3208f15af5b425d3beae18b85c75f478c641c7b39600066cf7",
+   "needle_implementation/python/needle/backend_numpy.py": "ff0a6db95e142f8a856d6eb60329ffdb49fd784914a7886fdf05d13a7eb716f2",
+   "needle_implementation/python/needle/backend_selection.py": "9ad8a1b56ad92cfe84bb642ce7726cb8acc9bd788772ef3ef7c511deb4a4bdbe",
+   "needle_implementation/python/needle/data/__init__.py": "2a65385d45b915a0d04d2e0858115c8d2e3e08ef5b940bd464f2adac45a11e81",
+   "needle_implementation/python/needle/data/data_basic.py": "c9c68b536af607d451c0957564f83466d258c1d5ae9e60d0e896ce3c2b79cb21",
+   "needle_implementation/python/needle/data/data_transforms.py": "8b1a2a99b87ffa4727fc34b6feecbd379f5dc8b1bdde479e0d64ede21197ab9b",
+   "needle_implementation/python/needle/data/datasets/__init__.py": "7be6aa59a3dddc634abf0ff97d4043b5192c05ed875ff7079ea3435f257b30ee",
+   "needle_implementation/python/needle/data/datasets/cifar10_dataset.py": "ce1dc6b560128c0b9044dcb9b7ffefe09331274f7dc0e064774ecf2796d808cb",
+   "needle_implementation/python/needle/data/datasets/mnist_dataset.py": "c806759b569c6e518695eeabab73c2ff75b266e4e5e4999aa88c0c8a16d9552a",
+   "needle_implementation/python/needle/data/datasets/ndarray_dataset.py": "e1fb8ec8019d65755bdb862ce1db31c51b2301b0795492af80bd0a1d599e1036",
+   "needle_implementation/python/needle/data/datasets/ptb_dataset.py": "8d066f0cfa04b383e1d890b535b8ea9564528a0bad6a67a3f6f69d6dcddf575c",
+   "needle_implementation/python/needle/harness/__init__.py": "867c4bc839b31d273c995d28c31e4b20b7000d936e6f6f215361c90c2ab119aa",
+   "needle_implementation/python/needle/harness/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+   "needle_implementation/python/needle/harness/bench.py": "1c91b71245d1777713414ca6e2b23fe1cad4ec8de4d2b9b9368ee92eb197a2e6",
+   "needle_implementation/python/needle/harness/cli.py": "2917f9fb0667b8005513dfd36af61543b8f87c5999b2733e0b352b587177d938",
+   "needle_implementation/python/needle/harness/compare.py": "7ec4ce8736df663551a5d0c6bbefe27be95ae7622fef8f2a8bd27b549f57d7d1",
+   "needle_implementation/python/needle/harness/diamond.py": "9565a49d4332508b9dc6c380b2ec14befc315a69f86632c8b8c187a5fd1b42ba",
+   "needle_implementation/python/needle/harness/spec.py": "3178437785379ed04cff688ae2af27b981a789bf2b0e5ebe943de8803309f075",
+   "needle_implementation/python/needle/harness/stack.py": "3f21dda493854c764f285cc5faf1bfe7f9968cd2c4c1bdda5bc7d1758ac298c0",
+   "needle_implementation/python/needle/harness/stage5.py": "94bfacb5699d61ca484c086e80190a6905bdf49b10d8af6764827bdb8ae85b19",
+   "needle_implementation/python/needle/harness/toy.py": "6f2cd0a00f07e141e0139761c26473c2bb4384778e462336e952ad767665522d",
+   "needle_implementation/python/needle/harness/validation.py": "d1cf499f3d0ddcb1d6c32fe052602c2507db846bf53ee925f87ff26be524c885",
+   "needle_implementation/python/needle/harness/workloads.py": "7fa65d55dcc310544cd37ab861022fd702cc209a56ca426a36bd6a06d5076c4f",
+   "needle_implementation/python/needle/init/__init__.py": "dd543102f79a83507a5d406b01e5b50e576b3af4a7fb931986e1f21f87469c43",
+   "needle_implementation/python/needle/init/init_basic.py": "6f617122684b1e23ed92284c216a2807eb51fbbfb597f4503b21a84b2fde26fb",
+   "needle_implementation/python/needle/init/init_initializers.py": "d2061aa778f9fb14e4e44fdac52c23fc2f28530f600fb638ed93dddc081dd063",
+   "needle_implementation/python/needle/models/__init__.py": "8e92470a36fb11486d616c71452894e98e20ca7b3c0ccb4cceee8f55c41e8070",
+   "needle_implementation/python/needle/models/diamond/__init__.py": "86761f250eafc174127bacb581f60272a966f73803afbe2127dd724bb543be9f",
+   "needle_implementation/python/needle/models/diamond/adapter.py": "30110f46371f38632b785257546507bcc3554f3c02c75eb8ea1cbea3fd246846",
+   "needle_implementation/python/needle/models/diamond/blocks.py": "61e1872d8a0c22f64ee62cbfc7982dcdab5790cb2ed021dac77575a6308d5f5f",
+   "needle_implementation/python/needle/models/diamond/config.py": "a0c8dfda7c03e87b475c3918dd7242da48149feaf96bf572cd86cdc54790aa9b",
+   "needle_implementation/python/needle/models/diamond/loading.py": "a4bc1f863701452ebce6f3c90348b4004a17d7a4d816a195f0731f959ecd3614",
+   "needle_implementation/python/needle/models/diamond/model.py": "842862855b19ee97dd3089b21d3e9cb75b27d425e2b28378618fa18d14bfea0d",
+   "needle_implementation/python/needle/models/diamond/rollout.py": "41cf56318248480fd7e11534d1e645dfcd2b056b185312fdd41aebb609d869a4",
+   "needle_implementation/python/needle/models/diamond/sampling.py": "db0cc70080f14a666f0ff699b6497d6049488adfc54419d5c2049a3a4bae2d99",
+   "needle_implementation/python/needle/nn/__init__.py": "276d47eac06c150aa31160ce935f9d1eae602ae1eb5d7217b43b0f8cc8c036cf",
+   "needle_implementation/python/needle/nn/nn_activations.py": "a4651d6a0c649693e8dcd1f7ec73e83beeddabb3429118238afac56f7280f74d",
+   "needle_implementation/python/needle/nn/nn_basic.py": "3e87a8c4461bff8f2701d2cd973179984e1b0ff2fbb83122efb6686ca385865b",
+   "needle_implementation/python/needle/nn/nn_conv.py": "691150845c94d0a603f1b9fded8697170cceaf923b43dcd2984b16aab0cb28df",
+   "needle_implementation/python/needle/nn/nn_normalization.py": "d8af8d00267e016bcd18add26680ad203881d516af12910363103964ea7270d5",
+   "needle_implementation/python/needle/nn/nn_sequence.py": "efde5a8c6203612a735e840daa7323f51ff6c6dd295b74968d1f399046d9f596",
+   "needle_implementation/python/needle/nn/nn_transformer.py": "1c7ef48e676cc3b608c34e91c9f42030ba8ad48eb4fe3342cce34ee03226b5d8",
+   "needle_implementation/python/needle/ops/__init__.py": "8c659d50acc4298ed912d34e32866ee42d2cb494fbab874b154cfbe570de59c5",
+   "needle_implementation/python/needle/ops/ops_concat.py": "7b6664633d220aaad0eb98f6cefd3ae8f9c3c56038c1ec5ff0ef857f6b238ee4",
+   "needle_implementation/python/needle/ops/ops_image.py": "1909d3896d573816acd6d334fe5da20099a694bbd384429530366058c27fb594",
+   "needle_implementation/python/needle/ops/ops_logarithmic.py": "8af17c2d38f6a417a8208aa0f2ce8c66c2f359d3a4ba98db6a65cee67613c7b1",
+   "needle_implementation/python/needle/ops/ops_mathematic.py": "661848578ab1b709aba0cb523bf32b141b3cbb3ae7992ae9db32a01b57094966",
+   "needle_implementation/python/needle/ops/ops_trigonometric.py": "7a59f89d4028834fbb0ba782bf72ed9a5ce9d2b3df8415d112061a39bdced9b4",
+   "needle_implementation/python/needle/ops/ops_tuple.py": "0b017f646ccb9f9871d7fa0b50ab8122c4486fc18e08285c096a60a485151fa5",
+   "needle_implementation/python/needle/optim.py": "f881379a18b17503dc8631399132a943f75c11402186b5efe07da41dfeaa9411",
+   "needle_implementation/python/needle/runtime/__init__.py": "8c483f2e2f60541a5a6a06d10cb49d7870d9d1e099fd0d18a029ea76e51079ad",
+   "needle_implementation/python/needle/runtime/bundle.py": "abcf43d3607c616ce298e168149c17ab3e9e207dc5811da67fcd616195c323d5",
+   "needle_implementation/python/needle/runtime/component.py": "3227690ba2dd91c0794cece85bd9ef93f1283acb70f5455914e03e155dfc916b",
+   "needle_implementation/python/needle/runtime/config.py": "f266a30f6f4856ed5d36bcab3d5c97b47d9ee15002ff03c156f61559fc5f8986",
+   "needle_implementation/python/needle/runtime/device.py": "b2c4558b89574f2f9dbf24839550436a2fc6ace3af2acc8cf5134ca73a0ad1e7",
+   "needle_implementation/python/needle/runtime/engine.py": "32ba516b424eda660412c82a8321660fe79015c6d0f0ce0690aba2280ccd8d79",
+   "needle_implementation/python/needle/runtime/graph.py": "40f990ab770cd6989df68c55af6f45f43fd5a9d37e27e814befdd5f11938a572",
+   "needle_implementation/python/needle/runtime/interpreter.py": "d7a143b7f6060cd626aa79caaf6ae040035b015d8708e82bbc8f089a531d33ad",
+   "needle_implementation/python/needle/runtime/loading.py": "8f3de66aa83be56b6fcd1bbd8242691ca79076c6af8707cd56d6d26100a4b4f5",
+   "needle_implementation/python/needle/runtime/model.py": "3989c42a837939a84619eb1fcc51cea48f7aea75d865aa888c4caa8b50d2a03e",
+   "needle_implementation/python/needle/runtime/registry.py": "64600d840027ba9dffcad7b8c0433e21d9e51bf3d0a1784f6ede8ede569533e5",
+   "needle_implementation/python/needle/runtime/request.py": "0852f3ba4fa837acf614a14574c44e196c6c04f2742cd38a13c6a41d7f33eb9f",
+   "needle_implementation/python/needle/runtime/scheduler.py": "8e7cadab83f68ad9d765bca993ca8ba9189ae80c4f6cbdc955c3cb84f57a72f6",
+   "needle_implementation/python/needle/runtime/server.py": "d413997be4c32e660be04a78005a37013d9e39cc1c997155e013a2c16274eb45",
+   "needle_implementation/python/needle/runtime/state.py": "042c11d6d148caeaa15fd4f6be528074b4a4c8b4d44903dbd662f213e9a4986f",
+   "needle_implementation/src/ndarray_backend_cpu.cc": "888b0e8e4ee0456c6716730fa49211e0e445046eab83e5c7b5e304c3b12ea2d3",
+   "needle_implementation/tools/diamond_benchmark.py": "839515a8c1b5f0a795245cea0b245e6a3e39dd66a8e650f9694f04ad85ccf2f4"
+  },
+  "cpu_binary_sha256": {
+   "needle_implementation/python/needle/backend_ndarray/ndarray_backend_cpu.cpython-313-darwin.so": "4396b9c8c12fdce83a401e7b0294257c65b011463595d1fe96c03bd4448e687f"
+  },
+  "limitations": [
+   "synthetic observations; finite workload/sample sizes and caller-selected concurrency",
+   "each run is one load/cap point; small-sample p95 is descriptive only",
+   "no native/device memory counters; no original-framework speed comparison",
+   "independent original-DIAMOND quantization parity remains open"
+  ],
+  "cpu_model": "Apple M3"
+ },
+ "config": {
+  "executors": [
+   "handwritten",
+   "continuous"
+  ],
+  "max_active": 2,
+  "max_batch_requests": 2,
+  "warmup": 2,
+  "repeats": 1,
+  "virtual_idle": false,
+  "memory": false,
+  "check_results": false,
+  "seed": 0
+ },
+ "spec": "diamond_rollout",
+ "runs": [
+  {
+   "workload": {
+    "name": "equal",
+    "requests": 4,
+    "params": {
+     "n": 4,
+     "limits": {}
+    },
+    "last_arrival_s": 0.0
+   },
+   "executor": "handwritten",
+   "summary": {
+    "requests": 4,
+    "completed": 4,
+    "failed": 0,
+    "unfinished": 0,
+    "wall_s": 16.76865137499408,
+    "busy_s": 16.76865137499408,
+    "idle_s": 0.0,
+    "requests_per_s": 0.23854035190718564,
+    "outputs": 8,
+    "outputs_per_s": 0.4770807038143713,
+    "evals": 24,
+    "evals_per_s": 1.431242111443114,
+    "latency_p50_s": 10.476142084007734,
+    "latency_p95_s": 16.13962360636069,
+    "latency_mean_s": 10.4787859170101,
+    "admission_wait_p50_s": 6.285677499996382,
+    "admission_wait_p95_s": 11.945444440149002,
+    "ttfo_p50_s": 8.367729188001249,
+    "ttfo_p95_s": 14.059590983948144,
+    "forwards": null,
+    "eval_forwards": 24,
+    "expected_outputs": 8,
+    "expected_evals": 24,
+    "work_counts_match": true,
+    "mean_batch_size": 1.0,
+    "mean_batch_requests": 1.0,
+    "batch_request_capacity": null,
+    "batch_occupancy": null,
+    "queue_wait_mean_s": null,
+    "queue_wait_p95_s": null,
+    "forward_time_s": null,
+    "scheduling_overhead_frac": null,
+    "max_batch_size": 1,
+    "peak_python_memory_mb": null,
+    "peak_native_memory_mb": null,
+    "peak_device_memory_mb": null
+   },
+   "repeats": [
+    {
+     "requests": 4,
+     "completed": 4,
+     "failed": 0,
+     "unfinished": 0,
+     "wall_s": 16.76865137499408,
+     "busy_s": 16.76865137499408,
+     "idle_s": 0.0,
+     "requests_per_s": 0.23854035190718564,
+     "outputs": 8,
+     "outputs_per_s": 0.4770807038143713,
+     "evals": 24,
+     "evals_per_s": 1.431242111443114,
+     "latency_p50_s": 10.476142084007734,
+     "latency_p95_s": 16.13962360636069,
+     "latency_mean_s": 10.4787859170101,
+     "admission_wait_p50_s": 6.285677499996382,
+     "admission_wait_p95_s": 11.945444440149002,
+     "ttfo_p50_s": 8.367729188001249,
+     "ttfo_p95_s": 14.059590983948144,
+     "forwards": null,
+     "eval_forwards": 24,
+     "expected_outputs": 8,
+     "expected_evals": 24,
+     "work_counts_match": true,
+     "mean_batch_size": 1.0,
+     "mean_batch_requests": 1.0,
+     "batch_request_capacity": null,
+     "batch_occupancy": null,
+     "queue_wait_mean_s": null,
+     "queue_wait_p95_s": null,
+     "forward_time_s": null,
+     "scheduling_overhead_frac": null,
+     "max_batch_size": 1,
+     "peak_python_memory_mb": null,
+     "peak_native_memory_mb": null,
+     "peak_device_memory_mb": null
+    }
+   ],
+   "agrees_with": "handwritten",
+   "agree": true,
+   "mismatch": null,
+   "records": [
+    {
+     "request_id": "diamond-0",
+     "index": 0,
+     "arrival": 0.0,
+     "admitted": 2.916989615187049e-06,
+     "first_output": 2.0828187500010245,
+     "finished": 4.194209875015076,
+     "status": "completed",
+     "digest": "a9b5bc178458"
+    },
+    {
+     "request_id": "diamond-1",
+     "index": 1,
+     "arrival": 0.0,
+     "admitted": 4.194211374997394,
+     "first_output": 6.286803958995733,
+     "finished": 8.377141334000044,
+     "status": "completed",
+     "digest": "933fc9e6408e"
+    },
+    {
+     "request_id": "diamond-2",
+     "index": 2,
+     "arrival": 0.0,
+     "admitted": 8.37714362499537,
+     "first_output": 10.448654417006765,
+     "finished": 12.575142834015423,
+     "status": "completed",
+     "digest": "2c50a76a1470"
+    },
+    {
+     "request_id": "diamond-3",
+     "index": 3,
+     "arrival": 0.0,
+     "admitted": 12.575144583999645,
+     "first_output": 14.696815083996626,
+     "finished": 16.768649625009857,
+     "status": "completed",
+     "digest": "a0be8fd8178f"
+    }
+   ],
+   "traces": [],
+   "repetition_records": [
+    {
+     "repeat": 1,
+     "records": [
+      {
+       "request_id": "diamond-0",
+       "index": 0,
+       "arrival": 0.0,
+       "admitted": 2.916989615187049e-06,
+       "first_output": 2.0828187500010245,
+       "finished": 4.194209875015076,
+       "status": "completed",
+       "digest": "a9b5bc178458"
+      },
+      {
+       "request_id": "diamond-1",
+       "index": 1,
+       "arrival": 0.0,
+       "admitted": 4.194211374997394,
+       "first_output": 6.286803958995733,
+       "finished": 8.377141334000044,
+       "status": "completed",
+       "digest": "933fc9e6408e"
+      },
+      {
+       "request_id": "diamond-2",
+       "index": 2,
+       "arrival": 0.0,
+       "admitted": 8.37714362499537,
+       "first_output": 10.448654417006765,
+       "finished": 12.575142834015423,
+       "status": "completed",
+       "digest": "2c50a76a1470"
+      },
+      {
+       "request_id": "diamond-3",
+       "index": 3,
+       "arrival": 0.0,
+       "admitted": 12.575144583999645,
+       "first_output": 14.696815083996626,
+       "finished": 16.768649625009857,
+       "status": "completed",
+       "digest": "a0be8fd8178f"
+      }
+     ],
+     "traces": []
+    }
+   ]
+  },
+  {
+   "workload": {
+    "name": "equal",
+    "requests": 4,
+    "params": {
+     "n": 4,
+     "limits": {}
+    },
+    "last_arrival_s": 0.0
+   },
+   "executor": "continuous",
+   "summary": {
+    "requests": 4,
+    "completed": 4,
+    "failed": 0,
+    "unfinished": 0,
+    "wall_s": 16.557181999989552,
+    "busy_s": 16.557181999989552,
+    "idle_s": 0.0,
+    "requests_per_s": 0.2415870043587444,
+    "outputs": 8,
+    "outputs_per_s": 0.4831740087174888,
+    "evals": 24,
+    "evals_per_s": 1.4495220261524664,
+    "latency_p50_s": 12.412887187994784,
+    "latency_p95_s": 16.557160641990777,
+    "latency_mean_s": 12.412887614991632,
+    "admission_wait_p50_s": 4.134707666991744,
+    "admission_wait_p95_s": 8.269028685794911,
+    "ttfo_p50_s": 8.26679920850438,
+    "ttfo_p95_s": 12.399442990151874,
+    "forwards": 20,
+    "eval_forwards": 12,
+    "expected_outputs": 8,
+    "expected_evals": 24,
+    "work_counts_match": true,
+    "mean_batch_size": 2.0,
+    "mean_batch_requests": 2.0,
+    "batch_request_capacity": 2,
+    "batch_occupancy": 1.0,
+    "queue_wait_mean_s": 0.0,
+    "queue_wait_p95_s": 0.0,
+    "forward_time_s": 16.554274750087643,
+    "scheduling_overhead_frac": 0.0001755884486811521,
+    "max_batch_size": 2,
+    "peak_python_memory_mb": null,
+    "peak_native_memory_mb": null,
+    "peak_device_memory_mb": null
+   },
+   "repeats": [
+    {
+     "requests": 4,
+     "completed": 4,
+     "failed": 0,
+     "unfinished": 0,
+     "wall_s": 16.557181999989552,
+     "busy_s": 16.557181999989552,
+     "idle_s": 0.0,
+     "requests_per_s": 0.2415870043587444,
+     "outputs": 8,
+     "outputs_per_s": 0.4831740087174888,
+     "evals": 24,
+     "evals_per_s": 1.4495220261524664,
+     "latency_p50_s": 12.412887187994784,
+     "latency_p95_s": 16.557160641990777,
+     "latency_mean_s": 12.412887614991632,
+     "admission_wait_p50_s": 4.134707666991744,
+     "admission_wait_p95_s": 8.269028685794911,
+     "ttfo_p50_s": 8.26679920850438,
+     "ttfo_p95_s": 12.399442990151874,
+     "forwards": 20,
+     "eval_forwards": 12,
+     "expected_outputs": 8,
+     "expected_evals": 24,
+     "work_counts_match": true,
+     "mean_batch_size": 2.0,
+     "mean_batch_requests": 2.0,
+     "batch_request_capacity": 2,
+     "batch_occupancy": 1.0,
+     "queue_wait_mean_s": 0.0,
+     "queue_wait_p95_s": 0.0,
+     "forward_time_s": 16.554274750087643,
+     "scheduling_overhead_frac": 0.0001755884486811521,
+     "max_batch_size": 2,
+     "peak_python_memory_mb": null,
+     "peak_native_memory_mb": null,
+     "peak_device_memory_mb": null
+    }
+   ],
+   "agrees_with": "handwritten",
+   "agree": true,
+   "mismatch": null,
+   "records": [
+    {
+     "request_id": "diamond-0",
+     "index": 0,
+     "arrival": 0.0,
+     "admitted": 0.00031608398421667516,
+     "first_output": 4.134157249995042,
+     "finished": 8.268612666986883,
+     "status": "completed",
+     "digest": "a9b5bc178458"
+    },
+    {
+     "request_id": "diamond-1",
+     "index": 1,
+     "arrival": 0.0,
+     "admitted": 0.0005275000003166497,
+     "first_output": 4.1341821670066565,
+     "finished": 8.268629458994837,
+     "status": "completed",
+     "digest": "933fc9e6408e"
+    },
+    {
+     "request_id": "diamond-2",
+     "index": 2,
+     "arrival": 0.0,
+     "admitted": 8.268887833983172,
+     "first_output": 12.399416250002105,
+     "finished": 16.55714491699473,
+     "status": "completed",
+     "digest": "2c50a76a1470"
+    },
+    {
+     "request_id": "diamond-3",
+     "index": 3,
+     "arrival": 0.0,
+     "admitted": 8.269053541996982,
+     "first_output": 12.399447709001834,
+     "finished": 16.55716341699008,
+     "status": "completed",
+     "digest": "a0be8fd8178f"
+    }
+   ],
+   "traces": [
+    {
+     "round": 1,
+     "node": "init_frame",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 0.0011474170023575425,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "ready_queues": {
+      "init_frame": 2
+     },
+     "active": 2,
+     "pending": 2
+    },
+    {
+     "round": 2,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        0
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        0
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3787574160087388,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 2
+    },
+    {
+     "round": 3,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        1
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        1
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3732854170084465,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 2
+    },
+    {
+     "round": 4,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        2
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        2
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3788520829984918,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 2
+    },
+    {
+     "round": 5,
+     "node": "commit_frame",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 0.0013658750103786588,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "commit_frame": 2
+     },
+     "active": 2,
+     "pending": 2
+    },
+    {
+     "round": 6,
+     "node": "init_frame",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 0.001022125012241304,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "init_frame": 2
+     },
+     "active": 2,
+     "pending": 2
+    },
+    {
+     "round": 7,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        0
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        0
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.378307875012979,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 2
+    },
+    {
+     "round": 8,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        1
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        1
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3738616660120897,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 2
+    },
+    {
+     "round": 9,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        2
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        2
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3797106250131037,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 2
+    },
+    {
+     "round": 10,
+     "node": "commit_frame",
+     "request_ids": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 0.0013241659908089787,
+     "committed": [
+      "diamond-0",
+      "diamond-1"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "commit_frame": 2
+     },
+     "active": 0,
+     "pending": 2
+    },
+    {
+     "round": 11,
+     "node": "init_frame",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 0.00104058301076293,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "ready_queues": {
+      "init_frame": 2
+     },
+     "active": 2,
+     "pending": 0
+    },
+    {
+     "round": 12,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        0
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        0
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3755130000063218,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 0
+    },
+    {
+     "round": 13,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        1
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        1
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3785820420016535,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 0
+    },
+    {
+     "round": 14,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        2
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ],
+       [
+        "denoise",
+        2
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3735652909963392,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 0
+    },
+    {
+     "round": 15,
+     "node": "commit_frame",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        0
+       ]
+      ],
+      [
+       [
+        "rollout",
+        0
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 0.001490124996053055,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "commit_frame": 2
+     },
+     "active": 2,
+     "pending": 0
+    },
+    {
+     "round": 16,
+     "node": "init_frame",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 0.0011394159810151905,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "init_frame": 2
+     },
+     "active": 2,
+     "pending": 0
+    },
+    {
+     "round": 17,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        0
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        0
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3795332500012591,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 0
+    },
+    {
+     "round": 18,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        1
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        1
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3930729590065312,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 0
+    },
+    {
+     "round": 19,
+     "node": "denoise_step",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        2
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ],
+       [
+        "denoise",
+        2
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 1.3823910419887397,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "denoise_step": 2
+     },
+     "active": 2,
+     "pending": 0
+    },
+    {
+     "round": 20,
+     "node": "commit_frame",
+     "request_ids": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "iterations": [
+      [
+       [
+        "rollout",
+        1
+       ]
+      ],
+      [
+       [
+        "rollout",
+        1
+       ]
+      ]
+     ],
+     "rows": 2,
+     "max_rows": null,
+     "queue_wait": [
+      0.0,
+      0.0
+     ],
+     "exec_time": 0.0013512920122593641,
+     "committed": [
+      "diamond-2",
+      "diamond-3"
+     ],
+     "admitted": [],
+     "ready_queues": {
+      "commit_frame": 2
+     },
+     "active": 0,
+     "pending": 0
+    }
+   ],
+   "repetition_records": [
+    {
+     "repeat": 1,
+     "records": [
+      {
+       "request_id": "diamond-0",
+       "index": 0,
+       "arrival": 0.0,
+       "admitted": 0.00031608398421667516,
+       "first_output": 4.134157249995042,
+       "finished": 8.268612666986883,
+       "status": "completed",
+       "digest": "a9b5bc178458"
+      },
+      {
+       "request_id": "diamond-1",
+       "index": 1,
+       "arrival": 0.0,
+       "admitted": 0.0005275000003166497,
+       "first_output": 4.1341821670066565,
+       "finished": 8.268629458994837,
+       "status": "completed",
+       "digest": "933fc9e6408e"
+      },
+      {
+       "request_id": "diamond-2",
+       "index": 2,
+       "arrival": 0.0,
+       "admitted": 8.268887833983172,
+       "first_output": 12.399416250002105,
+       "finished": 16.55714491699473,
+       "status": "completed",
+       "digest": "2c50a76a1470"
+      },
+      {
+       "request_id": "diamond-3",
+       "index": 3,
+       "arrival": 0.0,
+       "admitted": 8.269053541996982,
+       "first_output": 12.399447709001834,
+       "finished": 16.55716341699008,
+       "status": "completed",
+       "digest": "a0be8fd8178f"
+      }
+     ],
+     "traces": [
+      {
+       "round": 1,
+       "node": "init_frame",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 0.0011474170023575425,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "ready_queues": {
+        "init_frame": 2
+       },
+       "active": 2,
+       "pending": 2
+      },
+      {
+       "round": 2,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          0
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          0
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3787574160087388,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 2
+      },
+      {
+       "round": 3,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          1
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          1
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3732854170084465,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 2
+      },
+      {
+       "round": 4,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          2
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          2
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3788520829984918,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 2
+      },
+      {
+       "round": 5,
+       "node": "commit_frame",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 0.0013658750103786588,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "commit_frame": 2
+       },
+       "active": 2,
+       "pending": 2
+      },
+      {
+       "round": 6,
+       "node": "init_frame",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 0.001022125012241304,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "init_frame": 2
+       },
+       "active": 2,
+       "pending": 2
+      },
+      {
+       "round": 7,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          0
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          0
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.378307875012979,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 2
+      },
+      {
+       "round": 8,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          1
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          1
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3738616660120897,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 2
+      },
+      {
+       "round": 9,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          2
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          2
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3797106250131037,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 2
+      },
+      {
+       "round": 10,
+       "node": "commit_frame",
+       "request_ids": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 0.0013241659908089787,
+       "committed": [
+        "diamond-0",
+        "diamond-1"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "commit_frame": 2
+       },
+       "active": 0,
+       "pending": 2
+      },
+      {
+       "round": 11,
+       "node": "init_frame",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 0.00104058301076293,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "ready_queues": {
+        "init_frame": 2
+       },
+       "active": 2,
+       "pending": 0
+      },
+      {
+       "round": 12,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          0
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          0
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3755130000063218,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 0
+      },
+      {
+       "round": 13,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          1
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          1
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3785820420016535,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 0
+      },
+      {
+       "round": 14,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          2
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ],
+         [
+          "denoise",
+          2
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3735652909963392,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 0
+      },
+      {
+       "round": 15,
+       "node": "commit_frame",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          0
+         ]
+        ],
+        [
+         [
+          "rollout",
+          0
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 0.001490124996053055,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "commit_frame": 2
+       },
+       "active": 2,
+       "pending": 0
+      },
+      {
+       "round": 16,
+       "node": "init_frame",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 0.0011394159810151905,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "init_frame": 2
+       },
+       "active": 2,
+       "pending": 0
+      },
+      {
+       "round": 17,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          0
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          0
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3795332500012591,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 0
+      },
+      {
+       "round": 18,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          1
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          1
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3930729590065312,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 0
+      },
+      {
+       "round": 19,
+       "node": "denoise_step",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          2
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ],
+         [
+          "denoise",
+          2
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 1.3823910419887397,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "denoise_step": 2
+       },
+       "active": 2,
+       "pending": 0
+      },
+      {
+       "round": 20,
+       "node": "commit_frame",
+       "request_ids": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "iterations": [
+        [
+         [
+          "rollout",
+          1
+         ]
+        ],
+        [
+         [
+          "rollout",
+          1
+         ]
+        ]
+       ],
+       "rows": 2,
+       "max_rows": null,
+       "queue_wait": [
+        0.0,
+        0.0
+       ],
+       "exec_time": 0.0013512920122593641,
+       "committed": [
+        "diamond-2",
+        "diamond-3"
+       ],
+       "admitted": [],
+       "ready_queues": {
+        "commit_frame": 2
+       },
+       "active": 0,
+       "pending": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

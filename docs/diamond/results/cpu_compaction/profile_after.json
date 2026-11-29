@@ -1,0 +1,852 @@
+{
+  "purpose": "CPU diagnostic profile; not a throughput or speedup claim",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "numpy": "2.4.1",
+  "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "batches": {
+    "1": {
+      "unprofiled_seconds": [
+        0.4382024160004221,
+        0.4362316250044387,
+        0.4370307920034975
+      ],
+      "unprofiled_median": 0.4370307920034975,
+      "primitive_profile_wall": 0.4367727499920875,
+      "primitives": {
+        "scalar_power": {
+          "calls": 53,
+          "seconds": 2.8794835088774562e-05
+        },
+        "scalar_add": {
+          "calls": 97,
+          "seconds": 0.0007555439951829612
+        },
+        "scalar_mul": {
+          "calls": 193,
+          "seconds": 0.0026230729126837105
+        },
+        "ewise_mul": {
+          "calls": 191,
+          "seconds": 0.0033966660557780415
+        },
+        "ewise_log": {
+          "calls": 1,
+          "seconds": 8.330098353326321e-07
+        },
+        "scalar_div": {
+          "calls": 100,
+          "seconds": 5.782995140179992e-05
+        },
+        "compact": {
+          "calls": 998,
+          "seconds": 0.13329494936624542
+        },
+        "matmul": {
+          "calls": 50,
+          "seconds": 0.00664779485668987
+        },
+        "ewise_cos": {
+          "calls": 1,
+          "seconds": 1.6660196706652641e-06
+        },
+        "ewise_sin": {
+          "calls": 1,
+          "seconds": 1.2909877113997936e-06
+        },
+        "ewise_setitem": {
+          "calls": 112,
+          "seconds": 0.017094003094825894
+        },
+        "ewise_eq": {
+          "calls": 1,
+          "seconds": 6.250047590583563e-07
+        },
+        "ewise_add": {
+          "calls": 282,
+          "seconds": 0.0038049129070714116
+        },
+        "scalar_maximum": {
+          "calls": 94,
+          "seconds": 0.0012652100122068077
+        },
+        "ewise_exp": {
+          "calls": 94,
+          "seconds": 0.011647624050965533
+        },
+        "ewise_div": {
+          "calls": 48,
+          "seconds": 0.000624795095063746
+        },
+        "fill": {
+          "calls": 52,
+          "seconds": 0.0008714139985386282
+        },
+        "reduce_sum": {
+          "calls": 284,
+          "seconds": 0.0020207132038194686
+        },
+        "matmul_tiled": {
+          "calls": 98,
+          "seconds": 0.2294364109984599
+        },
+        "reduce_max": {
+          "calls": 2,
+          "seconds": 3.9457983803004026e-05
+        },
+        "ewise_floor": {
+          "calls": 1,
+          "seconds": 2.00001522898674e-06
+        }
+      },
+      "cprofile_top_self": [
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.matmul_tiled>",
+          "primitive_calls": 98,
+          "calls": 98,
+          "self_seconds": 0.23050425300000002,
+          "cumulative_seconds": 0.23050425300000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.compact>",
+          "primitive_calls": 998,
+          "calls": 998,
+          "self_seconds": 0.135716838,
+          "cumulative_seconds": 0.135716838
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_setitem>",
+          "primitive_calls": 112,
+          "calls": 112,
+          "self_seconds": 0.017211414,
+          "cumulative_seconds": 0.017211414
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_exp>",
+          "primitive_calls": 94,
+          "calls": 94,
+          "self_seconds": 0.011650794,
+          "cumulative_seconds": 0.011650794
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.matmul>",
+          "primitive_calls": 50,
+          "calls": 50,
+          "self_seconds": 0.0065004600000000004,
+          "cumulative_seconds": 0.0065004600000000004
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 138,
+          "function": "compact_strides",
+          "primitive_calls": 8323,
+          "calls": 8323,
+          "self_seconds": 0.0050323040000000005,
+          "cumulative_seconds": 0.007104354
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 101,
+          "function": "realize_cached_data",
+          "primitive_calls": 3652,
+          "calls": 6883,
+          "self_seconds": 0.004259922,
+          "cumulative_seconds": 0.45770493500000003
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_add>",
+          "primitive_calls": 282,
+          "calls": 282,
+          "self_seconds": 0.0040060040000000005,
+          "cumulative_seconds": 0.0040060040000000005
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 148,
+          "function": "make",
+          "primitive_calls": 5092,
+          "calls": 5092,
+          "self_seconds": 0.003955806,
+          "cumulative_seconds": 0.008912028
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_mul>",
+          "primitive_calls": 191,
+          "calls": 191,
+          "self_seconds": 0.0035210000000000003,
+          "cumulative_seconds": 0.0035210000000000003
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 221,
+          "function": "is_compact",
+          "primitive_calls": 4750,
+          "calls": 4750,
+          "self_seconds": 0.002579851,
+          "cumulative_seconds": 0.007825724000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_mul>",
+          "primitive_calls": 193,
+          "calls": 193,
+          "self_seconds": 0.002452207,
+          "cumulative_seconds": 0.002452207
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/ops/ops_mathematic.py",
+          "line": 549,
+          "function": "compute",
+          "primitive_calls": 68,
+          "calls": 68,
+          "self_seconds": 0.0024323400000000003,
+          "cumulative_seconds": 0.33145691400000005
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/nn/nn_basic.py",
+          "line": 73,
+          "function": "__call__",
+          "primitive_calls": 1,
+          "calls": 332,
+          "self_seconds": 0.002232669,
+          "cumulative_seconds": 0.472064042
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.reduce_sum>",
+          "primitive_calls": 284,
+          "calls": 284,
+          "self_seconds": 0.0020515380000000003,
+          "cumulative_seconds": 0.0020515380000000003
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "primitive_calls": 30727,
+          "calls": 30727,
+          "self_seconds": 0.001749396,
+          "cumulative_seconds": 0.001749396
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 229,
+          "function": "compact",
+          "primitive_calls": 3836,
+          "calls": 3836,
+          "self_seconds": 0.001610427,
+          "cumulative_seconds": 0.14679281900000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method _functools.reduce>",
+          "primitive_calls": 8527,
+          "calls": 8527,
+          "self_seconds": 0.001256205,
+          "cumulative_seconds": 0.001256205
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 357,
+          "function": "__getitem__",
+          "primitive_calls": 270,
+          "calls": 270,
+          "self_seconds": 0.0011699260000000002,
+          "cumulative_seconds": 0.002135591
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 17,
+          "function": "prod",
+          "primitive_calls": 8527,
+          "calls": 8527,
+          "self_seconds": 0.001096048,
+          "cumulative_seconds": 0.0023522530000000003
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 438,
+          "function": "ewise_or_scalar",
+          "primitive_calls": 1006,
+          "calls": 1006,
+          "self_seconds": 0.0010856070000000002,
+          "cumulative_seconds": 0.027520120000000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_maximum>",
+          "primitive_calls": 94,
+          "calls": 94,
+          "self_seconds": 0.001039833,
+          "cumulative_seconds": 0.001039833
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 235,
+          "function": "make_from_op",
+          "primitive_calls": 2530,
+          "calls": 2530,
+          "self_seconds": 0.001025296,
+          "cumulative_seconds": 0.46114804000000004
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 245,
+          "function": "make_const",
+          "primitive_calls": 2487,
+          "calls": 2487,
+          "self_seconds": 0.0010076920000000001,
+          "cumulative_seconds": 0.0017365450000000001
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 276,
+          "function": "permute",
+          "primitive_calls": 662,
+          "calls": 662,
+          "self_seconds": 0.000988056,
+          "cumulative_seconds": 0.0022909840000000002
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 119,
+          "function": "_init",
+          "primitive_calls": 5111,
+          "calls": 5111,
+          "self_seconds": 0.000978374,
+          "cumulative_seconds": 0.002074128
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/nn/nn_conv.py",
+          "line": 42,
+          "function": "forward",
+          "primitive_calls": 68,
+          "calls": 68,
+          "self_seconds": 0.0009634270000000001,
+          "cumulative_seconds": 0.342560118
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method __new__ of type object at 0x10493f388>",
+          "primitive_calls": 10201,
+          "calls": 10201,
+          "self_seconds": 0.000943763,
+          "cumulative_seconds": 0.000943763
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_add>",
+          "primitive_calls": 97,
+          "calls": 97,
+          "self_seconds": 0.0008899130000000001,
+          "cumulative_seconds": 0.0008899130000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.fill>",
+          "primitive_calls": 52,
+          "calls": 52,
+          "self_seconds": 0.000872625,
+          "cumulative_seconds": 0.000872625
+        }
+      ],
+      "cprofile_total_seconds": 0.4728194580000001,
+      "profiled_outputs_identical": true,
+      "host_readback_guard": "passed"
+    },
+    "2": {
+      "unprofiled_seconds": [
+        0.9010138750018086,
+        0.9144717919989489,
+        0.9238739170250483
+      ],
+      "unprofiled_median": 0.9144717919989489,
+      "primitive_profile_wall": 0.8969803750223946,
+      "primitives": {
+        "scalar_power": {
+          "calls": 53,
+          "seconds": 3.5167118767276406e-05
+        },
+        "scalar_add": {
+          "calls": 97,
+          "seconds": 0.0018764511332847178
+        },
+        "scalar_mul": {
+          "calls": 193,
+          "seconds": 0.006712171918479726
+        },
+        "ewise_mul": {
+          "calls": 191,
+          "seconds": 0.008380169980227947
+        },
+        "ewise_log": {
+          "calls": 1,
+          "seconds": 8.750066626816988e-07
+        },
+        "scalar_div": {
+          "calls": 100,
+          "seconds": 0.00010062393266707659
+        },
+        "compact": {
+          "calls": 1158,
+          "seconds": 0.2808813408773858
+        },
+        "matmul": {
+          "calls": 50,
+          "seconds": 0.013032499991822988
+        },
+        "ewise_cos": {
+          "calls": 1,
+          "seconds": 2.4170149117708206e-06
+        },
+        "ewise_sin": {
+          "calls": 1,
+          "seconds": 2.207991201430559e-06
+        },
+        "ewise_setitem": {
+          "calls": 144,
+          "seconds": 0.03462037586723454
+        },
+        "ewise_eq": {
+          "calls": 1,
+          "seconds": 5.839974619448185e-07
+        },
+        "ewise_add": {
+          "calls": 282,
+          "seconds": 0.009345496771857142
+        },
+        "scalar_maximum": {
+          "calls": 94,
+          "seconds": 0.0031121668871492147
+        },
+        "ewise_exp": {
+          "calls": 94,
+          "seconds": 0.024242624116595834
+        },
+        "ewise_div": {
+          "calls": 48,
+          "seconds": 0.0016467059613205492
+        },
+        "fill": {
+          "calls": 52,
+          "seconds": 0.001873872970463708
+        },
+        "reduce_sum": {
+          "calls": 284,
+          "seconds": 0.004081124148797244
+        },
+        "matmul_tiled": {
+          "calls": 130,
+          "seconds": 0.46423554403008893
+        },
+        "reduce_max": {
+          "calls": 2,
+          "seconds": 8.03329749032855e-05
+        },
+        "ewise_floor": {
+          "calls": 1,
+          "seconds": 3.082997864112258e-06
+        }
+      },
+      "cprofile_top_self": [
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.matmul_tiled>",
+          "primitive_calls": 130,
+          "calls": 130,
+          "self_seconds": 0.46404341600000004,
+          "cumulative_seconds": 0.46404341600000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.compact>",
+          "primitive_calls": 1158,
+          "calls": 1158,
+          "self_seconds": 0.280203217,
+          "cumulative_seconds": 0.280203217
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_setitem>",
+          "primitive_calls": 144,
+          "calls": 144,
+          "self_seconds": 0.034847503,
+          "cumulative_seconds": 0.034847503
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_exp>",
+          "primitive_calls": 94,
+          "calls": 94,
+          "self_seconds": 0.024516884000000003,
+          "cumulative_seconds": 0.024516884000000003
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.matmul>",
+          "primitive_calls": 50,
+          "calls": 50,
+          "self_seconds": 0.013081999,
+          "cumulative_seconds": 0.013081999
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_add>",
+          "primitive_calls": 282,
+          "calls": 282,
+          "self_seconds": 0.009165539,
+          "cumulative_seconds": 0.009165539
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_mul>",
+          "primitive_calls": 191,
+          "calls": 191,
+          "self_seconds": 0.008327828,
+          "cumulative_seconds": 0.008327828
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/ops/ops_mathematic.py",
+          "line": 549,
+          "function": "compute",
+          "primitive_calls": 68,
+          "calls": 68,
+          "self_seconds": 0.007416071000000001,
+          "cumulative_seconds": 0.667503085
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/nn/nn_basic.py",
+          "line": 73,
+          "function": "__call__",
+          "primitive_calls": 1,
+          "calls": 332,
+          "self_seconds": 0.0071311410000000006,
+          "cumulative_seconds": 0.9320475420000001
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 101,
+          "function": "realize_cached_data",
+          "primitive_calls": 3652,
+          "calls": 6883,
+          "self_seconds": 0.0070442840000000005,
+          "cumulative_seconds": 0.906776949
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_mul>",
+          "primitive_calls": 193,
+          "calls": 193,
+          "self_seconds": 0.006515587000000001,
+          "cumulative_seconds": 0.006515587000000001
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 138,
+          "function": "compact_strides",
+          "primitive_calls": 9027,
+          "calls": 9027,
+          "self_seconds": 0.005628646,
+          "cumulative_seconds": 0.00796616
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 148,
+          "function": "make",
+          "primitive_calls": 5604,
+          "calls": 5604,
+          "self_seconds": 0.004413452,
+          "cumulative_seconds": 0.009925888
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.reduce_sum>",
+          "primitive_calls": 284,
+          "calls": 284,
+          "self_seconds": 0.004108374000000001,
+          "cumulative_seconds": 0.004108374000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_maximum>",
+          "primitive_calls": 94,
+          "calls": 94,
+          "self_seconds": 0.0031042590000000003,
+          "cumulative_seconds": 0.0031042590000000003
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 221,
+          "function": "is_compact",
+          "primitive_calls": 5134,
+          "calls": 5134,
+          "self_seconds": 0.0028924980000000003,
+          "cumulative_seconds": 0.008744535000000001
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/nn/nn_conv.py",
+          "line": 42,
+          "function": "forward",
+          "primitive_calls": 68,
+          "calls": 68,
+          "self_seconds": 0.002453371,
+          "cumulative_seconds": 0.685761081
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/models/diamond/blocks.py",
+          "line": 106,
+          "function": "forward",
+          "primitive_calls": 22,
+          "calls": 22,
+          "self_seconds": 0.0024010280000000004,
+          "cumulative_seconds": 0.826929707
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.fill>",
+          "primitive_calls": 52,
+          "calls": 52,
+          "self_seconds": 0.002022208,
+          "cumulative_seconds": 0.002022208
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "primitive_calls": 32903,
+          "calls": 32903,
+          "self_seconds": 0.0019822800000000003,
+          "cumulative_seconds": 0.0019822800000000003
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_add>",
+          "primitive_calls": 97,
+          "calls": 97,
+          "self_seconds": 0.001890212,
+          "cumulative_seconds": 0.001890212
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 229,
+          "function": "compact",
+          "primitive_calls": 4092,
+          "calls": 4092,
+          "self_seconds": 0.001848582,
+          "cumulative_seconds": 0.292733073
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_div>",
+          "primitive_calls": 48,
+          "calls": 48,
+          "self_seconds": 0.001754625,
+          "cumulative_seconds": 0.001754625
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 357,
+          "function": "__getitem__",
+          "primitive_calls": 366,
+          "calls": 366,
+          "self_seconds": 0.001562292,
+          "cumulative_seconds": 0.00283672
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method _functools.reduce>",
+          "primitive_calls": 9327,
+          "calls": 9327,
+          "self_seconds": 0.0014057420000000002,
+          "cumulative_seconds": 0.0014057420000000002
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 17,
+          "function": "prod",
+          "primitive_calls": 9327,
+          "calls": 9327,
+          "self_seconds": 0.001227976,
+          "cumulative_seconds": 0.002633718
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 438,
+          "function": "ewise_or_scalar",
+          "primitive_calls": 1006,
+          "calls": 1006,
+          "self_seconds": 0.0011833520000000001,
+          "cumulative_seconds": 0.053952623000000005
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/models/diamond/model.py",
+          "line": 38,
+          "function": "forward",
+          "primitive_calls": 1,
+          "calls": 1,
+          "self_seconds": 0.0010694600000000002,
+          "cumulative_seconds": 0.93106725
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 276,
+          "function": "permute",
+          "primitive_calls": 694,
+          "calls": 694,
+          "self_seconds": 0.001066901,
+          "cumulative_seconds": 0.002450509
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 235,
+          "function": "make_from_op",
+          "primitive_calls": 2530,
+          "calls": 2530,
+          "self_seconds": 0.0010322010000000002,
+          "cumulative_seconds": 0.910232526
+        }
+      ],
+      "cprofile_total_seconds": 0.9330519990000001,
+      "profiled_outputs_identical": true,
+      "host_readback_guard": "passed"
+    }
+  },
+  "sources_sha256": {
+    "needle_implementation/python/needle/__init__.py": "f8a77a4c915d8869a5232b499bf54ab78b2eed7cffd2fc36b9e863519a802def",
+    "needle_implementation/python/needle/autograd.py": "b1e9891b6ec4c51d454a63ab76aa434c025fb1b14ca5016653049aaa1bbdfb3c",
+    "needle_implementation/python/needle/backend_ndarray/__init__.py": "4df44fc5dcfcdd8d6872a4090c30b1632ce9286eedc2e3a49bb938f71ced2d2b",
+    "needle_implementation/python/needle/backend_ndarray/ndarray.py": "09f3b42e2d9de16431d2ba21796a3e001a08899b38a25f18f9cf287e85b67905",
+    "needle_implementation/python/needle/backend_ndarray/ndarray_backend_numpy.py": "7fe913d6d3776b3208f15af5b425d3beae18b85c75f478c641c7b39600066cf7",
+    "needle_implementation/python/needle/backend_numpy.py": "ff0a6db95e142f8a856d6eb60329ffdb49fd784914a7886fdf05d13a7eb716f2",
+    "needle_implementation/python/needle/backend_selection.py": "9ad8a1b56ad92cfe84bb642ce7726cb8acc9bd788772ef3ef7c511deb4a4bdbe",
+    "needle_implementation/python/needle/data/__init__.py": "2a65385d45b915a0d04d2e0858115c8d2e3e08ef5b940bd464f2adac45a11e81",
+    "needle_implementation/python/needle/data/data_basic.py": "c9c68b536af607d451c0957564f83466d258c1d5ae9e60d0e896ce3c2b79cb21",
+    "needle_implementation/python/needle/data/data_transforms.py": "8b1a2a99b87ffa4727fc34b6feecbd379f5dc8b1bdde479e0d64ede21197ab9b",
+    "needle_implementation/python/needle/data/datasets/__init__.py": "7be6aa59a3dddc634abf0ff97d4043b5192c05ed875ff7079ea3435f257b30ee",
+    "needle_implementation/python/needle/data/datasets/cifar10_dataset.py": "ce1dc6b560128c0b9044dcb9b7ffefe09331274f7dc0e064774ecf2796d808cb",
+    "needle_implementation/python/needle/data/datasets/mnist_dataset.py": "c806759b569c6e518695eeabab73c2ff75b266e4e5e4999aa88c0c8a16d9552a",
+    "needle_implementation/python/needle/data/datasets/ndarray_dataset.py": "e1fb8ec8019d65755bdb862ce1db31c51b2301b0795492af80bd0a1d599e1036",
+    "needle_implementation/python/needle/data/datasets/ptb_dataset.py": "8d066f0cfa04b383e1d890b535b8ea9564528a0bad6a67a3f6f69d6dcddf575c",
+    "needle_implementation/python/needle/harness/__init__.py": "867c4bc839b31d273c995d28c31e4b20b7000d936e6f6f215361c90c2ab119aa",
+    "needle_implementation/python/needle/harness/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "needle_implementation/python/needle/harness/bench.py": "1c91b71245d1777713414ca6e2b23fe1cad4ec8de4d2b9b9368ee92eb197a2e6",
+    "needle_implementation/python/needle/harness/cli.py": "2917f9fb0667b8005513dfd36af61543b8f87c5999b2733e0b352b587177d938",
+    "needle_implementation/python/needle/harness/compare.py": "7ec4ce8736df663551a5d0c6bbefe27be95ae7622fef8f2a8bd27b549f57d7d1",
+    "needle_implementation/python/needle/harness/diamond.py": "9565a49d4332508b9dc6c380b2ec14befc315a69f86632c8b8c187a5fd1b42ba",
+    "needle_implementation/python/needle/harness/spec.py": "3178437785379ed04cff688ae2af27b981a789bf2b0e5ebe943de8803309f075",
+    "needle_implementation/python/needle/harness/stack.py": "3f21dda493854c764f285cc5faf1bfe7f9968cd2c4c1bdda5bc7d1758ac298c0",
+    "needle_implementation/python/needle/harness/stage5.py": "94bfacb5699d61ca484c086e80190a6905bdf49b10d8af6764827bdb8ae85b19",
+    "needle_implementation/python/needle/harness/toy.py": "6f2cd0a00f07e141e0139761c26473c2bb4384778e462336e952ad767665522d",
+    "needle_implementation/python/needle/harness/validation.py": "d1cf499f3d0ddcb1d6c32fe052602c2507db846bf53ee925f87ff26be524c885",
+    "needle_implementation/python/needle/harness/workloads.py": "7fa65d55dcc310544cd37ab861022fd702cc209a56ca426a36bd6a06d5076c4f",
+    "needle_implementation/python/needle/init/__init__.py": "dd543102f79a83507a5d406b01e5b50e576b3af4a7fb931986e1f21f87469c43",
+    "needle_implementation/python/needle/init/init_basic.py": "6f617122684b1e23ed92284c216a2807eb51fbbfb597f4503b21a84b2fde26fb",
+    "needle_implementation/python/needle/init/init_initializers.py": "d2061aa778f9fb14e4e44fdac52c23fc2f28530f600fb638ed93dddc081dd063",
+    "needle_implementation/python/needle/models/__init__.py": "8e92470a36fb11486d616c71452894e98e20ca7b3c0ccb4cceee8f55c41e8070",
+    "needle_implementation/python/needle/models/diamond/__init__.py": "86761f250eafc174127bacb581f60272a966f73803afbe2127dd724bb543be9f",
+    "needle_implementation/python/needle/models/diamond/adapter.py": "30110f46371f38632b785257546507bcc3554f3c02c75eb8ea1cbea3fd246846",
+    "needle_implementation/python/needle/models/diamond/blocks.py": "61e1872d8a0c22f64ee62cbfc7982dcdab5790cb2ed021dac77575a6308d5f5f",
+    "needle_implementation/python/needle/models/diamond/config.py": "a0c8dfda7c03e87b475c3918dd7242da48149feaf96bf572cd86cdc54790aa9b",
+    "needle_implementation/python/needle/models/diamond/loading.py": "a4bc1f863701452ebce6f3c90348b4004a17d7a4d816a195f0731f959ecd3614",
+    "needle_implementation/python/needle/models/diamond/model.py": "842862855b19ee97dd3089b21d3e9cb75b27d425e2b28378618fa18d14bfea0d",
+    "needle_implementation/python/needle/models/diamond/rollout.py": "41cf56318248480fd7e11534d1e645dfcd2b056b185312fdd41aebb609d869a4",
+    "needle_implementation/python/needle/models/diamond/sampling.py": "db0cc70080f14a666f0ff699b6497d6049488adfc54419d5c2049a3a4bae2d99",
+    "needle_implementation/python/needle/nn/__init__.py": "276d47eac06c150aa31160ce935f9d1eae602ae1eb5d7217b43b0f8cc8c036cf",
+    "needle_implementation/python/needle/nn/nn_activations.py": "a4651d6a0c649693e8dcd1f7ec73e83beeddabb3429118238afac56f7280f74d",
+    "needle_implementation/python/needle/nn/nn_basic.py": "3e87a8c4461bff8f2701d2cd973179984e1b0ff2fbb83122efb6686ca385865b",
+    "needle_implementation/python/needle/nn/nn_conv.py": "691150845c94d0a603f1b9fded8697170cceaf923b43dcd2984b16aab0cb28df",
+    "needle_implementation/python/needle/nn/nn_normalization.py": "d8af8d00267e016bcd18add26680ad203881d516af12910363103964ea7270d5",
+    "needle_implementation/python/needle/nn/nn_sequence.py": "efde5a8c6203612a735e840daa7323f51ff6c6dd295b74968d1f399046d9f596",
+    "needle_implementation/python/needle/nn/nn_transformer.py": "1c7ef48e676cc3b608c34e91c9f42030ba8ad48eb4fe3342cce34ee03226b5d8",
+    "needle_implementation/python/needle/ops/__init__.py": "8c659d50acc4298ed912d34e32866ee42d2cb494fbab874b154cfbe570de59c5",
+    "needle_implementation/python/needle/ops/ops_concat.py": "7b6664633d220aaad0eb98f6cefd3ae8f9c3c56038c1ec5ff0ef857f6b238ee4",
+    "needle_implementation/python/needle/ops/ops_image.py": "1909d3896d573816acd6d334fe5da20099a694bbd384429530366058c27fb594",
+    "needle_implementation/python/needle/ops/ops_logarithmic.py": "8af17c2d38f6a417a8208aa0f2ce8c66c2f359d3a4ba98db6a65cee67613c7b1",
+    "needle_implementation/python/needle/ops/ops_mathematic.py": "661848578ab1b709aba0cb523bf32b141b3cbb3ae7992ae9db32a01b57094966",
+    "needle_implementation/python/needle/ops/ops_trigonometric.py": "7a59f89d4028834fbb0ba782bf72ed9a5ce9d2b3df8415d112061a39bdced9b4",
+    "needle_implementation/python/needle/ops/ops_tuple.py": "0b017f646ccb9f9871d7fa0b50ab8122c4486fc18e08285c096a60a485151fa5",
+    "needle_implementation/python/needle/optim.py": "f881379a18b17503dc8631399132a943f75c11402186b5efe07da41dfeaa9411",
+    "needle_implementation/python/needle/runtime/__init__.py": "8c483f2e2f60541a5a6a06d10cb49d7870d9d1e099fd0d18a029ea76e51079ad",
+    "needle_implementation/python/needle/runtime/bundle.py": "abcf43d3607c616ce298e168149c17ab3e9e207dc5811da67fcd616195c323d5",
+    "needle_implementation/python/needle/runtime/component.py": "3227690ba2dd91c0794cece85bd9ef93f1283acb70f5455914e03e155dfc916b",
+    "needle_implementation/python/needle/runtime/config.py": "f266a30f6f4856ed5d36bcab3d5c97b47d9ee15002ff03c156f61559fc5f8986",
+    "needle_implementation/python/needle/runtime/device.py": "b2c4558b89574f2f9dbf24839550436a2fc6ace3af2acc8cf5134ca73a0ad1e7",
+    "needle_implementation/python/needle/runtime/engine.py": "32ba516b424eda660412c82a8321660fe79015c6d0f0ce0690aba2280ccd8d79",
+    "needle_implementation/python/needle/runtime/graph.py": "40f990ab770cd6989df68c55af6f45f43fd5a9d37e27e814befdd5f11938a572",
+    "needle_implementation/python/needle/runtime/interpreter.py": "d7a143b7f6060cd626aa79caaf6ae040035b015d8708e82bbc8f089a531d33ad",
+    "needle_implementation/python/needle/runtime/loading.py": "8f3de66aa83be56b6fcd1bbd8242691ca79076c6af8707cd56d6d26100a4b4f5",
+    "needle_implementation/python/needle/runtime/model.py": "3989c42a837939a84619eb1fcc51cea48f7aea75d865aa888c4caa8b50d2a03e",
+    "needle_implementation/python/needle/runtime/registry.py": "64600d840027ba9dffcad7b8c0433e21d9e51bf3d0a1784f6ede8ede569533e5",
+    "needle_implementation/python/needle/runtime/request.py": "0852f3ba4fa837acf614a14574c44e196c6c04f2742cd38a13c6a41d7f33eb9f",
+    "needle_implementation/python/needle/runtime/scheduler.py": "8e7cadab83f68ad9d765bca993ca8ba9189ae80c4f6cbdc955c3cb84f57a72f6",
+    "needle_implementation/python/needle/runtime/server.py": "d413997be4c32e660be04a78005a37013d9e39cc1c997155e013a2c16274eb45",
+    "needle_implementation/python/needle/runtime/state.py": "042c11d6d148caeaa15fd4f6be528074b4a4c8b4d44903dbd662f213e9a4986f",
+    "needle_implementation/src/ndarray_backend_cpu.cc": "60cea4ff462d3f85ea34fdca0998489a2590c8fc78ec4fb97c8e2b287481e87f",
+    "needle_implementation/tools/diamond_profile.py": "38774f74e37dbd529c1c8d9c8b1241c4575d5cc1436d69f49bbd5a2a4aee244e"
+  },
+  "binaries_sha256": {
+    "needle_implementation/python/needle/backend_ndarray/ndarray_backend_cpu.cpython-313-darwin.so": "fbdece0c6c9c3689f364c235c716e362a6b13e9f61a0a0cb21b3c3eceea9abe3"
+  },
+  "archives": {
+    "arrays.npz": {
+      "batch1/output": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0cd4a7ee6d5f8ac4ca94f2235aeba128488e9a6fbb2a36611720c338561fb951"
+      },
+      "batch2/output": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b941d7ae0edb100b3fccbfc5de32adb77ab0665129512bb17bebcec0d4e62f18"
+      }
+    }
+  }
+}

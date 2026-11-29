@@ -3,7 +3,10 @@
 No general performance gain has been established. The CPU measurement fixes
 are implemented and regression-tested; see [measurement contract](benchmark_measurement.md).
 The [initial Apple M3 CPU pilot](cpu_benchmark_pilot.md) shows no consistent
-throughput gain and worse batched request latency on these small workloads. The working computation is the
+throughput gain and worse batched request latency on these small workloads.
+Follow-up [profile-guided CPU compaction](cpu_compaction.md) yields a measured
+backend gain of 1.54×/1.51× in handwritten/continuous execution; scheduling gains
+remain unestablished by the initial mixed-budget ablations. The working computation is the
 Needle observation denoiser plus standalone Euler/frame-history rollout. The
 runtime now schedules complete observation rollouts, and a real-model harness
 spec exists. Initial serial/scheduler parity passes on the pinned Breakout
