@@ -163,6 +163,7 @@ def test_real_model_harness_spec(module):
     assert report.passed, report.format()
 
 
+@pytest.mark.cpu_benchmark
 def test_benchmark_counts_real_denoiser_work_and_streams_first_frame(module):
     from needle.harness.bench import BenchConfig, run_benchmark
     from needle.harness.diamond import diamond_spec

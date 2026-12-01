@@ -1,0 +1,822 @@
+{
+  "purpose": "device-specific real-checkpoint correctness campaign, not a performance benchmark",
+  "backend": "nd",
+  "device": "cuda()",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "python": "3.11.11 (main, Mar 17 2025, 21:02:09) [Clang 20.1.0 ]",
+  "numpy": "2.4.1",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "config": {
+    "n_requests": 4,
+    "seed": 1,
+    "modes": [
+      "engine",
+      "scheduler"
+    ],
+    "max_active": 2,
+    "loop_limit_choices": {
+      "rollout": [
+        1,
+        2,
+        3
+      ],
+      "denoise": [
+        1,
+        2,
+        3
+      ]
+    },
+    "permutations": 1,
+    "require_batching": true,
+    "strict_failure_isolation": false,
+    "memory_waves": 2,
+    "memory_wave_size": 3,
+    "tensor_slack": 8,
+    "max_rounds": 200000
+  },
+  "comparison_tolerance": {
+    "rtol": 0,
+    "atol": 0
+  },
+  "validation": {
+    "spec": "diamond_rollout",
+    "passed": true,
+    "results": [
+      {
+        "name": "matches_reference",
+        "passed": true,
+        "detail": "4 requests equal the handwritten reference",
+        "seconds": 2.9556183209999745,
+        "error": null
+      },
+      {
+        "name": "batched_equals_isolated[engine]",
+        "passed": true,
+        "detail": "4 requests equal isolated; max batch 1",
+        "seconds": 2.899280894999947,
+        "error": null
+      },
+      {
+        "name": "batched_equals_isolated[scheduler]",
+        "passed": true,
+        "detail": "4 requests equal isolated; max batch 2",
+        "seconds": 2.6033277369999723,
+        "error": null
+      },
+      {
+        "name": "order_invariance[engine]",
+        "passed": true,
+        "detail": "2 submission orders give identical results",
+        "seconds": 6.8563211709999905,
+        "error": null
+      },
+      {
+        "name": "order_invariance[scheduler]",
+        "passed": true,
+        "detail": "2 submission orders give identical results",
+        "seconds": 5.215147941000055,
+        "error": null
+      },
+      {
+        "name": "staggered_arrivals[engine]",
+        "passed": true,
+        "detail": "3 requests joined while others were active; all equal isolated",
+        "seconds": 3.892764423000017,
+        "error": null
+      },
+      {
+        "name": "staggered_arrivals[scheduler]",
+        "passed": true,
+        "detail": "3 requests joined while others were active; all equal isolated",
+        "seconds": 2.752087101000029,
+        "error": null
+      },
+      {
+        "name": "mixed_limits_independent[scheduler]",
+        "passed": true,
+        "detail": "3 distinct limit settings finished at 4 different rounds",
+        "seconds": 2.7155505810000022,
+        "error": null
+      },
+      {
+        "name": "cancellation_cleanup[engine]",
+        "passed": true,
+        "detail": "3 cancelled; 1 survivors equal isolated; engine empty",
+        "seconds": 1.3661958799999638,
+        "error": null
+      },
+      {
+        "name": "cancellation_cleanup[scheduler]",
+        "passed": true,
+        "detail": "3 cancelled; 1 survivors equal isolated; engine empty",
+        "seconds": 1.3898633139999674,
+        "error": null
+      },
+      {
+        "name": "failure_cleanup[engine]",
+        "passed": true,
+        "detail": "transient retried cleanly; permanent failure cleaned up",
+        "seconds": 5.77929459500001,
+        "error": null
+      },
+      {
+        "name": "failure_cleanup[scheduler]",
+        "passed": true,
+        "detail": "transient retried cleanly; permanent failure cleaned up; collateral: 1 batch-mate(s) also failed",
+        "seconds": 3.911148765000007,
+        "error": null
+      },
+      {
+        "name": "streamed_outputs_match[engine]",
+        "passed": true,
+        "detail": "9 streamed outputs over 4 requests match isolated order and values",
+        "seconds": 6.941025358000047,
+        "error": null
+      },
+      {
+        "name": "streamed_outputs_match[scheduler]",
+        "passed": true,
+        "detail": "9 streamed outputs over 4 requests match isolated order and values",
+        "seconds": 2.8663750289999825,
+        "error": null
+      },
+      {
+        "name": "no_autograd_history[engine]",
+        "passed": true,
+        "detail": "41 committed outputs and states carry no autograd history",
+        "seconds": 2.9698578489999363,
+        "error": null
+      },
+      {
+        "name": "no_autograd_history[scheduler]",
+        "passed": true,
+        "detail": "41 committed outputs and states carry no autograd history",
+        "seconds": 2.595682422999971,
+        "error": null
+      },
+      {
+        "name": "bounded_memory[engine]",
+        "passed": true,
+        "detail": "6 requests in 2 waves; peak state tensors 0 <= 0; live tensors 258 -> 261 after the last wave",
+        "seconds": 3.858776347999992,
+        "error": null
+      },
+      {
+        "name": "bounded_memory[scheduler]",
+        "passed": true,
+        "detail": "6 requests in 2 waves; peak state tensors 0 <= 0; live tensors 258 -> 261 after the last wave",
+        "seconds": 3.541346730999976,
+        "error": null
+      }
+    ]
+  },
+  "denoiser_work_including_replays_retries_and_baselines": {
+    "forwards": 447,
+    "rows": 511,
+    "maximum_batch": 2
+  },
+  "request_records": [
+    {
+      "request_id": "diamond-0",
+      "index": 0,
+      "limits": {
+        "rollout": 2,
+        "denoise": 2
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "77a571cb6fd12115c6b1b3cc746c0c03e1c584f4331edf3ea585fdc5ae0c97f1"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "f0526f642820375114d675eb09032a2e65dd10684f4662b4da1db17e811446f7"
+        },
+        "next_actions": {
+          "shape": [
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db"
+        },
+        "noises": {
+          "shape": [
+            2,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "801dc0458b8a6880cdf3d0dff8a92259c63096b8ced7dbb69281b7326d629017"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-1",
+      "index": 1,
+      "limits": {
+        "rollout": 3,
+        "denoise": 3
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f657de58cbf4fafee812ecd3494f8c911fde4378f68659dd4afa427aa8fcb64a"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "369ce3b01a4aec20f78515a32c91ea3f4962cff0a19d1d464833265a4155cd11"
+        },
+        "next_actions": {
+          "shape": [
+            3
+          ],
+          "dtype": "int64",
+          "sha256": "faccaa1d97d13e744b0ef969cf907d5ce1a3fc4412f0c9da1f7b6ec99d4b38e9"
+        },
+        "noises": {
+          "shape": [
+            3,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "1c76ea27de34071f81d5a7f35e562db0457654d9a7f3f503caa4928f2783e951"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-2",
+      "index": 2,
+      "limits": {
+        "rollout": 1,
+        "denoise": 1
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "87561bbba5e126bebb69320c30b3be1621585b473ae46f8dbd72591c6a3b14ed"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "45a9157e73c20b7d027d0c3d494e17ab9d957322deb326fff3791607f5943417"
+        },
+        "next_actions": {
+          "shape": [
+            1
+          ],
+          "dtype": "int64",
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        "noises": {
+          "shape": [
+            1,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "f4c1beef160453e88edf43970febe390552216a2a6693a6cddc1b91c3bb356d8"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-3",
+      "index": 3,
+      "limits": {
+        "rollout": 3,
+        "denoise": 3
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "ae6b71ca1b25f615e929a5eff4b180bce391f4b817fc1e5e4050a9a1b518fc39"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "3c2609c68d72f61e983fe01c42d73970b91e315ccccd5620470576e121ea15d4"
+        },
+        "next_actions": {
+          "shape": [
+            3
+          ],
+          "dtype": "int64",
+          "sha256": "5ad80681f51fb302527e654aa4b0617aa2292a86367c01f9fc85e7bee963a874"
+        },
+        "noises": {
+          "shape": [
+            3,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4c3b90675045e93b64ae3a359ae082b8d5301c1a1f4c953d530883a03b7877f8"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-9999",
+      "index": 9999,
+      "limits": {
+        "rollout": 2,
+        "denoise": 2
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "14dd501901c18f62e55aad88d8ffdf118b5b6bf454e35f415714f581fdd10674"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "bb1e814ad89bc6e06a9d0b7f6189598cb3c551e3d0b2669718a93c7785e1680b"
+        },
+        "next_actions": {
+          "shape": [
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db"
+        },
+        "noises": {
+          "shape": [
+            2,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "30ca334b8adc84c6a773e66897e7f6703cd8d433d5a6d79b3818a66677b6ad73"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-10000",
+      "index": 10000,
+      "limits": {
+        "rollout": 2,
+        "denoise": 2
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "4d267434ad6c56c577c85cd82ff7e32e1051e2a5767dac2ddf257ed56d209fc5"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "b32e591f604971a0f543b511cb26f2663f2c35be1d4e109684727c489208ae23"
+        },
+        "next_actions": {
+          "shape": [
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "66c313335fc249aefd7420b063da1bbd123fa61351b9517955aa2623eba94038"
+        },
+        "noises": {
+          "shape": [
+            2,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e6b03ec3a3a54d349e8383d59f384dd62a2ac4e669ad72113d64710a3c295de0"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-10001",
+      "index": 10001,
+      "limits": {
+        "rollout": 1,
+        "denoise": 1
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "acd4dd064ec1f2070b8c493e2dc72cf81fd4c96b52bc23c43e0c739fbe237ad0"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "63dfad418dab47a72b9d303d35b0a263e7099da284763cbe103be2fdc6e07133"
+        },
+        "next_actions": {
+          "shape": [
+            1
+          ],
+          "dtype": "int64",
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        "noises": {
+          "shape": [
+            1,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "47ab5b9c2d8b56f22cb20040de38935e9167c28ba639d4f82096b2d125befd80"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-10002",
+      "index": 10002,
+      "limits": {
+        "rollout": 3,
+        "denoise": 2
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "324c66b3b947db65775d0f3eec149c82e63c24904edee2c1cf4b9d6472182dc1"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "af8a44699e0fe2cbe8fcb03e513ef95500dcd533abce01646342d7d2d5dbc5d4"
+        },
+        "next_actions": {
+          "shape": [
+            3
+          ],
+          "dtype": "int64",
+          "sha256": "ab25350e3e65efebe24584461683ecda68725576e825e550038b90e7b1479946"
+        },
+        "noises": {
+          "shape": [
+            3,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "6a66b928040a152894a1596e7ee92af899a2b5744e5ef2a7e80077c4d382cf41"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-10003",
+      "index": 10003,
+      "limits": {
+        "rollout": 3,
+        "denoise": 1
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "d28558ffe22763d7ba9b364e878cc24f75d99560bde34700bc87536b8cb5f0f4"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "ad8b52fa589bf2df1ce8bb007ed5b74bb021376115bd1078f4cf0b55f2295f7f"
+        },
+        "next_actions": {
+          "shape": [
+            3
+          ],
+          "dtype": "int64",
+          "sha256": "77064a0cfbf6567597bca8c87ea68e4dfdf1bd5d0563cb27f096f90b3b4dbfea"
+        },
+        "noises": {
+          "shape": [
+            3,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "e40944e214c723b86fb08655e7d48d1646f2afa8dd4dc6b49b7bdea814513159"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-10004",
+      "index": 10004,
+      "limits": {
+        "rollout": 2,
+        "denoise": 2
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "ba9fdd1cbd3f4b0bf86760b22608f0e51e67beeedc46a5b47bb4fd9a0c0b5cf6"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "9871cbff1d5e69cc4dd3d2c495ed3e1d24ab1ae7fa2fb92a6c592854a125b2c4"
+        },
+        "next_actions": {
+          "shape": [
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "9b768a7138e147b4158a6b26c2e04ee536af084a18f7b751a9439af1a7cc0765"
+        },
+        "noises": {
+          "shape": [
+            2,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "36d3e9a83486ebb510151f1e4a268a3aab55c19196f22cc38190a4cef1cedadc"
+        }
+      }
+    },
+    {
+      "request_id": "diamond-10005",
+      "index": 10005,
+      "limits": {
+        "rollout": 2,
+        "denoise": 2
+      },
+      "inputs": {
+        "history": {
+          "shape": [
+            4,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "48765424caf161a90206f3170b0a716bbb6784242f958ec53554dcd3e7052122"
+        },
+        "actions": {
+          "shape": [
+            4
+          ],
+          "dtype": "int64",
+          "sha256": "3c2609c68d72f61e983fe01c42d73970b91e315ccccd5620470576e121ea15d4"
+        },
+        "next_actions": {
+          "shape": [
+            2
+          ],
+          "dtype": "int64",
+          "sha256": "c571327cb01ac1de6972713cbf6cc1fc3c2cab8b581ee0bc3fe6d8b56963fd5b"
+        },
+        "noises": {
+          "shape": [
+            2,
+            3,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "c39f68a9d8583a1c57a281b8dd8cf21d75999a38eb1471bb5c966985d3d97219"
+        }
+      }
+    }
+  ],
+  "progress_records": [
+    {
+      "check": "matches_reference",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "4 requests equal the handwritten reference"
+    },
+    {
+      "check": "batched_equals_isolated",
+      "mode": "engine",
+      "passed": true,
+      "detail": "4 requests equal isolated; max batch 1"
+    },
+    {
+      "check": "batched_equals_isolated",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "4 requests equal isolated; max batch 2"
+    },
+    {
+      "check": "order_invariance",
+      "mode": "engine",
+      "passed": true,
+      "detail": "2 submission orders give identical results"
+    },
+    {
+      "check": "order_invariance",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "2 submission orders give identical results"
+    },
+    {
+      "check": "staggered_arrivals",
+      "mode": "engine",
+      "passed": true,
+      "detail": "3 requests joined while others were active; all equal isolated"
+    },
+    {
+      "check": "staggered_arrivals",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "3 requests joined while others were active; all equal isolated"
+    },
+    {
+      "check": "mixed_limits_independent",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "3 distinct limit settings finished at 4 different rounds"
+    },
+    {
+      "check": "cancellation_cleanup",
+      "mode": "engine",
+      "passed": true,
+      "detail": "3 cancelled; 1 survivors equal isolated; engine empty"
+    },
+    {
+      "check": "cancellation_cleanup",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "3 cancelled; 1 survivors equal isolated; engine empty"
+    },
+    {
+      "check": "failure_cleanup",
+      "mode": "engine",
+      "passed": true,
+      "detail": "transient retried cleanly; permanent failure cleaned up"
+    },
+    {
+      "check": "failure_cleanup",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "transient retried cleanly; permanent failure cleaned up; collateral: 1 batch-mate(s) also failed"
+    },
+    {
+      "check": "streamed_outputs_match",
+      "mode": "engine",
+      "passed": true,
+      "detail": "9 streamed outputs over 4 requests match isolated order and values"
+    },
+    {
+      "check": "streamed_outputs_match",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "9 streamed outputs over 4 requests match isolated order and values"
+    },
+    {
+      "check": "no_autograd_history",
+      "mode": "engine",
+      "passed": true,
+      "detail": "41 committed outputs and states carry no autograd history"
+    },
+    {
+      "check": "no_autograd_history",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "41 committed outputs and states carry no autograd history"
+    },
+    {
+      "check": "bounded_memory",
+      "mode": "engine",
+      "passed": true,
+      "detail": "6 requests in 2 waves; peak state tensors 0 <= 0; live tensors 258 -> 261 after the last wave"
+    },
+    {
+      "check": "bounded_memory",
+      "mode": "scheduler",
+      "passed": true,
+      "detail": "6 requests in 2 waves; peak state tensors 0 <= 0; live tensors 258 -> 261 after the last wave"
+    }
+  ],
+  "limitations": [
+    "synthetic normalized histories/actions/noise, not Atari gameplay quality",
+    "permanent forward failure may fail the whole batch; strict_failure_isolation is false",
+    "memory check counts live Tensor objects/state entries, not native/device bytes",
+    "independent original-DIAMOND quantization parity remains open"
+  ],
+  "sources_sha256": {
+    "needle_implementation/python/needle/harness/__init__.py": "867c4bc839b31d273c995d28c31e4b20b7000d936e6f6f215361c90c2ab119aa",
+    "needle_implementation/python/needle/harness/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "needle_implementation/python/needle/harness/bench.py": "1c91b71245d1777713414ca6e2b23fe1cad4ec8de4d2b9b9368ee92eb197a2e6",
+    "needle_implementation/python/needle/harness/cli.py": "2917f9fb0667b8005513dfd36af61543b8f87c5999b2733e0b352b587177d938",
+    "needle_implementation/python/needle/harness/compare.py": "7ec4ce8736df663551a5d0c6bbefe27be95ae7622fef8f2a8bd27b549f57d7d1",
+    "needle_implementation/python/needle/harness/diamond.py": "9565a49d4332508b9dc6c380b2ec14befc315a69f86632c8b8c187a5fd1b42ba",
+    "needle_implementation/python/needle/harness/spec.py": "3178437785379ed04cff688ae2af27b981a789bf2b0e5ebe943de8803309f075",
+    "needle_implementation/python/needle/harness/stack.py": "3f21dda493854c764f285cc5faf1bfe7f9968cd2c4c1bdda5bc7d1758ac298c0",
+    "needle_implementation/python/needle/harness/stage5.py": "94bfacb5699d61ca484c086e80190a6905bdf49b10d8af6764827bdb8ae85b19",
+    "needle_implementation/python/needle/harness/toy.py": "6f2cd0a00f07e141e0139761c26473c2bb4384778e462336e952ad767665522d",
+    "needle_implementation/python/needle/harness/validation.py": "d1cf499f3d0ddcb1d6c32fe052602c2507db846bf53ee925f87ff26be524c885",
+    "needle_implementation/python/needle/harness/workloads.py": "7fa65d55dcc310544cd37ab861022fd702cc209a56ca426a36bd6a06d5076c4f",
+    "needle_implementation/python/needle/models/diamond/__init__.py": "86761f250eafc174127bacb581f60272a966f73803afbe2127dd724bb543be9f",
+    "needle_implementation/python/needle/models/diamond/adapter.py": "30110f46371f38632b785257546507bcc3554f3c02c75eb8ea1cbea3fd246846",
+    "needle_implementation/python/needle/models/diamond/blocks.py": "61e1872d8a0c22f64ee62cbfc7982dcdab5790cb2ed021dac77575a6308d5f5f",
+    "needle_implementation/python/needle/models/diamond/config.py": "a0c8dfda7c03e87b475c3918dd7242da48149feaf96bf572cd86cdc54790aa9b",
+    "needle_implementation/python/needle/models/diamond/loading.py": "a4bc1f863701452ebce6f3c90348b4004a17d7a4d816a195f0731f959ecd3614",
+    "needle_implementation/python/needle/models/diamond/model.py": "842862855b19ee97dd3089b21d3e9cb75b27d425e2b28378618fa18d14bfea0d",
+    "needle_implementation/python/needle/models/diamond/rollout.py": "41cf56318248480fd7e11534d1e645dfcd2b056b185312fdd41aebb609d869a4",
+    "needle_implementation/python/needle/models/diamond/sampling.py": "db0cc70080f14a666f0ff699b6497d6049488adfc54419d5c2049a3a4bae2d99",
+    "needle_implementation/python/needle/runtime/__init__.py": "8c483f2e2f60541a5a6a06d10cb49d7870d9d1e099fd0d18a029ea76e51079ad",
+    "needle_implementation/python/needle/runtime/bundle.py": "abcf43d3607c616ce298e168149c17ab3e9e207dc5811da67fcd616195c323d5",
+    "needle_implementation/python/needle/runtime/component.py": "3227690ba2dd91c0794cece85bd9ef93f1283acb70f5455914e03e155dfc916b",
+    "needle_implementation/python/needle/runtime/config.py": "f266a30f6f4856ed5d36bcab3d5c97b47d9ee15002ff03c156f61559fc5f8986",
+    "needle_implementation/python/needle/runtime/device.py": "f34890063ea41fad3921c17cedd7b5564f4426d5d1d7cb7e1fa16b38bc702a38",
+    "needle_implementation/python/needle/runtime/engine.py": "be526d43019b543da52f5e5b1be2db45068b10950107419dd0b373f7f1126f5e",
+    "needle_implementation/python/needle/runtime/graph.py": "40f990ab770cd6989df68c55af6f45f43fd5a9d37e27e814befdd5f11938a572",
+    "needle_implementation/python/needle/runtime/interpreter.py": "d7a143b7f6060cd626aa79caaf6ae040035b015d8708e82bbc8f089a531d33ad",
+    "needle_implementation/python/needle/runtime/loading.py": "8f3de66aa83be56b6fcd1bbd8242691ca79076c6af8707cd56d6d26100a4b4f5",
+    "needle_implementation/python/needle/runtime/model.py": "3989c42a837939a84619eb1fcc51cea48f7aea75d865aa888c4caa8b50d2a03e",
+    "needle_implementation/python/needle/runtime/registry.py": "64600d840027ba9dffcad7b8c0433e21d9e51bf3d0a1784f6ede8ede569533e5",
+    "needle_implementation/python/needle/runtime/request.py": "0852f3ba4fa837acf614a14574c44e196c6c04f2742cd38a13c6a41d7f33eb9f",
+    "needle_implementation/python/needle/runtime/scheduler.py": "adfcf38d29500c072e64eaaf59b5b725b9db5696158c8d94818d688ea8e11c9e",
+    "needle_implementation/python/needle/runtime/server.py": "d413997be4c32e660be04a78005a37013d9e39cc1c997155e013a2c16274eb45",
+    "needle_implementation/python/needle/runtime/state.py": "d7ed0cf904688b75bf279ba121787380c69a938af85183bf264640c7034dc5e4",
+    "needle_implementation/tools/diamond_validate.py": "57bb7530cdbb0ef6f733043f2c84509debe70a83fd2e066f68e8126e0fb2f1d3"
+  }
+}

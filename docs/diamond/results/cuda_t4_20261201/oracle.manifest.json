@@ -1,0 +1,6102 @@
+{
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint": {
+    "repository": "https://huggingface.co/eloialonso/diamond",
+    "revision": "5d4abca9af6ab1b3ab1c6fc228cacb7281130f7f",
+    "path": "atari_100k/models/Breakout.pt",
+    "scope": "denoiser only initially; checkpoint also contains reward/end and actor/critic weights"
+  },
+  "trace_manifest_sha256": "e51c060986569d73b3ada216b26d017a00002292927cfc5b82f51703c8051598",
+  "input_rule": "same float32 inputs and checkpoint promoted unchanged for float64 replay; independent float32 free rollout",
+  "torch": "2.4.1+cpu",
+  "numpy": "1.26.0",
+  "device": "cpu",
+  "exporter_sha256": "73e01a38e873aa4095fa760d8b6206ec71d0b33b7f19a60471d51a40e1ca450c",
+  "archives": {
+    "arrays.npz": {
+      "float32/real0/step0/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "534c8e26377d1d284b5f414fb34488b94476b234ebda33919d9edfb98a747d41"
+      },
+      "float32/real0/step0/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "751d79e21f237ed096ef74e01f27bad43a6ae416557d309a6ca081093f7705a2"
+      },
+      "float32/real0/step0/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a91e25dfc62f7f8edcf1528c2c13b52b324f6ce31fb378c915adfe12873cf8c6"
+      },
+      "float32/real0/step1/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e513ad701ea5e59f4ed94779896c279fe27dedb46d08e4bb232fb8a2288e6b01"
+      },
+      "float32/real0/step1/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ca9669b12be81170686f636e52101cd20df70d89f1f04a7e21e5a3ff69e5dec6"
+      },
+      "float32/real0/step1/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5be42929d618b316325e4bd71827bb8701a44db44b81871a16f4b40fe75d121d"
+      },
+      "float32/real0/step10/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7a1ac3418608056b4b236a7d9b2bfcba4287f4bb7786bf9e8ce4840a445217fb"
+      },
+      "float32/real0/step10/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "91f059e535ea0868ce8999ada4a5c10b334510b3aaf38cfe1f1d75e1535f51b8"
+      },
+      "float32/real0/step10/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e3ed58f99814a0800fd1a89a96736fd549f5f536442e4bad2061b0aa0cf66f0f"
+      },
+      "float32/real0/step11/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "59f9b21f808e082529ca725ad454d5e84978fc1af80092021fa4efa6058123ca"
+      },
+      "float32/real0/step11/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d462844b9efef60fdd69c854f04d6a6982c74259f4b333e03bf95614c625147d"
+      },
+      "float32/real0/step11/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0ee568fe16ad39c928c3221b294f1255646df869fb484730f0a358019ac39d29"
+      },
+      "float32/real0/step12/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a05c5e93c31be39f0921a4d3e07e52ce2cc3a52cd5b396fcf7d69b67d313f0c2"
+      },
+      "float32/real0/step12/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2f1e4d974982c657f38fa541f975d3c44bbd9770536fd908b78492f4e0390859"
+      },
+      "float32/real0/step12/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ac3bb4c42f4327d8aa2cb11c092d13941c4c89baaf5c88125c3a042a3e7f0746"
+      },
+      "float32/real0/step13/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "def9495aebbf7ccc068f6f284997a45f7c61ffcb31b2ffa4128f3a77495a899a"
+      },
+      "float32/real0/step13/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "077a0ca4f2b7ae3b7df784d03a310e7056801d116e1265016590de9c4141e3ac"
+      },
+      "float32/real0/step13/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "62956dc7ec247eca6463ec117b3ff7291bfb529602cfbf877e5068351add1151"
+      },
+      "float32/real0/step14/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "47de48aa1ec8b0438bd8a4fcb34e2c789c4eb68d8fe466918bbd7161ff0747c1"
+      },
+      "float32/real0/step14/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "712b96cda02b3e75d78ad13ec5780d1f2f4bd223b8d3b502a64fc71a7f1e3182"
+      },
+      "float32/real0/step14/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "fb5b70d5a2c7b05b8ec2f42e5502594c3db69dc6ad131353d8a4a4ea5a315676"
+      },
+      "float32/real0/step15/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b96796bcdb0443ac83a95da590c2099ca89278bd128dd79cd026592a93ad220a"
+      },
+      "float32/real0/step15/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "218f6b8566c3de6793c5f8466561b8262ff65c8154b2139c1135008984d74b3f"
+      },
+      "float32/real0/step15/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5eb27bf722b57d0ac767d15b5d609e59e4a522bfcb1876da7616a59aa89eb41b"
+      },
+      "float32/real0/step16/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bda76a65bf2165de7acb8603daf0396dbfb502ad5b371427b1e593770ba0b3c6"
+      },
+      "float32/real0/step16/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a57a00de09eb0140e3049a8d85a1017116e54bec2bad4188f18a92fceac056df"
+      },
+      "float32/real0/step16/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "fdda7a74449f6b8074d0739398fcedf7e6945785b98ec34a0affc53ff64b99d0"
+      },
+      "float32/real0/step17/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c24dfd21065b0e73176d9f0cecee776a958fde33ac58b78565fbff726cb1a4a4"
+      },
+      "float32/real0/step17/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5115152b010838560e5223d29ed5a40042bcc985bf8857e5f91459d51a69bea4"
+      },
+      "float32/real0/step17/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a65d1c184ac812c87517db1075feb6946f949932992807a88d49ecaef08d1340"
+      },
+      "float32/real0/step18/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "dae727b8ce4ae3c01cf0d5d3483ac9ec0a8fe0c7e0a9b0f51d48458a6e828de3"
+      },
+      "float32/real0/step18/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c415e8103d0d8112a0cba927ed941a1947936d81c5e92ff785cb7c75a0850858"
+      },
+      "float32/real0/step18/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d9e6de1fcfd4e34db920e8f1320f2cee6954a424574bf1ac4da70b34b4a12f99"
+      },
+      "float32/real0/step19/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f73b4b3a9b305cd8a61a7b5fae1c36d7abc857218825e0b44029cef37379a1b2"
+      },
+      "float32/real0/step19/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bdeabc78799ceffd4a29737d65de5ac28e923a5042c97ff406a5be33c26c629f"
+      },
+      "float32/real0/step19/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bba974ffe9047654360346800f43ad2f744a115c8d2ff8bc9e88258fecfc8ca7"
+      },
+      "float32/real0/step2/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ac646118e706bc95ac2ff2887f3376443e7232325627aa60f5feba48515d6f0a"
+      },
+      "float32/real0/step2/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b02b608f92672a57496bb6c9f3f53bccbcb2a46ae659925026028cee2bb50fe5"
+      },
+      "float32/real0/step2/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "68dc284dd83eb239f06e6c9ab8f8e8f749b3fbd516d64df719687055d8addbdf"
+      },
+      "float32/real0/step20/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "38ad48c4b137b060f8562edcdb501b1a08bce1cf50c76f4fea36cbe4e8050302"
+      },
+      "float32/real0/step20/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e15c5fb5e9f009f18b59129e625e19b4d4a53c875176c5a3975b023f28030d39"
+      },
+      "float32/real0/step20/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c6cb98c9e05cadbe242383fbdc8e04b2e4640cb5879d5a9226ff8d357a5eacb6"
+      },
+      "float32/real0/step21/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bb36f25ce8b0d438c6ccbf8768e13f492c242594383213ea7668ac4bc9112762"
+      },
+      "float32/real0/step21/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f73c79592121bc726f980d68cf08a64d9caa991791cca9d4203516247d7f6cdf"
+      },
+      "float32/real0/step21/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a79d489fae7304bab6ea548c8812c9494f1a43d7340c6205f1e45f0c0cf7c39e"
+      },
+      "float32/real0/step22/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "53c7897b161a182939e900f349749c0d940844e29bfe554c62a17f663ed84945"
+      },
+      "float32/real0/step22/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b5c7b491429301d8becea14a1a4930432a307f5568e6effbc1daf37310236208"
+      },
+      "float32/real0/step22/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0ce8bb8feb71e234760f8e1246b5cadc46c2c3769b06d3c0079598cc613c99ac"
+      },
+      "float32/real0/step23/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "403505655810d169030b869bf0df60e12dbd6eb556c22c65e7d8f752e38b6064"
+      },
+      "float32/real0/step23/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "29e2c0cc982b4a91d1af8374416730ee616c1e9947c7a20a314b6f33891e53e3"
+      },
+      "float32/real0/step23/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "896447cbe272a72ae97ebd65f18eb81c359760e78d2a80b31c6c8e47bdf22b47"
+      },
+      "float32/real0/step3/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "dc81d811d51299e8b4a2a5ea827a216d828881c623f8041102c45e43f6058a68"
+      },
+      "float32/real0/step3/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0d01624a0ad725cda9d5abbfe2c8466c303b0dd8d3eabde46d450d2226abc1c6"
+      },
+      "float32/real0/step3/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e7193fe79b797dbd482a6cc8ebbba18a06e6235fdb22746e5aff8617e132f6b5"
+      },
+      "float32/real0/step4/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f63e4abc77a0a531967c7631669aa69206e035753b194bc3b7fe0605d8a5a5da"
+      },
+      "float32/real0/step4/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "da8c90545ea3c27d9a506fae4e982a3b5575c2333c826955e7452a2fefe6fc47"
+      },
+      "float32/real0/step4/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ba58e94b513624794640a1cb7b79a0a48d2dff0cb33f6840a3eca620cfd59489"
+      },
+      "float32/real0/step5/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "38ed4c92e56f8990b9cb5665cbc4c0412d9ae7511069ae750bb2ae859bf6f5f4"
+      },
+      "float32/real0/step5/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "daa059ab3da74d33bb05b5cf8cd71ee4ceb0f79c59065baef6624e174a272a34"
+      },
+      "float32/real0/step5/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bdfceed3f139f6e199538a96b0440463f14bd4aba169cd82d822575a42245b08"
+      },
+      "float32/real0/step6/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5cdb005595af8bd3a73781e1b9506c11dfac5ac682d9e6447c5e985807a30379"
+      },
+      "float32/real0/step6/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3ce169ae2a07f2645cdb2c5fa917d26b5ff41d2234083e113a39b7fa1f4f1e54"
+      },
+      "float32/real0/step6/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "efbd1e162fb9226586028db08e0c9e16bff7f14cd28a45adec7115a84b9108b5"
+      },
+      "float32/real0/step7/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9d74fdd71765e15238dbb5f58f39bd1bd8d0904544517156b6b5d3d68ab225e1"
+      },
+      "float32/real0/step7/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "db3d8142fd21959623831b66da7499386c2d8819a6aab26c4673c0e11a0db1f4"
+      },
+      "float32/real0/step7/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a26eaa5b19e1a05aeb3b80acbda960449c88271984f163776b8f45c00e713b5a"
+      },
+      "float32/real0/step8/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "fe4e0b707be901493363606fcd697a559479df61c6881fb86c8a937d10fae096"
+      },
+      "float32/real0/step8/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e85c2b56db7da06e28f3351d73cab777a4c00f93986f8155acb469adad0b0848"
+      },
+      "float32/real0/step8/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2762290c560600e2fdb1b667f226271b2ddf87dfb3177ae74a57e3bee53fde57"
+      },
+      "float32/real0/step9/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "372132e51d10919e670a498e2eaafeaf47198d62dc2b74dfd326988a75e8ade0"
+      },
+      "float32/real0/step9/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "166b64ca4b167988f0d25e569495be60822e510a96403ba75208628cc981ea02"
+      },
+      "float32/real0/step9/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b5b42716345c4cc3f645dfd80f96ba72d27387971c99b12c712c5bbb6b3548e4"
+      },
+      "float32/real1/step0/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "cc665d3460161857e1929deb2e59a9fd6e555daa4893cfe16d1b459d4cdb87e7"
+      },
+      "float32/real1/step0/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "74624ae9f62088abba1faa5d411a047f0d7006f3597d31ebb0506a5f5ecf5190"
+      },
+      "float32/real1/step0/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6ef8405c456a544fcd5ab7a19d75f7f4cce0795b00fc2be378f77bcaae8bbfa7"
+      },
+      "float32/real1/step1/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b5e7bc83bcb07937b5dc61a592f83ebee120c3a995c0dbd648731190335d170b"
+      },
+      "float32/real1/step1/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d24c5915964ac739c15cbfd27988efc5a5de3f43816aec0b92467e98524a43c8"
+      },
+      "float32/real1/step1/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ec6dc8da4babbed12913643a79849116844af7a01fe7c07b6a2f6f519677176d"
+      },
+      "float32/real1/step10/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "10b62791d81530a38a666e2b4660630ea8860a23c13d5052f9707b169507e5ba"
+      },
+      "float32/real1/step10/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ebede091a144bf31fc235fcace76f4f69577123e03f926e4131ee8e590eaa01a"
+      },
+      "float32/real1/step10/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "54ab3a1be2c86718f9c9d8a43215a924809484c57e8c411ea2a2276d076afd74"
+      },
+      "float32/real1/step11/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bc58213df3b9b3047aee5c3f42685ca757bd21f09d91b06528722b347c9ed164"
+      },
+      "float32/real1/step11/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2ae0a29a3a27466e3664c64fb7e741c47ecd0f41683450a9b90ce9ba0756f35d"
+      },
+      "float32/real1/step11/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "784c026229692fa0acb29cc69fdfae54fd4404b6fedd9690b18f0e6a977b5760"
+      },
+      "float32/real1/step12/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "139a9cfb920ae198ebf153fc4b723ed796aafabc31f83c4c0044171e64420e04"
+      },
+      "float32/real1/step12/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7a6887e34f56f003ee12a74f2a44ead384a086e0b06cdcdb74e445e635d0684b"
+      },
+      "float32/real1/step12/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "934a66a844dfe576310f035c41350954098c599ded92b88eb2126b6d2185cb14"
+      },
+      "float32/real1/step13/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "38d7eff7e7c092e43424de9502111a7566603ba97bfd3178daf93a1d66838b4f"
+      },
+      "float32/real1/step13/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "41ca15de5752fc44536e72dd40a3afa77a5189a817b7da0c192c52760c55126f"
+      },
+      "float32/real1/step13/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5eb36cdf6097d899298cf569cbf009e42fa3772e4ca11382834ec5e1d6de6112"
+      },
+      "float32/real1/step14/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8d08583c2499fad0324a88d98a9a6051a868d534fb5883f92318f7964db917ea"
+      },
+      "float32/real1/step14/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9b3a95466290091e1ce87987ac4dada68bb6615b00568e5d559ffa9197e2aa04"
+      },
+      "float32/real1/step14/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "761783466b8c11baf7d3c4807e07f32b2fce6885534389ef8d776388b6c8adde"
+      },
+      "float32/real1/step15/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "90cc68d089f6598ef044eebb0517fcfc7f55af999a8f45dfb6342d6d1e3ac159"
+      },
+      "float32/real1/step15/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "62221ce9bc2a182d055aa03ddfb566779423c3f0a2d889f392a331f65769fcbd"
+      },
+      "float32/real1/step15/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7d2a195cf3d75c60420e0587d512acb0c2b8294f7747c9f164c377fc901e37eb"
+      },
+      "float32/real1/step16/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d1736d74eef72c404e4d607e3f909a707dab70f3f3f6f34af0889a4a10c1c0f6"
+      },
+      "float32/real1/step16/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b9acc6298cb66f8a1bdd335d8ed9c068dea882d38e0bcdc6cc4552747b88af16"
+      },
+      "float32/real1/step16/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f1b44c6ea20db0bbfa67afd5aa75d9f3f5bc9643d1cd9fc6a57298e757828d74"
+      },
+      "float32/real1/step17/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "112a41c953b07a4510de1219806035158772929774faa015c06500a6ca158360"
+      },
+      "float32/real1/step17/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "126ca5e99b48302fa6a7b2b210823bd7c8fa2508fd6bdeeec5a45ab2a9ba54b4"
+      },
+      "float32/real1/step17/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c9b814a518a796a962d5a8235223e194dcf414a79a201ef8344d799514a02a33"
+      },
+      "float32/real1/step18/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "249e58229ebc02b6fe7a59e8cbf69d1ed114d86d9d0f71cef5e6a082f48b7707"
+      },
+      "float32/real1/step18/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bbc872e8a33e57a5e8a28e88a3410aa85e050211d99991677206d91ab195e687"
+      },
+      "float32/real1/step18/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f75e6ad8c7ca295e39e63266afc748ccbbe7a754bfaa92c3d5dcf14d0c145f70"
+      },
+      "float32/real1/step19/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "96e343044d45e48a6862584b955ee0c77228d87d85b417119863dd34409b9417"
+      },
+      "float32/real1/step19/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "77ec5b96644e38db2a166daabecbef5b0842aa83e168c8ae98e4929aed0a3fdd"
+      },
+      "float32/real1/step19/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "30d89d1150d1b28a02dff8f0bad2a68b09790f252decea5ac39a82dd5f997dd4"
+      },
+      "float32/real1/step2/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "265dea12051975d98757c5fd29a25048565400b782ce2fd52b059802560a08a3"
+      },
+      "float32/real1/step2/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e794ada45f7a3af223267e4c83f912bf6c6820c2095a996973403b80256deac9"
+      },
+      "float32/real1/step2/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e9944b31f0febf7455b138e26b6f7cf6759ca7eb6207a509f76ab473df61984f"
+      },
+      "float32/real1/step20/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1516e9f8ee658038e802cdf51e3e50de02882dfcd8ca6e37660f4ce1f0c616aa"
+      },
+      "float32/real1/step20/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "646af4f43ad100e780860a47e90fccd32a103b0ad84679aeafb61826808c23b0"
+      },
+      "float32/real1/step20/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "529bc8f2c5e9d86ab2d5009a3764a7537d4175243b96c4e070bbd9211596d25c"
+      },
+      "float32/real1/step21/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "addc9b172550b33bd8592ffeed9e714a98afa06e3fd82b0c2a62b580a11acee4"
+      },
+      "float32/real1/step21/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "20dcb71bbe73b1e4285c835323e4c165a4df7cdc19769c8cfc3749804d80f650"
+      },
+      "float32/real1/step21/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "abe36612a8f025cd4f11035e9ff3e8acecea79dba4aeeb6d618a3a3480cc5deb"
+      },
+      "float32/real1/step22/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "aea80ec61dae003463c45a3a1992b615ffe1a6e94083e45831545cf944cba0ae"
+      },
+      "float32/real1/step22/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d7c286fddeb123392f98c6c03ccb1d44a9af7b4da41f5c37f376dfff24caa106"
+      },
+      "float32/real1/step22/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bb0deb79e28fb641db8afa5d661b14d3d03c0c41a97f8ce763f5f844f85f35a0"
+      },
+      "float32/real1/step23/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "889997cb405f7a7f7fb0de048be871bb9f7e2bda310d66ef1b37caf81e0829a7"
+      },
+      "float32/real1/step23/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d900fec65f3cfb38f3e961fa98b931fe0ce4f8b13700383435442a70c845029f"
+      },
+      "float32/real1/step23/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5b8fca13014698832a5cc2ffa10f021dc35ae923124ca3f890b8c5a8b47c831c"
+      },
+      "float32/real1/step3/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1396ee0747d2e5bf06836bce209e8746261acba0f044e4437815c85e48876a82"
+      },
+      "float32/real1/step3/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "704ba7e206ba6181a012fda69886f2c580af74ec490af17ed19ba00ee617bea4"
+      },
+      "float32/real1/step3/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8abcc29cdbe95a8236d2565ce5af6c9a8360e824e8af8eab29024f7fb669e8bf"
+      },
+      "float32/real1/step4/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5082829389cdc1a8ccbb2152d21202c5025fad86d4d1d5d81f4ffa1def471e03"
+      },
+      "float32/real1/step4/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "63bb62e68393a34c9bbeed38e723a12f7bd623506b171ca1b8272321d18787b1"
+      },
+      "float32/real1/step4/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ea9851cb2e860000edad1bbb946b39127a1d990813fdf40f6d7ffee4246a787b"
+      },
+      "float32/real1/step5/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7683ef83de62b3fea8752daab3c1d79ae0e751481da18f1dc1a24d8d6be705c5"
+      },
+      "float32/real1/step5/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "aa96fd1b7c66969a54b82d5acfdccd68e28b40cefaae6b1a18512f02948c00b7"
+      },
+      "float32/real1/step5/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3fe12d986a260ad0b7a63e5d4470a0ddd3b260e5b8d2513c3f44229f35e14d90"
+      },
+      "float32/real1/step6/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "894113baa1bb31da44d86ceab1566b87f55b749ca69f4d8ded477ea649089627"
+      },
+      "float32/real1/step6/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "28a1908c823f09713292a3f1587e68a5feeac9e77d3bd867daa1d9012a11dacc"
+      },
+      "float32/real1/step6/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "31ca90c736711e8905e3818415be1bf3b0b7216496cb425a8b84491c8a208fcb"
+      },
+      "float32/real1/step7/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "dcfe38f451f5f07ad23a36a8a90c9b829a253326443aafce2d7c93dc50b8c041"
+      },
+      "float32/real1/step7/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "75d05541b973d4ca7cb49c7bdcff516f7b44ae9c0b66540df00139568976c196"
+      },
+      "float32/real1/step7/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7902164203ef75e902d20f0144a65766d615775218b5a3f4e84a8801c76fc9af"
+      },
+      "float32/real1/step8/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1b0aac85ac96a824879eae62831dac8f444e2f9f10aa3fa1f45f26fbb92e20d2"
+      },
+      "float32/real1/step8/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "398ec8cfde1d937298eb2815c21c9eb41b8f2d9a154a910412e58572fc68c6d1"
+      },
+      "float32/real1/step8/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b8be6a21ea0793a3deec350899cc14440c4ca4fa9e8488c7e898af36580a2303"
+      },
+      "float32/real1/step9/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0f0149fdac6d38e685ac5d4948abfdd53f7a80296bd409157b173cc9b4c57340"
+      },
+      "float32/real1/step9/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "85570b59e0fb34a163ab9a1afb66dc08e64e33c33ce19171f2bdafb8d060c03d"
+      },
+      "float32/real1/step9/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ffefea68b99e2fc9842ed3f62f89f787729e53884037c5c3f7eac57de69f62e8"
+      },
+      "float32/synthetic3301/step0/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "04c0455278f7f47c4896487bc10446b6009c04c6e94f028a498597893ec07772"
+      },
+      "float32/synthetic3301/step0/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "63e62b428e7b77547209e1477f4e40a5b296550bc3e52138b2ea9f5fea80fede"
+      },
+      "float32/synthetic3301/step0/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9d0c1e8b56e296b6f3b656bec9674f8de79b45aac25007cbf340b0e90e1bd9d3"
+      },
+      "float32/synthetic3301/step1/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "db88a0092ba685a40be29c659db5ab26e30c4becbfec5f8636b3da2106eb30e4"
+      },
+      "float32/synthetic3301/step1/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "cb28061c8d048aa4a37ff2a82f76e455bd132c0510b3fdfa9b3d980d28ce4c5c"
+      },
+      "float32/synthetic3301/step1/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a71132d798c07daa80015222231f9383a31452db9e4ad20b271df9b617eba8e3"
+      },
+      "float32/synthetic3301/step10/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e8fee53ee88616a582d3c200b2af929512ca2945c310ab31a1ae4daa7f119e4a"
+      },
+      "float32/synthetic3301/step10/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "05a8ef7ff5a4c74b4a22d224785de80717d203372adcd1e6647714f9345a6b48"
+      },
+      "float32/synthetic3301/step10/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "78e3b03c02b9f7e76287ac42d5260335026c903804346c4e00fcf08eb768ea9b"
+      },
+      "float32/synthetic3301/step11/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e6b34e31061d0a64d4e593ccf40998d9e91a66089f4f0308a39b65d53d2402ab"
+      },
+      "float32/synthetic3301/step11/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f8798993b7e2bd9ba5e8d779da56310708ffb0c6c7fa894744c20bc183b8ca16"
+      },
+      "float32/synthetic3301/step11/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8711dab89c8be0e5b05685a03d706ce2f373b718c5deffd792814da0d0624c6b"
+      },
+      "float32/synthetic3301/step12/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "902842af11a0a70d1cd0fe4ee25fbc9e8da8f5df19fc77a7946dd7503a22d0f8"
+      },
+      "float32/synthetic3301/step12/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1680e41a07299cd28c7263699a27c0b59ffe3dd6f5185359d238abb06e2d5b1b"
+      },
+      "float32/synthetic3301/step12/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c6f24faf69d6792d8e2f58eafa009473aa0f961e476db89a658e42b1f6b78455"
+      },
+      "float32/synthetic3301/step13/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a1281f183599a0121933957462204e7cd4dbefd46e5947ec3a02a045963e1fbc"
+      },
+      "float32/synthetic3301/step13/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7d3474c310a4f8ef176a42dc59eadfc9c9c5ac52f06284bf1ef1d1a6022dda2c"
+      },
+      "float32/synthetic3301/step13/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9d323e626210b1387d49bb4c999e317341b9e7120753336c8d8d45a5f2f99b17"
+      },
+      "float32/synthetic3301/step14/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1e3b488ce14f80f192eb52686ab5c664297ad2eeb4a039f70b67888d98922cd5"
+      },
+      "float32/synthetic3301/step14/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "990f5118829229e990eb77db4be2a606c44a96d89e441a49cfc4f0cb591f1e98"
+      },
+      "float32/synthetic3301/step14/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0e7e3037577a8b732a92c8909e62bc0c92c3b4f452bee350489b6d7cd9bf8c25"
+      },
+      "float32/synthetic3301/step15/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2a1d8435795e676b7d2a4fcf2d2ba36b2999e26908625ff49629ea2651587794"
+      },
+      "float32/synthetic3301/step15/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f42d1f6e6646502dd6738313c6d6bad020978b90480529cb589ec90e12ac9274"
+      },
+      "float32/synthetic3301/step15/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c0d31f066ede90d10c011996739541ec5f701f1a2bb4e3fa4571dc8db8471994"
+      },
+      "float32/synthetic3301/step16/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6a82016421b85b9bffac7ef6330d5380627f793db894085eb1001683a9d6cb89"
+      },
+      "float32/synthetic3301/step16/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "580688033763342f1aa6885bb991d28df9e41d8d99d4d3d8d2695369088295f0"
+      },
+      "float32/synthetic3301/step16/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9367620379249e4a00a12e255037567eae9f3cb2a6bd6b2c517ded684627c547"
+      },
+      "float32/synthetic3301/step17/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8c3f49ba9d40cdd42cd39c5356d4fce856647686c64e7758a156aa1163e45f69"
+      },
+      "float32/synthetic3301/step17/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b082f685c303f6ba0e93c7380ccab0840b8849e454c804b1d61c67a95bc49650"
+      },
+      "float32/synthetic3301/step17/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3b543d4e313a66059f953b73789456010408125b60c74cace01ca4ae2be8eadb"
+      },
+      "float32/synthetic3301/step18/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "cec9e43aa2c71947110914c2525eb87cf7f2786b6125323763af2515d7d8bad9"
+      },
+      "float32/synthetic3301/step18/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "fe10ef93e0a500d00cb41c5a309e3469f8f0b2ca4a03fd2749552223b180856a"
+      },
+      "float32/synthetic3301/step18/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b10a6e035575ab3f6c72143ca43c94b24a987d3f301b6cb24df8532ea74c7bdb"
+      },
+      "float32/synthetic3301/step19/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "54de539c15aa675359246264e2bdb0f006b2e2dc91725defb72311509ec5c6f1"
+      },
+      "float32/synthetic3301/step19/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2efb6a198404f16d39a9283d9eeb832cea69e30a50a44590a87741202bea4647"
+      },
+      "float32/synthetic3301/step19/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "cc1a78a70e2bcbe18e8c97fbfe1512e7dbf8140f7ee0d212f73f261667644163"
+      },
+      "float32/synthetic3301/step2/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "733c5d9ebcae2b33e3f3d0fb308947a231098cee09a8e4331125062f66bf4f83"
+      },
+      "float32/synthetic3301/step2/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "72da191eab1fd02078f88ea28ba4d45918c4cc7cc16825b9f0bdb969d2e68c6f"
+      },
+      "float32/synthetic3301/step2/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "fe970c6b193869577a33ca92eaeaae2f7398e94ac779eb02893caeecf1ad9529"
+      },
+      "float32/synthetic3301/step20/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7b80be029839fb1259e2661bd55cc81b93b2432c29d33a5c3670f432e8babe1c"
+      },
+      "float32/synthetic3301/step20/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1fc88e0a7d4cca0483e576b653326c9b361e19a93d3b3c4ef6087eccc3d7a141"
+      },
+      "float32/synthetic3301/step20/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b71e2015df66fac91f51d8e1e0ef5152a83ab456ae48b5e633f5145d607fcc4a"
+      },
+      "float32/synthetic3301/step21/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3616b3e3e8d74ff122445caf6f86009ca0ed545ccaf640ffea578c88b45d11d5"
+      },
+      "float32/synthetic3301/step21/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d0731db82c3166ead630f725e5bb0f90c489b8acdabedd1279f06cf41b660ab4"
+      },
+      "float32/synthetic3301/step21/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "aa5103495bfc9be52a5ae550a8e2fcdcac9d6df7c0bec6284f4c2d5d1d3a27f7"
+      },
+      "float32/synthetic3301/step22/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6f56b723a9d551e22a835b28803c00e32b1dcad0b0ec8947e2ae706e2ec5ac31"
+      },
+      "float32/synthetic3301/step22/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "73aef8158352084ffdf6f8a667a7b0490badc5ef13268b4c428aedc1f5257198"
+      },
+      "float32/synthetic3301/step22/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3cacd558d6fa2229c377847a635e467a5ed5855b823da06e436dc432f4edc665"
+      },
+      "float32/synthetic3301/step23/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d93eca83c1168de4d79582cbe27f96ee87204664bf1a008867ed0a9586c8271b"
+      },
+      "float32/synthetic3301/step23/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "dbc3574d78921f8ff58176d4bc27be61f4ae689dfb5ea2aa8d334c3670c8efd8"
+      },
+      "float32/synthetic3301/step23/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "222bae87b037b4694ec5ef0609a8161068575cc0fffbc782cd71a260a7d0b38c"
+      },
+      "float32/synthetic3301/step3/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8031c28ec958a4ff38635a99b8a21225bf35df490baf17f45506370ad69850b1"
+      },
+      "float32/synthetic3301/step3/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e745b0ef6f60dd6e3a1feda3024d73f3c64ba9acef3f31c52158bb95f083c727"
+      },
+      "float32/synthetic3301/step3/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f8b362f3a9b962ba191184036ff47a0b590a37ce52dcd382855e3db0dd57349e"
+      },
+      "float32/synthetic3301/step4/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c79e901d58eaae1cfced91a1c001f3a10dc58b04a11f43792201b60a51f27334"
+      },
+      "float32/synthetic3301/step4/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "25dae004072202f8f170a47d3cbeb5b92206c4d39e5be3e24aa5a358d018a4a2"
+      },
+      "float32/synthetic3301/step4/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b52782f95d3ba6ffc6b684b27c6c4f48818e466f5229c9211b6e8503ff3ba1aa"
+      },
+      "float32/synthetic3301/step5/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9247acf09e930afb42873c247d99072afda0ea63f60d7a167016921476598240"
+      },
+      "float32/synthetic3301/step5/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0c67cdd9a347bf71f0427e9cfd65aaee7d8358025f30fcd5a68a0654b55856bc"
+      },
+      "float32/synthetic3301/step5/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "04b31313eed1f2a1c1f5068ec8db1b6e021809cc72b5f5bb26e76326d88887a4"
+      },
+      "float32/synthetic3301/step6/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b67585118ae8907b854aae6d21128afdd38fc12947e5c19f89d1499149fd719d"
+      },
+      "float32/synthetic3301/step6/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "39d751cd3fae39c56220fc41e2ad3b74436dcadcef84ed1d495d95b8acaa084b"
+      },
+      "float32/synthetic3301/step6/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6f86272066f108e286318c75e62ecdf4f2fd18f21dd1c137685de3fa31854ee8"
+      },
+      "float32/synthetic3301/step7/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "51dde7fe81b1d7d27bbdaf5b3d33686b2dbb406b7bac2c71c7909ede0e941074"
+      },
+      "float32/synthetic3301/step7/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "364fe3fbc11ad090a3c0c99253501b1aa5662f3f937fc79075246887b5432fb4"
+      },
+      "float32/synthetic3301/step7/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "4fc7c8138ed5508d43c93f290255a8c3d709c32b97b56c807ea260227da318d5"
+      },
+      "float32/synthetic3301/step8/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e84e5660973d0876b89cadde4f9687e89a7798b2af29a747aa966018ee7744ff"
+      },
+      "float32/synthetic3301/step8/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6f7a56e0017e530251c61b3069ba15a09c82fb90a525cbf2faf2cc0a8c5bc4d0"
+      },
+      "float32/synthetic3301/step8/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "dbb9435b39de8ece6adea48bdb7c4fc5c8b293822d6cf84cd3241fabb779432f"
+      },
+      "float32/synthetic3301/step9/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "70cd010048ae28cce6f43cf2b751288935ff8e6e23fc06ca03b4ae9910aaf8f4"
+      },
+      "float32/synthetic3301/step9/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c281e4b3126600d578a8c76aa5d2abd85b290149960776dc0c058ac3ca144691"
+      },
+      "float32/synthetic3301/step9/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b57e95e5fcde863a14b4ea579719a57e6bb3f4d382d5ede088aca018e531732d"
+      },
+      "float32/synthetic3302/step0/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8b75fabb2e77664bfb65f7c13e116ffeba77805c85da52858c832f677e36bf70"
+      },
+      "float32/synthetic3302/step0/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5ebe0ca648590ca0c0de2f347e87705e3348b00057f85deb5d6cfbb18dc31c13"
+      },
+      "float32/synthetic3302/step0/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "02857e39f5d2998a217d06b08a91750b4d344234f071e04318f5f598a1089954"
+      },
+      "float32/synthetic3302/step1/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b20ede8249f28ac0850cd19042718047de2914ba7837ee9ed13a2d1aa39d6280"
+      },
+      "float32/synthetic3302/step1/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6a3d901cfadce96b906c9c02ce5b849be35c02b1d4034901e27537a2799e1235"
+      },
+      "float32/synthetic3302/step1/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6e8f00505c1321caafb8b868a5d5577c8782f1b75c3ad1a955fa7a72162f8f2d"
+      },
+      "float32/synthetic3302/step10/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3c05397d44a696fe8b4cd019f341f90705a8a861532e0e531dc9c367e49b8c6e"
+      },
+      "float32/synthetic3302/step10/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3d1fac2e44a250c9ef7f9cd8042a3fb2afe5c21f0bee5c500473b9e7f3ac66f0"
+      },
+      "float32/synthetic3302/step10/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "784406587cb7d65e067a877b349d58d60ef1d3343091b8d47cda8afdaeef61a4"
+      },
+      "float32/synthetic3302/step11/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ef3ac385ef8f7009c47322a1951d4d878bdfda3be854ad98ec439763da7e733d"
+      },
+      "float32/synthetic3302/step11/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "53dfe71f85b329e1bcc2d106ffd68f265dc3f7e74757358b23479c1d7204fc7a"
+      },
+      "float32/synthetic3302/step11/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bf10dbfaf08a4d2195cf0d92b31c2606b49e1fa3e3b2bbacdde613a6f8545316"
+      },
+      "float32/synthetic3302/step12/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "097763e12e057f8fc514ead7968878659524619e896fbee435cacbc43e6a5739"
+      },
+      "float32/synthetic3302/step12/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a5333006080fd0162213d9dc09e88336c37601d83f30a39737c075ade8fd772d"
+      },
+      "float32/synthetic3302/step12/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "aeea74962c9de92b30913c7c92ff5410e64a4a04ff8ae5677d63cbc5865ee10d"
+      },
+      "float32/synthetic3302/step13/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d3904bdd42e5ae46157fbf31d707c19f8c76703ab486a7287ca9c4e82f175d33"
+      },
+      "float32/synthetic3302/step13/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "4a9ea9979131019819e3a86604480dfef50be2bd5806c7305cc48d90aa7d8b0e"
+      },
+      "float32/synthetic3302/step13/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "92e7515378d8df2bf6525892d53cdce15f6e868f542d8e2e038c365ddfad62f1"
+      },
+      "float32/synthetic3302/step14/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "39f8d65cc4e516398163fa9057048b910b409f23ed53fffcd2013e4c75c64527"
+      },
+      "float32/synthetic3302/step14/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ddd7d2f12e68b69889459340e0a04d8fc1992facf42df57d17b6b57e3ccbd958"
+      },
+      "float32/synthetic3302/step14/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "aee6ff146ff69673da167a70c848a9ba74b1540a2a676883f20b041f3341889e"
+      },
+      "float32/synthetic3302/step15/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2219c90a8abe56edc64925362747fc9bcc77428afafc47fa8e0ae80c8e938c44"
+      },
+      "float32/synthetic3302/step15/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "19521726558aa42dd920d590f7cb258efdb589d2d30ee2d142faba389c93818d"
+      },
+      "float32/synthetic3302/step15/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "faced24c1cfbb97e49b0a2ef78c1e1084209cc87e1213de00ae7f435c16ea98d"
+      },
+      "float32/synthetic3302/step16/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9fbfac66edc4e28b0cd686f2f6c4d067d9eda7feba78d55f4af093abd98646e9"
+      },
+      "float32/synthetic3302/step16/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c416118d40440139da5744d63937bf40b9433ba4860f826ed5bfb1aec533c4a2"
+      },
+      "float32/synthetic3302/step16/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "67425f1be388fc38279454181a1ab7ce31dd7efed8338ff2624240088a5386e2"
+      },
+      "float32/synthetic3302/step17/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "054b1517f227c95609adcce5e9c7a670360e91604dec71ea6223bfb05d8566df"
+      },
+      "float32/synthetic3302/step17/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "4de59f27df24fa773a695c9b7e18ea4425be8a51fc517f86ad4cf5acaf50999d"
+      },
+      "float32/synthetic3302/step17/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e54ab440a86550fce58320cf96c330ce56d39cac18201aa8903fc6c7247016e5"
+      },
+      "float32/synthetic3302/step18/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "98132aec07bf18868a8ec3b7b5a3aa7828b44269ddb6798180a0e829965bff1f"
+      },
+      "float32/synthetic3302/step18/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f86c50ed2616e36bdd7015761629ebd2a62d2da6493951032e384edb86b8f41a"
+      },
+      "float32/synthetic3302/step18/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "48189ca0f074cbc7a49c0e41ec156674292624178377f95f960e28258f2cc7e2"
+      },
+      "float32/synthetic3302/step19/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9823307ca5a7bbbbc26959728655c4944e067b6e78b6b33ba86a7bd8ea2173ca"
+      },
+      "float32/synthetic3302/step19/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2eb876f66b01700602eb7a999592d34727d4a7e3a772354daab1ef53b9ea821f"
+      },
+      "float32/synthetic3302/step19/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f8b6b86fadb6ed63300f5956039c869cc89bac9150828bdd1086f8ea1d8bcc03"
+      },
+      "float32/synthetic3302/step2/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f5cbe670cabbf7b0b143dd5b95c9177631a033c9972bce0449e9d93e5a129b97"
+      },
+      "float32/synthetic3302/step2/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "514dfe1a55def0fcb7089e3cef66c71cc9123b4485a57466c904fe2b0b9348c2"
+      },
+      "float32/synthetic3302/step2/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "433d01e02c184d17c8d970667ae67843f15c2e3dabbe92d437e10258b42757f6"
+      },
+      "float32/synthetic3302/step20/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2447efc4c63bf5422774068edc72bb882e08370a210dbb61019d6d24f84119c3"
+      },
+      "float32/synthetic3302/step20/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b538c45818350d3886cc8dddc2db8bc918082e0d24217ed1365b28a9397efec5"
+      },
+      "float32/synthetic3302/step20/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e87d0a4068853601468b3fab3da4dab922da8b9c4fc5796e915d77f74cdac530"
+      },
+      "float32/synthetic3302/step21/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0f70311f94c889608e2e777d93da7f304df47d3dadf236f377a2a84332e6b6dc"
+      },
+      "float32/synthetic3302/step21/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "18cdf5bd6da263e2eacb224c39c6ede8bb3dd3106698653f07d69adfbbddc391"
+      },
+      "float32/synthetic3302/step21/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ac2af2f6bbfcd4ebd4cf424799d2f6d14b28e0227fe595da982e044a85fa6dcc"
+      },
+      "float32/synthetic3302/step22/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7820df62f5e8c732ea4c3163ec65aca9ccd232b24b996ae4c6dc8fb97ccb20d3"
+      },
+      "float32/synthetic3302/step22/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6e16b380c04018bfcc457d9d89f1739ec8fca8e94d106a0fc582cf9a00621825"
+      },
+      "float32/synthetic3302/step22/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7f1e2d14fe0e1e252463edd6bf53a7d8916d6bcf4324b166b6ad70b55b4d5d05"
+      },
+      "float32/synthetic3302/step23/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "317ae38a09234c675bf905eaf9fec7bd825b8f75f9c754126461a4076feefd67"
+      },
+      "float32/synthetic3302/step23/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6868cb5b13e4c8e62dba66eb1b84d8f22817173e6211b92de453362604a452aa"
+      },
+      "float32/synthetic3302/step23/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "659f04f6467572e37da18cce4b9055346a5291b2c00f52f4c051631fb8829776"
+      },
+      "float32/synthetic3302/step3/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "681445fe54a2296d690b5eaef9896e479f13f62eb2bdd4955a6a527b3c611ef0"
+      },
+      "float32/synthetic3302/step3/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "221ed143a14f0655828b8bf06c03a46843a4447c8d24d89dbd07037468332edb"
+      },
+      "float32/synthetic3302/step3/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "46eb9164d43f18f6e6e27c56320d3ab413673c928edf23f9b39928dfc2466383"
+      },
+      "float32/synthetic3302/step4/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c1177f4657ab5926e4dfa558395197545333601b93bf424b70009e0a2f1e23dc"
+      },
+      "float32/synthetic3302/step4/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "24996c7bba1983349ab28303b86f3f0300ee84cb42e9dfc775e3a59803d9051b"
+      },
+      "float32/synthetic3302/step4/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "4a6d9f0885f90b3a51106ef02508938ded669398f57e48a077efa7e269c80e33"
+      },
+      "float32/synthetic3302/step5/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8d7ab77b647e2777f365b7053381c367f72013721aec2640dc756bc6ea66885e"
+      },
+      "float32/synthetic3302/step5/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "239bb061f25654b1979e7c2e296390c29d5bd3b1d1227bb3369d764c4a203571"
+      },
+      "float32/synthetic3302/step5/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "54445949e85600fe0f2e5f8e1f6c4004152eb56781301dc98ae0be7757d852be"
+      },
+      "float32/synthetic3302/step6/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8f88156ec61583bf012885b2975422b7bf4b645d56a5f7f87fd4d6042dab67bd"
+      },
+      "float32/synthetic3302/step6/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "87adceee950c40edbbf09920196876e2cd9f1443e133ae94835330ef1ee9947d"
+      },
+      "float32/synthetic3302/step6/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2f35c2b9849011bb138a3af76541f7583c8b45b38c872a59cf89588ba30d095c"
+      },
+      "float32/synthetic3302/step7/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6ec4732d871df1e7e10b4caff3cfc0a63fc967769a3fc8f7a02a87efb18b9102"
+      },
+      "float32/synthetic3302/step7/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d99908f938b1d0a42e38a2fbf04fd0997c08f19393831056fbefe89bbb3805ef"
+      },
+      "float32/synthetic3302/step7/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "8370a959ee871392900d82204f6333da8ac086e19ef1405393e9bbdd4ee8efe0"
+      },
+      "float32/synthetic3302/step8/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "166a94b54244cbe9f61e7cc6e6373e04f8dfff244f3f40f61ce7725ce12368eb"
+      },
+      "float32/synthetic3302/step8/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "868c1c173c5ecc58c72e110c600f7dde2f1187078f842e27b062bdb6d7623268"
+      },
+      "float32/synthetic3302/step8/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "cc6a86fd36a7efd88914d8bb09e3c6a4694d8ef575011839a19e80af1f94cc7f"
+      },
+      "float32/synthetic3302/step9/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ab3fd3b5f5002270fe3a5f033b31307f50dba52b39a0564dbced518883087fd2"
+      },
+      "float32/synthetic3302/step9/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ad3e2e05420b2b0dc59f7bce8080f8b5bf11942a682ef1639d1c5c612c2576e8"
+      },
+      "float32/synthetic3302/step9/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6b9ebb9f1f9d2d4f631029c0ba1faf01149c1e3d205bbad827e09645c3fe554e"
+      },
+      "float64/real0/step0/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "08d79cb394e6a849d8721de6b813382941f463bd1ccfaa5a6fcbc47f4377d665"
+      },
+      "float64/real0/step0/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "751d79e21f237ed096ef74e01f27bad43a6ae416557d309a6ca081093f7705a2"
+      },
+      "float64/real0/step0/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "37f809995916ea56dff9f3ba1e6d99fdd7bd22715815262911fefc719670c7b9"
+      },
+      "float64/real0/step1/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "0eceb6e2fa2156931c49876d62fbd0ebe54939797a41c403f5a94c747451391f"
+      },
+      "float64/real0/step1/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ca9669b12be81170686f636e52101cd20df70d89f1f04a7e21e5a3ff69e5dec6"
+      },
+      "float64/real0/step1/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "fb465fbac22b4fa33696092b1bf3fa50eda77742f16eec907f1b8cbe6a52f815"
+      },
+      "float64/real0/step10/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "ff4cff3fb8f7dfdb992c3726484b32d18109ad34481bf79b0201839706b3c7f1"
+      },
+      "float64/real0/step10/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "91f059e535ea0868ce8999ada4a5c10b334510b3aaf38cfe1f1d75e1535f51b8"
+      },
+      "float64/real0/step10/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "0727816792621991d550276a277e7c316928a1ce0e13c896c4df3d872f57acc2"
+      },
+      "float64/real0/step11/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "5a704963435635f7ecb9f78d4bf9d78e710ec09dd1a52e416abd8d3ffa2818ed"
+      },
+      "float64/real0/step11/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d462844b9efef60fdd69c854f04d6a6982c74259f4b333e03bf95614c625147d"
+      },
+      "float64/real0/step11/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "3fdd4c19524c08a4cb2c786b52890c52dc3ecb539c96e20ae3bb9897f7b2f57e"
+      },
+      "float64/real0/step12/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "cb2cb306f7f1a7046766f9681d38e503af9dc1f0c8b9564c1c26db595e7e3f55"
+      },
+      "float64/real0/step12/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2f1e4d974982c657f38fa541f975d3c44bbd9770536fd908b78492f4e0390859"
+      },
+      "float64/real0/step12/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "cee5efe888e8064c02d641bb3c12fe5d58f230618862a81039cd19a1c6eb51c5"
+      },
+      "float64/real0/step13/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "7e06b56ba7288b60fe6027477376c58a61bace0298243e00638b9f8d5f57d6cf"
+      },
+      "float64/real0/step13/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "077a0ca4f2b7ae3b7df784d03a310e7056801d116e1265016590de9c4141e3ac"
+      },
+      "float64/real0/step13/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b281c2893b2fe08da26a6c29e2cb7312cfed37d222f63930711c5cd91f7d5975"
+      },
+      "float64/real0/step14/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "7c039fc68629ff214c013850fae35f45de272e33e043cfb2cf9cf81d8149fe89"
+      },
+      "float64/real0/step14/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "712b96cda02b3e75d78ad13ec5780d1f2f4bd223b8d3b502a64fc71a7f1e3182"
+      },
+      "float64/real0/step14/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f7c9d4be1be860bdb3b76d6636ec3e5b97160767d93ede61a9b0857eb44fd54c"
+      },
+      "float64/real0/step15/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "27683256afd36b69ecbc6286ac0d0b3de55176fa115c52f10efb24ef3c2cdcab"
+      },
+      "float64/real0/step15/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "218f6b8566c3de6793c5f8466561b8262ff65c8154b2139c1135008984d74b3f"
+      },
+      "float64/real0/step15/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "905ce315fcb73a15a13cf2719c9c1bd7cdbde487edc016fb786d239e5cb2d910"
+      },
+      "float64/real0/step16/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "1c5883f75f866cd5ac4b9ccead60dec5e24dc968705cf1fc808b5b864de004e8"
+      },
+      "float64/real0/step16/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a57a00de09eb0140e3049a8d85a1017116e54bec2bad4188f18a92fceac056df"
+      },
+      "float64/real0/step16/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2e6c03c5185721e93a8068b74348edc40900c89c1e0efaf429d5d25e8708e555"
+      },
+      "float64/real0/step17/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "859fd3a4ea6423989ba4182ba96d49eb3c93a7d6a40ef3b91e82072378806740"
+      },
+      "float64/real0/step17/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5115152b010838560e5223d29ed5a40042bcc985bf8857e5f91459d51a69bea4"
+      },
+      "float64/real0/step17/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "547d09715661f9d09fc86af96bb1b2137071f32417fef570da5084c3b63d6e6d"
+      },
+      "float64/real0/step18/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b7cbd676fe0ed387ba8cf9b1881f7d86d342f908efb7d3836e3668a0a1cb1e68"
+      },
+      "float64/real0/step18/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7a1491084017331c0d0d87994e4bbc6d5fcc06ad608b1adca45784de157558b4"
+      },
+      "float64/real0/step18/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2109c6d10fefd839413a93360c0c76eb96737af49d6a0026a1fa03a1a4840617"
+      },
+      "float64/real0/step19/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f1bae780d1c11fc45cefe7e1fb4b640c703dda57814a451950b42c3af7f6d3c3"
+      },
+      "float64/real0/step19/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bdeabc78799ceffd4a29737d65de5ac28e923a5042c97ff406a5be33c26c629f"
+      },
+      "float64/real0/step19/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "55af315cf9a30431783b955121a9a69dc485f637878c73064c4dadbd2edfeea5"
+      },
+      "float64/real0/step2/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e171ec7130c8808c3574d0260831b0b09d719c57de93d9f6bea5bd4684b452d9"
+      },
+      "float64/real0/step2/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b02b608f92672a57496bb6c9f3f53bccbcb2a46ae659925026028cee2bb50fe5"
+      },
+      "float64/real0/step2/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "00908ff4d9812fd5f78c19b78e9a7f641b352e50e207d0cda4f35e946efd7770"
+      },
+      "float64/real0/step20/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "edabda092b273e42f9ba0dc63eea4afb0dde4b0be5f3970ee1c0896f04af2b8a"
+      },
+      "float64/real0/step20/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e15c5fb5e9f009f18b59129e625e19b4d4a53c875176c5a3975b023f28030d39"
+      },
+      "float64/real0/step20/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2a0c23944cc8598505bed6803203ea83522e8b58d5929735f6fa29cc82088dc4"
+      },
+      "float64/real0/step21/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "8216359b1b9b2ecd6ce5aa54944251668b3bbdd724d55d8c83e85b8c65c19db2"
+      },
+      "float64/real0/step21/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f73c79592121bc726f980d68cf08a64d9caa991791cca9d4203516247d7f6cdf"
+      },
+      "float64/real0/step21/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2a68f9f6550b2a59f50d75854ec73e5d4d088af1963fefc5d1bb8073d73e9a0c"
+      },
+      "float64/real0/step22/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "fa4bb77c57ce3c953d38373717e3266986f0fee20916a25dce5d458a6d5827cf"
+      },
+      "float64/real0/step22/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b5c7b491429301d8becea14a1a4930432a307f5568e6effbc1daf37310236208"
+      },
+      "float64/real0/step22/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "77174cff1ad94e128043b438110bb4da5d4d2a7299ede653c7cfd46f3c03201b"
+      },
+      "float64/real0/step23/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "96ea9ced2becc053ebe0f10d0aad25539f9c6bd8f6cf36de90d0009cb4b5dac7"
+      },
+      "float64/real0/step23/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "29e2c0cc982b4a91d1af8374416730ee616c1e9947c7a20a314b6f33891e53e3"
+      },
+      "float64/real0/step23/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "0aa01f9536118d2349e4a8187df55360eff02290bd5e6bd25cd885771841b8b4"
+      },
+      "float64/real0/step3/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b4e6934c06173742fa952c9fdbe6b16f4119021c28f5944695f2916909bb6d8d"
+      },
+      "float64/real0/step3/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0d01624a0ad725cda9d5abbfe2c8466c303b0dd8d3eabde46d450d2226abc1c6"
+      },
+      "float64/real0/step3/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "deaf0011128541f983b7b16271052dbfda386359736979a9bd9fdcf7a3e47d4c"
+      },
+      "float64/real0/step4/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "47769e19fd2bcfc47c4baf82e799e21a0fd7287c653e9946b0c6c8878c0eb8d0"
+      },
+      "float64/real0/step4/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "da8c90545ea3c27d9a506fae4e982a3b5575c2333c826955e7452a2fefe6fc47"
+      },
+      "float64/real0/step4/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "40a25bc3134eeb49dab77ed5095e39a0b13a55dd1161897d9a5588ca9d981cf6"
+      },
+      "float64/real0/step5/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "bdd7f59b8e19ddb55c2c217a66e13a70cb14e6bcd54f9e81c826b5aa099a4bb8"
+      },
+      "float64/real0/step5/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "daa059ab3da74d33bb05b5cf8cd71ee4ceb0f79c59065baef6624e174a272a34"
+      },
+      "float64/real0/step5/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b8c326490f3750f42fb6fcf9cebdd0047d51eef41cae4db8904b7c40579a5f25"
+      },
+      "float64/real0/step6/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "6a2e4575757fa04a65ca90d25a409902b392f5fd74d6b4c0fb53b4465257cd8c"
+      },
+      "float64/real0/step6/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3ce169ae2a07f2645cdb2c5fa917d26b5ff41d2234083e113a39b7fa1f4f1e54"
+      },
+      "float64/real0/step6/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "7b8463ff2fbeb7cd6a7dcf39540cba4e9f9381c15c5f4a493fbfc52791aa410a"
+      },
+      "float64/real0/step7/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "9876e7760017e307350a449533b4a2f0c80bc182f27f17ce19170b43c6e56d4e"
+      },
+      "float64/real0/step7/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "db3d8142fd21959623831b66da7499386c2d8819a6aab26c4673c0e11a0db1f4"
+      },
+      "float64/real0/step7/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "df18de7d348c27a9cc986747bde9edd654a8dc5c89ff98514a88eba1713d07d0"
+      },
+      "float64/real0/step8/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "bd59800f9ecd3fd3ca057c48cb7fbb1a18b12f634dc1513f432ec2b3e8204b12"
+      },
+      "float64/real0/step8/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e85c2b56db7da06e28f3351d73cab777a4c00f93986f8155acb469adad0b0848"
+      },
+      "float64/real0/step8/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "be7824fd8b3dbf2d023924d6acf26094ee46664ed25d23c15e65d621914fc077"
+      },
+      "float64/real0/step9/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2911a68e9173614b9e746395fd24cbf20754bc873a0a99f6a12ff6a82c34b1d5"
+      },
+      "float64/real0/step9/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "166b64ca4b167988f0d25e569495be60822e510a96403ba75208628cc981ea02"
+      },
+      "float64/real0/step9/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f7a743affcafcf3f27ece1e72134913e139aca60840509b16180db853d2b595c"
+      },
+      "float64/real1/step0/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "435f496d1cec8b78e14fad25b6ea94d449259b590365d85614a2f300c3f8df89"
+      },
+      "float64/real1/step0/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "74624ae9f62088abba1faa5d411a047f0d7006f3597d31ebb0506a5f5ecf5190"
+      },
+      "float64/real1/step0/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "3f36fb56df71a813994d4936389e041c94cb1550fc5c7f7c9edcc2ef15bfae83"
+      },
+      "float64/real1/step1/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b6aa79905654a84842526a512f6f9aba32dde279f8e4c52922d3ae69dc8c3fdf"
+      },
+      "float64/real1/step1/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d24c5915964ac739c15cbfd27988efc5a5de3f43816aec0b92467e98524a43c8"
+      },
+      "float64/real1/step1/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "9e24a7ed1ee5aeb14a4b8606aa7808da62d30ccd390632395c11fd7a4adeb40a"
+      },
+      "float64/real1/step10/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "77b1687a007711ed9f958acac53b741c8e1758f7b3d633544c09ca9501f83095"
+      },
+      "float64/real1/step10/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ebede091a144bf31fc235fcace76f4f69577123e03f926e4131ee8e590eaa01a"
+      },
+      "float64/real1/step10/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "7bc7a965a894affcd71ab268dfd0019b0922e3efb79e2efc14279a5948d7e158"
+      },
+      "float64/real1/step11/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e72103ce29f5fb25d1e45f72b8f0f3f8ecb86b078032a4dbc0585cdcb6d5264c"
+      },
+      "float64/real1/step11/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2ae0a29a3a27466e3664c64fb7e741c47ecd0f41683450a9b90ce9ba0756f35d"
+      },
+      "float64/real1/step11/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "73534acb8aae5e62a3d63c53c89584cce4f41ff2bd78d7944adda452d9a25c8b"
+      },
+      "float64/real1/step12/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "dc44959ec75eebd42f3ebacff176847867999b7d78dd20f4a5ec1f85f9cf56d9"
+      },
+      "float64/real1/step12/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7a6887e34f56f003ee12a74f2a44ead384a086e0b06cdcdb74e445e635d0684b"
+      },
+      "float64/real1/step12/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "8f6b073e5664c08bb7d647d0f17a2da449162650ffc37f8967102df16268647e"
+      },
+      "float64/real1/step13/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "20a60b5c4a8eb6c3ba74d7e4e0a881602b3053e904f3db3f9b24823764686ece"
+      },
+      "float64/real1/step13/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "41ca15de5752fc44536e72dd40a3afa77a5189a817b7da0c192c52760c55126f"
+      },
+      "float64/real1/step13/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "3eb8aaa0c4f2d6e5222cab36ef965768c40ca2835115f56407c7b392b4da8001"
+      },
+      "float64/real1/step14/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "dedb95cf664548c55cc722ea2379060a6daaeebb227e4584145af43037079f44"
+      },
+      "float64/real1/step14/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9b3a95466290091e1ce87987ac4dada68bb6615b00568e5d559ffa9197e2aa04"
+      },
+      "float64/real1/step14/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "de1171daf94050697dfa680b2c75b5db3ba678f7e980dcaf7ae9468a1f5119c1"
+      },
+      "float64/real1/step15/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "961259446473481270ec00516ee6a7aeaaa37863694c3c220769a7b79d5f546e"
+      },
+      "float64/real1/step15/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "80faf3cdf2a71c191c771733faf1eb6d1c9d590b0e5b17a0ec2becb3b619f85e"
+      },
+      "float64/real1/step15/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2fedce377c027f2473c509521b757f3cc15aa14c52d7028c40bc5818fb10b1cf"
+      },
+      "float64/real1/step16/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "97f68dc0432b89c67e43887376f9239dbc25fa2b9a7225dde808bcaff4551fb9"
+      },
+      "float64/real1/step16/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b9acc6298cb66f8a1bdd335d8ed9c068dea882d38e0bcdc6cc4552747b88af16"
+      },
+      "float64/real1/step16/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "dfeb84bcc3b79c574d1ef5f68b8f095f7cbfcac444609068164a676a3ac2ceac"
+      },
+      "float64/real1/step17/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "4649a660d7151a1262f0f119961ffe5b3acd63c6930991647c615fd9cf0abe39"
+      },
+      "float64/real1/step17/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "126ca5e99b48302fa6a7b2b210823bd7c8fa2508fd6bdeeec5a45ab2a9ba54b4"
+      },
+      "float64/real1/step17/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "ff27fa5951a4112890d52964f2dd901fc91ea84783946dc42e709821cc93ad87"
+      },
+      "float64/real1/step18/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "a3d21d9b0417e38f02d91fb744bd88fb3beb75c91b961cc7656695b1e2ba163d"
+      },
+      "float64/real1/step18/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "bbc872e8a33e57a5e8a28e88a3410aa85e050211d99991677206d91ab195e687"
+      },
+      "float64/real1/step18/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "d7801b0d540b6ae64e05d7a37fdd76d4754ce8ed827161c7d19a08272dec9a05"
+      },
+      "float64/real1/step19/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "52a91e56021a08e2303b82c4ca29f5d461fa9f75fcdaf99992572712f8a68686"
+      },
+      "float64/real1/step19/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "77ec5b96644e38db2a166daabecbef5b0842aa83e168c8ae98e4929aed0a3fdd"
+      },
+      "float64/real1/step19/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "97271ab27dc7fd50bc0a790977efb98f581a98d5aa79596b6faf53affca38573"
+      },
+      "float64/real1/step2/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f4d9c277dedbdeed98591e800a41d2f2ccf71d15f5d5aa895185d8fdc7961ff3"
+      },
+      "float64/real1/step2/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "4c49f3a2c36267b0a7883d83e878e1dcbcdc1b4f351811e9db324fa15c239da1"
+      },
+      "float64/real1/step2/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "31eaa71ba29cfcbf954c626a74b2b913ff74ca182173175cfc1cc434d7aa5407"
+      },
+      "float64/real1/step20/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "0debb2de85a5142a98f0af58d88aea4b9bd76c079a7eaab0b0d4801f72526d1c"
+      },
+      "float64/real1/step20/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "646af4f43ad100e780860a47e90fccd32a103b0ad84679aeafb61826808c23b0"
+      },
+      "float64/real1/step20/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "9ad99b21ec947782b28d88860e13d9e0e779b7ca5b9bb49d6e851926f921152d"
+      },
+      "float64/real1/step21/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "7bd06627ba3aa3dac48d3239daabc392401810f380ebb9cd0d0d78970d91fd76"
+      },
+      "float64/real1/step21/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "20dcb71bbe73b1e4285c835323e4c165a4df7cdc19769c8cfc3749804d80f650"
+      },
+      "float64/real1/step21/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "3d00f9ce7e32a66f33c060505b5153686e1477c7d91ed6b7127e59a2ee2ffae5"
+      },
+      "float64/real1/step22/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "95d94d679813de5129ba1a66466d0593a169f08a172ab413d09571beff664ec4"
+      },
+      "float64/real1/step22/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d7c286fddeb123392f98c6c03ccb1d44a9af7b4da41f5c37f376dfff24caa106"
+      },
+      "float64/real1/step22/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "91398b2e39817e40120cbb03f50c5c59624734450eefaaf6a00eac2db226c2dd"
+      },
+      "float64/real1/step23/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "3c9a583167f8b056a0dee4fa99f8e759ea363ac07e091b60c798b3647b8d0d44"
+      },
+      "float64/real1/step23/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d900fec65f3cfb38f3e961fa98b931fe0ce4f8b13700383435442a70c845029f"
+      },
+      "float64/real1/step23/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "428fe74fcac15c4512c37e71a6708615f9520e9134b152d03e8a07d6aefdc241"
+      },
+      "float64/real1/step3/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "1791ce546736fa8066d3bf112e0d765f377c87383801d0cb0bac75aacd39a4ee"
+      },
+      "float64/real1/step3/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "704ba7e206ba6181a012fda69886f2c580af74ec490af17ed19ba00ee617bea4"
+      },
+      "float64/real1/step3/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "86b7936e1a5ac28ebee706f2cd718f48161b3cba1a4ccbdd150ccd417f7e639e"
+      },
+      "float64/real1/step4/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2d498bea1b2c02cc958613f7a6168526b8957ce44fc7d60a1e7d8b72be00fe3a"
+      },
+      "float64/real1/step4/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "63bb62e68393a34c9bbeed38e723a12f7bd623506b171ca1b8272321d18787b1"
+      },
+      "float64/real1/step4/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f3d1e391af4862df9adfe87606d3a4cdcbdbc5eb17a685034171445910062709"
+      },
+      "float64/real1/step5/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e6cd5cabcd14ab84eb7b1b38750ba332c60cb764176e56c58c0fc44af39c1b13"
+      },
+      "float64/real1/step5/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "aa96fd1b7c66969a54b82d5acfdccd68e28b40cefaae6b1a18512f02948c00b7"
+      },
+      "float64/real1/step5/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e1efb84667339c034049f93e0cc0f18414b07939056ee9a6061c3b3bb6aad4dd"
+      },
+      "float64/real1/step6/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "bc64c89080661ddb70f695d504d5fe42ae9d7832ee2cba7d4e6cc4029470c5b3"
+      },
+      "float64/real1/step6/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "28a1908c823f09713292a3f1587e68a5feeac9e77d3bd867daa1d9012a11dacc"
+      },
+      "float64/real1/step6/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "3eac863dbc115b499f5e9ce3a4261bcc577dc33755a0da7687515790f64d6400"
+      },
+      "float64/real1/step7/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f32d50506663dfb9de376e567747cdcb253d85d571ce338e8ad1d9dfa8c3692a"
+      },
+      "float64/real1/step7/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "75d05541b973d4ca7cb49c7bdcff516f7b44ae9c0b66540df00139568976c196"
+      },
+      "float64/real1/step7/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "73de1b363072a3425dc5c7ebdbf3e49eeac09acc1c8162c99925d3a7ec802d59"
+      },
+      "float64/real1/step8/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "50b7fc107a3c1ede39aafb5b34717deacaa499a05ae581b7d3356e9a1712c9ef"
+      },
+      "float64/real1/step8/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "398ec8cfde1d937298eb2815c21c9eb41b8f2d9a154a910412e58572fc68c6d1"
+      },
+      "float64/real1/step8/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "9ff3b22512d5c09c3b473d050737406a9968c92070b52d8ad103243a6c3e9521"
+      },
+      "float64/real1/step9/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "bc4546e45cb8440d037a7ffeefc639f7885ae33b5cdf4473bc123972e679586b"
+      },
+      "float64/real1/step9/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "85570b59e0fb34a163ab9a1afb66dc08e64e33c33ce19171f2bdafb8d060c03d"
+      },
+      "float64/real1/step9/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "0bd2657f5351b38860b940514e30960ce0940a005244aff374d7d08b5af81878"
+      },
+      "float64/synthetic3301/step0/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "56cdab870e9a439fbf16043f179cad33b80e99637a2367304d57b435d8a365e1"
+      },
+      "float64/synthetic3301/step0/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "63e62b428e7b77547209e1477f4e40a5b296550bc3e52138b2ea9f5fea80fede"
+      },
+      "float64/synthetic3301/step0/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "9f04722f759920f3a504d069817ba4f210acae55ab8c7aad46e9166bcc626e32"
+      },
+      "float64/synthetic3301/step1/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "11176d16ac51862638b964f15f66d69852994b1a5047479878ee3a5442a4baac"
+      },
+      "float64/synthetic3301/step1/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "cb28061c8d048aa4a37ff2a82f76e455bd132c0510b3fdfa9b3d980d28ce4c5c"
+      },
+      "float64/synthetic3301/step1/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2f2c018f42ea8a6eb6cdac0a3378366cb31f3d75ccd39d1ea709709ca9bd0368"
+      },
+      "float64/synthetic3301/step10/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e50459476f7ebdf09aacc2f9910b60fc958a25db3b617844dc9e4821a4a00697"
+      },
+      "float64/synthetic3301/step10/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "05a8ef7ff5a4c74b4a22d224785de80717d203372adcd1e6647714f9345a6b48"
+      },
+      "float64/synthetic3301/step10/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "963aa27fde45a0ac7b4b5fd9cc59a91892813521913252e601d47c172bbcd9d0"
+      },
+      "float64/synthetic3301/step11/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "83c3abb1c427af527db192a4ad7b67b9fb5c55851e2a022fca3bff1dfa6a8afb"
+      },
+      "float64/synthetic3301/step11/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b10c487e9e4e0d748947e49a53682c5964a46222ba8a85035a599f5e8c95d67a"
+      },
+      "float64/synthetic3301/step11/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "27bf55ad61435cd81034273a1a6cb6f0c94fd66c28697bca44d25d8a4591f01b"
+      },
+      "float64/synthetic3301/step12/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "4fc9582281b9128deb2b5a9690b1de637a0b97aac29ab181d86be520e8deca52"
+      },
+      "float64/synthetic3301/step12/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1680e41a07299cd28c7263699a27c0b59ffe3dd6f5185359d238abb06e2d5b1b"
+      },
+      "float64/synthetic3301/step12/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "0e84915ff63cafa7eec9742a4d6254e641bea4cc040fd9bd0f5d378396ab0aa2"
+      },
+      "float64/synthetic3301/step13/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b5a20ee1923a846f6d9e7462de3daa2e933e07ed3cd942a258f322a5d7eedfd8"
+      },
+      "float64/synthetic3301/step13/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7d3474c310a4f8ef176a42dc59eadfc9c9c5ac52f06284bf1ef1d1a6022dda2c"
+      },
+      "float64/synthetic3301/step13/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "d1b6ef9fbc65e930b87f56a9806a8a06e880063d61f9ff11f3ac01a1e9285bba"
+      },
+      "float64/synthetic3301/step14/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "6750c611bfbedd015072cf2ab12baa5c8b8134a767c78740889030a618901db9"
+      },
+      "float64/synthetic3301/step14/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "990f5118829229e990eb77db4be2a606c44a96d89e441a49cfc4f0cb591f1e98"
+      },
+      "float64/synthetic3301/step14/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "74c864efcaf292477a6eccfc684023dc18dd096034338769bb48a50e697ea09d"
+      },
+      "float64/synthetic3301/step15/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e3a2205b10f6818d3b8f3b3d9aeb775549616c1cb1626a398e3906aa8c63608a"
+      },
+      "float64/synthetic3301/step15/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f42d1f6e6646502dd6738313c6d6bad020978b90480529cb589ec90e12ac9274"
+      },
+      "float64/synthetic3301/step15/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "8597c0dee56054a374d90796d7b2c8cd81cf3671f5bb79fb14d54672bcd739d7"
+      },
+      "float64/synthetic3301/step16/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "d1db9ba897e19ef1e3d292730804804b6b1a4eba46d237ea0b6ca171f94f94b5"
+      },
+      "float64/synthetic3301/step16/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "580688033763342f1aa6885bb991d28df9e41d8d99d4d3d8d2695369088295f0"
+      },
+      "float64/synthetic3301/step16/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "1532368977d73fb7c56b5f4068547545a7f8d373380fa844d0775c176b0673af"
+      },
+      "float64/synthetic3301/step17/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "87c7511e0c406f2bc4c78d92d90a93dc800023cc275cb922a25925766633127f"
+      },
+      "float64/synthetic3301/step17/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b082f685c303f6ba0e93c7380ccab0840b8849e454c804b1d61c67a95bc49650"
+      },
+      "float64/synthetic3301/step17/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f70354609a914ce2499a50b560f86d8ecbab56a1168fd586e16dbff1a0ae6526"
+      },
+      "float64/synthetic3301/step18/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "d8edd7fa1cb5972e5c16096a83e6cec0539f5f383fbbdf1bee81a30fdf8f2c2b"
+      },
+      "float64/synthetic3301/step18/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "fe10ef93e0a500d00cb41c5a309e3469f8f0b2ca4a03fd2749552223b180856a"
+      },
+      "float64/synthetic3301/step18/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "affb4b58d502db83c355b0260d43e3f0bf11aa3ae815fb9d06d5a3ce42a4779e"
+      },
+      "float64/synthetic3301/step19/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "8244722676367416e91d65d6652711f8fd2dc224fcbb631fa70c20fbe9cd3314"
+      },
+      "float64/synthetic3301/step19/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2efb6a198404f16d39a9283d9eeb832cea69e30a50a44590a87741202bea4647"
+      },
+      "float64/synthetic3301/step19/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "8ef88505f1570b1f28544015824b09bab5940f2d29c5e00d582ef6dd9253a9dd"
+      },
+      "float64/synthetic3301/step2/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "52e391a903684237a6afb19978aa929dca23732f614f4b0ebd7f429f68ef1afa"
+      },
+      "float64/synthetic3301/step2/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "72da191eab1fd02078f88ea28ba4d45918c4cc7cc16825b9f0bdb969d2e68c6f"
+      },
+      "float64/synthetic3301/step2/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "1a6758b7cf93e9e23ec43ac423134fee4865f7a93ab3db094799b8ae7c12cd73"
+      },
+      "float64/synthetic3301/step20/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "5155ec870cc6d4a2afab37731de58a3cf9fb4fde522a3b72ba8be2b1dcdbf5a3"
+      },
+      "float64/synthetic3301/step20/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1fc88e0a7d4cca0483e576b653326c9b361e19a93d3b3c4ef6087eccc3d7a141"
+      },
+      "float64/synthetic3301/step20/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "ecf4135eb7082ae31c8a1312533e8b80c4829790b0a32f33b01deda388e60e38"
+      },
+      "float64/synthetic3301/step21/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "859a74722ca2bb5fafeff5224a3a9ad21de1e97401d20b9001511136dd1c0b17"
+      },
+      "float64/synthetic3301/step21/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d0731db82c3166ead630f725e5bb0f90c489b8acdabedd1279f06cf41b660ab4"
+      },
+      "float64/synthetic3301/step21/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "5359f3ec9be9dffcb98a36e8f00e43e633909cf8d4115be55d43251bd76f1f01"
+      },
+      "float64/synthetic3301/step22/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "48be83cd7d111b61299b8748e6273ba4758f91a5e71fe4ceb74a2bfb7d316bb3"
+      },
+      "float64/synthetic3301/step22/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "73aef8158352084ffdf6f8a667a7b0490badc5ef13268b4c428aedc1f5257198"
+      },
+      "float64/synthetic3301/step22/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b99590ef025a39f952e5f74bf80eae42de3de5f919ce8f325b59131b15682895"
+      },
+      "float64/synthetic3301/step23/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "a88b9f4090faba42c125ec9bb1be4b63c56eac17bcc37ac381d765c6e1361e25"
+      },
+      "float64/synthetic3301/step23/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "dbc3574d78921f8ff58176d4bc27be61f4ae689dfb5ea2aa8d334c3670c8efd8"
+      },
+      "float64/synthetic3301/step23/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "c5d9814c21d1d7a5caa34d380eb60b1964133d26bcdb9acb73a2b5f06b7d507b"
+      },
+      "float64/synthetic3301/step3/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f8efa3a18fecc05fb9a36c2461efd814c2c9b7287e16fac80845b2498a445ac9"
+      },
+      "float64/synthetic3301/step3/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e745b0ef6f60dd6e3a1feda3024d73f3c64ba9acef3f31c52158bb95f083c727"
+      },
+      "float64/synthetic3301/step3/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e65db46fde0bd9d361948d315a62ed10d4a74b2da01c2b1de52530ccc7d76c9d"
+      },
+      "float64/synthetic3301/step4/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "4b2c708cfce59e38c9ffbcb9534109020740a3442bf378489b19070865e8444e"
+      },
+      "float64/synthetic3301/step4/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "25dae004072202f8f170a47d3cbeb5b92206c4d39e5be3e24aa5a358d018a4a2"
+      },
+      "float64/synthetic3301/step4/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "da5ba7b08fbafcf60ee4a1ac36d4111941035b9fe118e1fb09651da98ed351d3"
+      },
+      "float64/synthetic3301/step5/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "1132f976ff7d8c3b3e95de56812f8c472ee2c6ba5b057254e37f994b9ecba691"
+      },
+      "float64/synthetic3301/step5/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0c67cdd9a347bf71f0427e9cfd65aaee7d8358025f30fcd5a68a0654b55856bc"
+      },
+      "float64/synthetic3301/step5/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "ecb4596b0824c2d7530bf99be6ee0cad9b05e1587b9a82323a2d3c9e161737fc"
+      },
+      "float64/synthetic3301/step6/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "6d64b6c06803e3ed5bce1f48ad762b3b6ab861d2c9a2e2d5780fbd119013adca"
+      },
+      "float64/synthetic3301/step6/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7c480dd52759575d97c2909bf89c123073ef3aed11c88e516f0b3661b8ada09d"
+      },
+      "float64/synthetic3301/step6/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e3b7f81b5677942010779a545dd31015331d255984f0eefa56b262d66f3f034e"
+      },
+      "float64/synthetic3301/step7/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "079081c57dbde987c5f5aa8a121c8f0be395aafc73ded3a61e8a8aa0bd694af0"
+      },
+      "float64/synthetic3301/step7/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "364fe3fbc11ad090a3c0c99253501b1aa5662f3f937fc79075246887b5432fb4"
+      },
+      "float64/synthetic3301/step7/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "68a7cd4a58230e1d4e59c7f982a976c94e0902b3756d7e9935d11ba7630879f2"
+      },
+      "float64/synthetic3301/step8/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "1ca3d71924dd9e249974f0af332b456f5f1206bca6663d03c1c05d8072eac885"
+      },
+      "float64/synthetic3301/step8/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6f7a56e0017e530251c61b3069ba15a09c82fb90a525cbf2faf2cc0a8c5bc4d0"
+      },
+      "float64/synthetic3301/step8/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "472570bc6d20987849c4ae589f447c91cf98637b1475a83c5da19342ae1328bb"
+      },
+      "float64/synthetic3301/step9/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "a03af27a60409cc7b959f91ed2460c2d531bee001bfe2e6c631f8baf0a4d6f70"
+      },
+      "float64/synthetic3301/step9/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1f15c8655a5fb2a9de7cda754bfaefde260e59a1e9a2abe0ea31318dab10d8fa"
+      },
+      "float64/synthetic3301/step9/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "62ac0c7b611bccb265b4b33b683fb45956188bd0b37f68cb2014250470a146da"
+      },
+      "float64/synthetic3302/step0/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "9e20b71bd4f90993cf076911b1d57715be7cebeb5ae32dc6ad373bd2d0987d19"
+      },
+      "float64/synthetic3302/step0/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "5ebe0ca648590ca0c0de2f347e87705e3348b00057f85deb5d6cfbb18dc31c13"
+      },
+      "float64/synthetic3302/step0/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "7acae29b1d07a1ab745e63abd52e21e36813999ce07b5befcefab54c29dbdac2"
+      },
+      "float64/synthetic3302/step1/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e6ed435c4cad2a022e97fb3fca98261e7e4c6bac1b18c9ef2dba6cf21d13fe94"
+      },
+      "float64/synthetic3302/step1/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6a3d901cfadce96b906c9c02ce5b849be35c02b1d4034901e27537a2799e1235"
+      },
+      "float64/synthetic3302/step1/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "9b851f2d5e05ae57c95a9cdb7343b68afb2c74278188837f871696c3dd956633"
+      },
+      "float64/synthetic3302/step10/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "88916224384ea7c302eaf4bbca1df0c59e2876895a3aad1f04dd9b11c01ed12a"
+      },
+      "float64/synthetic3302/step10/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "3d1fac2e44a250c9ef7f9cd8042a3fb2afe5c21f0bee5c500473b9e7f3ac66f0"
+      },
+      "float64/synthetic3302/step10/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "0f8a77c2fae2884c3dffddf936f17cb012da970ea2dcdbad70f92907b1a0d0d1"
+      },
+      "float64/synthetic3302/step11/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "d6525b07d5f05e8a47c48adf14d30358b1d88ad7bb0c6a376973065445bc0aec"
+      },
+      "float64/synthetic3302/step11/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "53dfe71f85b329e1bcc2d106ffd68f265dc3f7e74757358b23479c1d7204fc7a"
+      },
+      "float64/synthetic3302/step11/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "33e4bb2d84974263e0295a15d3b926670897c3d3e41c35ef69b325870f7db0a6"
+      },
+      "float64/synthetic3302/step12/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f95fc7d805e0cdfa7cdecba04c59e5d331b27f4e0de208aca9eb3b87e89c42ac"
+      },
+      "float64/synthetic3302/step12/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "a5333006080fd0162213d9dc09e88336c37601d83f30a39737c075ade8fd772d"
+      },
+      "float64/synthetic3302/step12/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "201f3a101d7bdfcff17ca2d23e8e0da5d42222b37e05d4e9b41589abff35052f"
+      },
+      "float64/synthetic3302/step13/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b7eac417b586caa2b2d6141dd4d3673f5b83478ac7641853db98b559bf71a932"
+      },
+      "float64/synthetic3302/step13/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "4a9ea9979131019819e3a86604480dfef50be2bd5806c7305cc48d90aa7d8b0e"
+      },
+      "float64/synthetic3302/step13/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "bb305ea56f3cbdf36612158b9fdcf7b56d300b607af8cba45ca357955b0d9985"
+      },
+      "float64/synthetic3302/step14/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "635587cabf3d779bcc5ae197fc03518d068d20bf2cab337d0299a2460410cfba"
+      },
+      "float64/synthetic3302/step14/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ddd7d2f12e68b69889459340e0a04d8fc1992facf42df57d17b6b57e3ccbd958"
+      },
+      "float64/synthetic3302/step14/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "77c46e424f6f24050bd8773009b631c1b8d18281d5f4cc47ec91639b2175acc7"
+      },
+      "float64/synthetic3302/step15/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "71b73ca9970322de4def3e59d75ab24dfa650b759814b4cadf31f269acdea46f"
+      },
+      "float64/synthetic3302/step15/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "19521726558aa42dd920d590f7cb258efdb589d2d30ee2d142faba389c93818d"
+      },
+      "float64/synthetic3302/step15/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "8207361e4548a765dc79011e5d061cb116966f3c17bdee0c1f22b50454137484"
+      },
+      "float64/synthetic3302/step16/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "ab0415f65b804bcaffc8ab65f4f6b5eb728f60967f4c610c0fdfbfb22def47f1"
+      },
+      "float64/synthetic3302/step16/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c416118d40440139da5744d63937bf40b9433ba4860f826ed5bfb1aec533c4a2"
+      },
+      "float64/synthetic3302/step16/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "c8f0fac36907571e4ec8d9a856b932e40d694304278be621414f901c4fe5d113"
+      },
+      "float64/synthetic3302/step17/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "3e20c198dd539f3067f8527980b2891a5bbf3d27a0a05107b35f374f47654f58"
+      },
+      "float64/synthetic3302/step17/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "4de59f27df24fa773a695c9b7e18ea4425be8a51fc517f86ad4cf5acaf50999d"
+      },
+      "float64/synthetic3302/step17/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e1a6e1d8f674ff21ee9c555641e7e0947fe307a8fe11fc1147955b56cf1f24a1"
+      },
+      "float64/synthetic3302/step18/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "949b257f4af991c137531af9693d5af0ea11aae08a892dbe5e996e4d2e1ba893"
+      },
+      "float64/synthetic3302/step18/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f86c50ed2616e36bdd7015761629ebd2a62d2da6493951032e384edb86b8f41a"
+      },
+      "float64/synthetic3302/step18/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2eae1ac67ac1b900d9bc23c0db8dec2db29851b7248bdeef04c48508086e51ba"
+      },
+      "float64/synthetic3302/step19/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "02cba6a39dc9485dcf3417b8cc3722dc36c30032f5f6adab26ac1a4030b726ac"
+      },
+      "float64/synthetic3302/step19/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2eb876f66b01700602eb7a999592d34727d4a7e3a772354daab1ef53b9ea821f"
+      },
+      "float64/synthetic3302/step19/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2e5a64a19bd45775042c60ef350e09b4b92b8623396828ee02008675fe2aad44"
+      },
+      "float64/synthetic3302/step2/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "cfdb10ede31a2bcea2579bbb9dde496dea86af593cc327a01f97add10f87bafe"
+      },
+      "float64/synthetic3302/step2/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "514dfe1a55def0fcb7089e3cef66c71cc9123b4485a57466c904fe2b0b9348c2"
+      },
+      "float64/synthetic3302/step2/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "3d60d85bdf6ed66447bc1949de1e5e8e7021c280acb1c63aafbb9b73d7dde8dd"
+      },
+      "float64/synthetic3302/step20/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "e61d3e5dffe33e684856a674a80ac9322f3ede00b23206381df44038f20b89da"
+      },
+      "float64/synthetic3302/step20/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b538c45818350d3886cc8dddc2db8bc918082e0d24217ed1365b28a9397efec5"
+      },
+      "float64/synthetic3302/step20/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "d20679498152959846688e38f4e347b244c6fdc75b1d54694da00a41f00a7cbc"
+      },
+      "float64/synthetic3302/step21/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "78a7d94fe574a3588d748ed436a9869e5533a6e2c4b0fe6b98ace78053ed13d7"
+      },
+      "float64/synthetic3302/step21/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "18cdf5bd6da263e2eacb224c39c6ede8bb3dd3106698653f07d69adfbbddc391"
+      },
+      "float64/synthetic3302/step21/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "a1d9c456343519b51dabba460ce3bc217dbc1a22cff148fcd4f03c7c49b6c980"
+      },
+      "float64/synthetic3302/step22/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "a2667900d04ba137bcace646729be4c9dcda19190c0abaab515e0c7b2899276d"
+      },
+      "float64/synthetic3302/step22/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6e16b380c04018bfcc457d9d89f1739ec8fca8e94d106a0fc582cf9a00621825"
+      },
+      "float64/synthetic3302/step22/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "8e196f2a0e5e8cc305a527f08c37e504bdf0d19843445bca073879738a850648"
+      },
+      "float64/synthetic3302/step23/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "ca6900f26ba8e9bc658740e95bfdf1495f62911e0085e34bd21fbcbfba52bde2"
+      },
+      "float64/synthetic3302/step23/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6868cb5b13e4c8e62dba66eb1b84d8f22817173e6211b92de453362604a452aa"
+      },
+      "float64/synthetic3302/step23/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "406deb1e5d23f1ed512451ab4e2af6d9f63b56b2af10355cec3b2f5e29716694"
+      },
+      "float64/synthetic3302/step3/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "5c0657b83eb4a589bc3284e78dada048708d45b89f5ded1dd7fbf677176dcf78"
+      },
+      "float64/synthetic3302/step3/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "221ed143a14f0655828b8bf06c03a46843a4447c8d24d89dbd07037468332edb"
+      },
+      "float64/synthetic3302/step3/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "f07d5e4ab9f643a1fbacefad3c0adc295edad35b38a1e55a6f7c8d4937e55f7c"
+      },
+      "float64/synthetic3302/step4/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "2046169be9d23c8fcf3c8ac50863d950beb39658a78cbd3794e19fe00a227f5d"
+      },
+      "float64/synthetic3302/step4/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "24996c7bba1983349ab28303b86f3f0300ee84cb42e9dfc775e3a59803d9051b"
+      },
+      "float64/synthetic3302/step4/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "1e27230ebbffb8fb11851608b8770ffca3cab16927d8936a2390f35f0ae03838"
+      },
+      "float64/synthetic3302/step5/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "eb7fb45dca3979984f5c841737c7005a73f4dcc90111606c15e3357295eee827"
+      },
+      "float64/synthetic3302/step5/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "239bb061f25654b1979e7c2e296390c29d5bd3b1d1227bb3369d764c4a203571"
+      },
+      "float64/synthetic3302/step5/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "bd939c1ed282cb57edf65692d8b68f763433ec3451f077b3ebeec42e1d1e1323"
+      },
+      "float64/synthetic3302/step6/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "9819e35e2c22feb5447c3315e7b0cc7e4e7be7c8dd6d09fd75a7c637726eb3ee"
+      },
+      "float64/synthetic3302/step6/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "87adceee950c40edbbf09920196876e2cd9f1443e133ae94835330ef1ee9947d"
+      },
+      "float64/synthetic3302/step6/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "11eedc317434ab4b57e18ed6940d73924f9bd423013c54d12074fd58c46a21a7"
+      },
+      "float64/synthetic3302/step7/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "7ba1f51114534a2dbdc6ff7aa1a3dbd18240c093917ad1e2516d6bc5226ef844"
+      },
+      "float64/synthetic3302/step7/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d99908f938b1d0a42e38a2fbf04fd0997c08f19393831056fbefe89bbb3805ef"
+      },
+      "float64/synthetic3302/step7/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b2cb4df868149a3abdb1a202f0b2cf5e44ca668dbdaaab26acb64882332a6948"
+      },
+      "float64/synthetic3302/step8/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "bec5791c2fb40d274b69f6f7c9aa9bdd8328d5d1f0d78debace5539627e60587"
+      },
+      "float64/synthetic3302/step8/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "868c1c173c5ecc58c72e110c600f7dde2f1187078f842e27b062bdb6d7623268"
+      },
+      "float64/synthetic3302/step8/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "d86048b08b434a77c5e42a11923a6aa28fe68812bfc272c0bcd560f098c1e6fc"
+      },
+      "float64/synthetic3302/step9/combined": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "05dc0bf4237d78ef7cb61279cff6b1b5d978528cfd05e7a59656e722e5c8af1d"
+      },
+      "float64/synthetic3302/step9/quantized": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ad3e2e05420b2b0dc59f7bce8080f8b5bf11942a682ef1639d1c5c612c2576e8"
+      },
+      "float64/synthetic3302/step9/raw": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "404c6673c0d4cdd2ab82e3a7270176bccd36ce45a3d33dc6da4f98b08de1c65d"
+      },
+      "free/real0/frame0": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6ad3d072c3cb2d655b17973c959d70180f157773523736c8bd87e01d6b9cf46f"
+      },
+      "free/real0/frame1": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "43a2cf5d7b8dde9be58618ea79911135bc99785b65b95eee3e265b48b8f2f30f"
+      },
+      "free/real0/frame2": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e85c2b56db7da06e28f3351d73cab777a4c00f93986f8155acb469adad0b0848"
+      },
+      "free/real0/frame3": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2f9ae19739d8855b99e798ea68de2f1385a7e9eeba594ab48a047788618109a2"
+      },
+      "free/real0/frame4": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "712b96cda02b3e75d78ad13ec5780d1f2f4bd223b8d3b502a64fc71a7f1e3182"
+      },
+      "free/real0/frame5": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "962c5466bf8ac4f3b8ad9a497bbb18301659aaa45831a69a239a122b32394d69"
+      },
+      "free/real0/frame6": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e15c5fb5e9f009f18b59129e625e19b4d4a53c875176c5a3975b023f28030d39"
+      },
+      "free/real0/frame7": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "29e2c0cc982b4a91d1af8374416730ee616c1e9947c7a20a314b6f33891e53e3"
+      },
+      "free/real1/frame0": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f0ea0a1b4d549bbe46f45747a12842ddb47e07be6f41c796e1b75e3102d52d48"
+      },
+      "free/real1/frame1": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "eb49ec18d4c5995de6e96868e936b8be0f2d6e142c632133fd594af4d03acfc7"
+      },
+      "free/real1/frame2": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f53c38cc41ef561097a9bff2e7b88386c28aee053f0ea9010e58a1e9a4646748"
+      },
+      "free/real1/frame3": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6dd30d6f20e80af1cc98454f7bec370467c6813207cb1a4fb9cced20bdee0792"
+      },
+      "free/real1/frame4": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9ef56c9fb9269cc4263b72412da1848863b21950240981a1924fe6d2cb1b26e1"
+      },
+      "free/real1/frame5": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e0662fd007c5afa3dbce9050f623e3c5fb4dc3765de1b3a9b97ab4b79f7633b0"
+      },
+      "free/real1/frame6": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9369705f8f8a413b7ad311353e4b2fe43d699170d5cfb16da59219365a2a675f"
+      },
+      "free/real1/frame7": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1ad42535df11559c3587cecee4727f7fa6424e6cdd5def3127e40489fa128bc9"
+      },
+      "free/synthetic3301/frame0": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "6a97c98dedae55e29b1fce409ffe00332927b1769a493a0cdb9d8b7b5b3adc29"
+      },
+      "free/synthetic3301/frame1": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b284a93c31f7c791c120276d38290fd0c5d25450d1d3d28bbf0178326f3c4946"
+      },
+      "free/synthetic3301/frame2": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1b293151689f981ba3fa9bd4e5bfd2a0bf2a9c2a1786d12d873ff4c064aa85a0"
+      },
+      "free/synthetic3301/frame3": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b1b773ff69e46a2a5421e00ec2551c7fcb60b6e78ca00733442a8aa3c0b5cef1"
+      },
+      "free/synthetic3301/frame4": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b51727cdc1549e783d3d254e5efd9e70d4a2d548bb7127db4ff017058ed85f2a"
+      },
+      "free/synthetic3301/frame5": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "e0879b6e901927fdaa1340e6ea9045c6564815df4115fe4ba030802f0a43d110"
+      },
+      "free/synthetic3301/frame6": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "1e24437f477ab5c5aab3f697aaaaecdd17448d2cad7811ca7a65d60abe34c3db"
+      },
+      "free/synthetic3301/frame7": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "ddf8fb434f1c63bae26674fb3a5932ba4300c8ddbefd137906e6cd3237835772"
+      },
+      "free/synthetic3302/frame0": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "4ac1567406e5ba81d1552392ebe1f3f4626c4d0bb1bb28d9d9aa1568fbd11659"
+      },
+      "free/synthetic3302/frame1": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "18f4b870a71775ce2279f1274d6b35b0133cd488f51fc25a27cdac6e93789c5e"
+      },
+      "free/synthetic3302/frame2": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "2d8329b2e3c5dd7511e3f43627a23296f6587b726c4d7ceeb9c226670ae9a508"
+      },
+      "free/synthetic3302/frame3": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "d0316cff53764bba345dba66f0b468752496b4211417baa7d90459b6b0b81cd1"
+      },
+      "free/synthetic3302/frame4": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "7994ee92d151081afddbebc6ea6f1fb8497ebca1e9bda901dd7c5d76e2a89d4e"
+      },
+      "free/synthetic3302/frame5": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "c71337707e138758b0bdacc54989f1f692f33ecbb58fe48c9302138884cacd49"
+      },
+      "free/synthetic3302/frame6": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "9415b2757b6a2b18ce012fddaec76dd0e686cdba15b7fc25c0fd598c323d6ab8"
+      },
+      "free/synthetic3302/frame7": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "f6f3aad8d427112b857dc25afb2a087d7cee91d3e2ccce002714adbb87ae3aee"
+      }
+    }
+  }
+}

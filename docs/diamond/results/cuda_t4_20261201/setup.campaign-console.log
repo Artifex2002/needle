@@ -1,0 +1,68 @@
+Running gpu...
+gpu: PASS (gpu.log)
+Running toolkit...
+toolkit: PASS (toolkit.log)
+Running own_environment...
+own_environment: PASS (own_environment.log)
+Running reference_environment...
+reference_environment: PASS (reference_environment.log)
+Running compiler...
+compiler: PASS (compiler.log)
+Running cmake...
+cmake: PASS (cmake.log)
+Running configure...
+configure: PASS (configure.log)
+Running build...
+build: PASS (build.log)
+Running probe...
+probe: PASS (probe.log)
+Running primitives...
+primitives: FAIL (primitives.log)
+        disabled until Needle exposes and validates its own synchronization API.
+        """
+        if str(device) not in ('cpu', 'cpu()', 'needle.cpu()', 'cpu_numpy()'):
+>           raise NotImplementedError('benchmark requires tested native synchronization; CPU timing only for now')
+E           NotImplementedError: benchmark requires tested native synchronization; CPU timing only for now
+
+needle_implementation/python/needle/harness/bench.py:114: NotImplementedError
+-- generated xml file: /content/needle-step3-2nll7fx5/results/primitives.xml ---
+=========================== short test summary info ============================
+SKIPPED [1] needle_implementation/tests/diamond/test_image_ops.py:109: NDArray supports float32 only
+SKIPPED [2] needle_implementation/tests/diamond/test_image_ops.py:115: float64 finite differences use NumPy backend
+SKIPPED [2] needle_implementation/tests/diamond/test_normalization.py:124: float64 finite differences use the NumPy backend
+SKIPPED [2] needle_implementation/tests/diamond/test_trig_concat.py:138: float64 finite differences require NumPy backend
+FAILED needle_implementation/tests/diamond/test_rollout_runtime.py::test_benchmark_counts_real_denoiser_work_and_streams_first_frame[cuda()]
+1 failed, 153 passed, 7 skipped in 9.71s
+Running state_ownership...
+state_ownership: PASS (state_ownership.log)
+Running collect...
+collect: PASS (collect.log)
+Running oracle...
+oracle: PASS (oracle.log)
+Running numerics...
+numerics: PASS (numerics.log)
+Running runtime_parity...
+runtime_parity: PASS (runtime_parity.log)
+Running lifecycle...
+lifecycle: PASS (lifecycle.log)
+{
+  "passed": false,
+  "missing_required_steps": [],
+  "cuda_tests_executed": true,
+  "junit": {
+    "primitives": {
+      "tests": 161,
+      "failed": 1,
+      "skipped": 7,
+      "executed_cuda_parameter_cases": 75,
+      "executed_cuda_kernel_cases": 12
+    },
+    "state_ownership": {
+      "tests": 15,
+      "failed": 0,
+      "skipped": 0,
+      "executed_cuda_parameter_cases": 2,
+      "executed_cuda_kernel_cases": 0
+    }
+  }
+}

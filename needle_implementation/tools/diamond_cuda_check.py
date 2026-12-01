@@ -97,7 +97,7 @@ def main():
             ready = run('probe',[sys.executable,'-c',PROBE])
         if ready:
             run('primitives',[sys.executable,'-m','pytest','needle_implementation/tests/cuda',
-                'needle_implementation/tests/diamond','-q','-ra','-p','no:cacheprovider',f'--junitxml={out/"primitives.xml"}'],test=True)
+                'needle_implementation/tests/diamond','-m','not cpu_benchmark','-q','-ra','-p','no:cacheprovider',f'--junitxml={out/"primitives.xml"}'],test=True)
             run('state_ownership',[sys.executable,'-m','pytest','needle_implementation/tests/runtime/test_hardening.py',
                 '-q','-ra','-p','no:cacheprovider',f'--junitxml={out/"state.xml"}'],test=True)
             collected = run('collect',[sys.executable,IMPL/'tools/diamond_acceptance.py','collect','--device','cuda','--out',out/'trace'])
@@ -137,6 +137,7 @@ def main():
         platform=platform.platform(),python=sys.version,reference_python=str(args.reference_python),
         reference_device='CPU float32/float64 replay on identical CUDA-generated inputs',
         benchmark_performed=False,native_memory_measurement_performed=False,
+        excluded_test_markers=['cpu_benchmark'],
         files_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths) if p.is_file()},
         limitations=['strict pixel/free-rollout equality is separately reported, not implied by tolerance acceptance',
                      'native device memory accounting, GPU timing and performance matrix are steps 4/5',

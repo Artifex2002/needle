@@ -5,8 +5,9 @@
 Steps 1 and 2 now pass their pinned CPU gates: [runtime hardening](runtime_hardening.md)
 and [expanded numerical acceptance](cpu_acceptance.md). The latter uses an explicit
 precision-aware local mapping policy; strict free-rollout equality still fails
-and is retained in reports/plots. CUDA, native memory/timing and performance
-coverage remain next.
+and is retained in reports/plots. [User-run T4 functional correctness now passes
+review](cuda_t4_review.md); the original aggregate failure from a mis-scoped CPU
+benchmark is preserved. Native memory/timing and performance coverage remain next.
 
 A0/A1 CPU reference and operator work is complete for the pinned target. A2's
 own Needle observation denoiser, checkpoint-array loader and early graph node
@@ -20,7 +21,7 @@ identified crossing values in a diagnostic rerun restores every rollout state
 exactly. See [precision evidence](a3_precision.md); this is not a production fix.
 The full runtime loop graph and real-model harness spec are now implemented;
 see [Stage 7 evidence](stage7_runtime.md). The broader pinned-checkpoint CPU validation campaign now passes all 18 checks
-on both backends; see [Stage 8 evidence](stage8_validation.md). CUDA and real-model
+on both backends; see [Stage 8 evidence](stage8_validation.md). Functional CUDA correctness is now reviewed on T4; CUDA performance
 benchmarks remain pending.
 
 | Milestone | Status | Evidence / remaining gate |
@@ -38,7 +39,7 @@ benchmarks remain pending.
 | A4 performance groundwork | Pending | Profile actual U-Net and replace Python-loop batched matmul as justified; GPU experiments through user-run Colab. |
 | Stage 7 integrated Diamond runtime | Implemented; initial CPU gate passed | Full nested loops, explicit history edges, row-specific sigma; real Breakout serial/scheduler results exactly match standalone at batches up to 2. |
 | Stage 8 real-model CPU validation | Covered CPU gate passed; broader hardware/data coverage open | Pinned Breakout passes all 18 checks on native and NumPy CPU, including order, arrivals, mixed limits, cleanup, streams and repeated waves; see [Stage 8 evidence](stage8_validation.md). |
-| Stage 9 real-model benchmarks | CPU profile, kernel A/B and first ablations complete | The initial pilot had no scheduling gain. Profile-guided CPU compaction now improves handwritten/continuous throughput by paired medians 1.54×/1.51×; mixed-budget ablations show grouping without a material scheduling gain. See [controlled evidence](cpu_compaction.md). A row-accumulator matmul trial is rejected after slowdown; new eight-request arrivals at active/batch caps four show small throughput effects and latency trade-offs. See [current evidence](tiled_matmul_and_arrivals.md) and [remaining gates](remaining_work.md). Broader sweeps, memory counters and CUDA remain open. |
+| Stage 9 real-model benchmarks | CPU profile, kernel A/B and first ablations complete | The initial pilot had no scheduling gain. Profile-guided CPU compaction now improves handwritten/continuous throughput by paired medians 1.54×/1.51×; mixed-budget ablations show grouping without a material scheduling gain. See [controlled evidence](cpu_compaction.md). A row-accumulator matmul trial is rejected after slowdown; new eight-request arrivals at active/batch caps four show small throughput effects and latency trade-offs. See [current evidence](tiled_matmul_and_arrivals.md) and [remaining gates](remaining_work.md). Broader sweeps, native memory counters and CUDA timing/benchmarks remain open. |
 
 ## Current validation
 
@@ -84,7 +85,7 @@ CPU gates do not establish per-row failure isolation or CUDA correctness.
 A2 was committed as `a700e34` and pushed with all earlier local commits to
 `origin/codex/diamond-reference-pin`. A3 adds the sampler, independent control
 fixtures/tests, rollout diagnostic tool and reports. Stage 7 adds the full runtime rollout graph and harness spec; all work stays
-on that branch. CUDA trig/floor source is present but has not been compiled or run;
+on that branch. CUDA trig/floor source was subsequently compiled and exercised in the user-run T4 campaign;
 notify the user and provide a Colab notebook before any GPU experiment or baseline.
 
 ## Immediate next work
@@ -95,9 +96,10 @@ seeds and eight-frame rollouts on both backends. Raw strict tolerances pass;
 quantized boundary crossings and propagated free-run differences remain explicit.
 The full suites pass 337 NumPy and 408 NDArray tests, with existing skips.
 
-Step 3 now has a [user-run Colab CUDA correctness notebook and runner](cuda_correctness.md);
-actual CUDA build/numerical/lifecycle results are pending the user-run evidence ZIP. Then step
-4 validates native synchronization/timing and memory counters; step 5 expands
+[Step 3 functional CUDA correctness is reviewed on T4](cuda_t4_review.md). The
+original runner aggregate is failed solely by a CPU benchmark selected in error;
+the corrected runner selection is locally tested and awaits GPU confirmation.
+Step 4 now validates native synchronization/timing and memory counters; step 5 expands
 performance workloads and the original-framework baseline on identical hardware.
 No CUDA experiments may run before notifying the user and providing the notebook.
 More CPU kernel work should follow a measured bottleneck; the rejected tiled

@@ -92,7 +92,7 @@ records, scheduler traces), `summary.csv` and the command.
 - `tests/runtime` + `tests/harness` pass on both `NEEDLE_BACKEND=np` and `nd`
   (compiled CPU backend; build with `make`, which needs `pybind11`; PyYAML is
   needed by the Stage 5 tests; the repo venv now has both).
-- **CUDA is not verified.** `tools/cuda_check.py` is written but has never run on a GPU.
+- **Functional CUDA correctness has user-run T4 evidence.** See `docs/diamond/cuda_t4_review.md` at repository root. GPU benchmark timing remains disabled; the original runner aggregate failure and its CPU-benchmark scoping correction are preserved.
 - Waiting on teammates: the DIAMOND runs (Stage 8 gate and Stage 9 benchmarks need
   Stages 6-7), and Akshita's call on batch-failure isolation.
 - The toy model is tiny, so Python scheduling overhead dominates (about two thirds of

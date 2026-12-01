@@ -1,9 +1,10 @@
 # Step 3: user-run CUDA correctness
 
-**Status: notebook/tooling prepared; CUDA results pending the user's Colab run.**
-This Mac has not built or executed the CUDA backend. Step 3 is complete only
-after an actual GPU bundle is reviewed and all required gates pass. Neither
-CPU tests nor notebook syntax validation count as GPU evidence.
+**Status: functional CUDA correctness validated on the user's T4; see the
+[review and retained original failure](cuda_t4_review.md).** The original aggregate
+failed only because a CPU benchmark test was incorrectly selected. The runner
+scope is fixed locally; a corrected aggregate GPU rerun remains outstanding and
+can be combined with the next GPU campaign. No CUDA work ran on this Mac.
 
 Open `notebooks/diamond_cuda_correctness.ipynb` in Colab, select a GPU runtime
 (T4 is a suitable first target), and run its cells in order. The notebook pins a
@@ -21,7 +22,10 @@ runtime removes its local files, so download evidence first.
 
 ## Environments and execution
 
-An isolated bootstrap installs `uv==0.9.7`. Using its
+An isolated bootstrap uses `venv --without-pip`, the
+[official get-pip installer](https://pip.pypa.io/en/stable/installation/), and
+`pip==25.3`, then installs `uv==0.9.7`. The installer source/hash are retained
+in setup evidence; no system ensurepip package is required. Using its
 [managed-Python support](https://docs.astral.sh/uv/guides/install-python/), the
 notebook creates two separate Python 3.11.11 environments. Runtime/test packages
 are pinned in `needle_implementation/tools/colab/requirements.needle.txt`;
@@ -65,6 +69,9 @@ old helper's requirement for course grader/PyTorch test dependencies.
 The runner continues independent diagnostic stages after a test failure and
 blocks stages whose inputs could not be generated. Missing stages, crashes,
 failed tests, failed numerical gates or missing GPU execution make `passed=false`.
+CPU benchmark accounting tests have an explicit `cpu_benchmark` marker and are
+excluded from this correctness-only runner; their ordinary CPU coverage and the
+CUDA timing rejection guard remain intact.
 A failure remains evidence to investigate; the notebook does not widen tolerances,
 substitute reference pixels or change compiler math flags to force a pass.
 

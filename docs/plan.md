@@ -13,7 +13,7 @@
 - **Started — Stage 6 preparation** (Ashutosh): A0 reference pin, executed-path inventory, plain-array weight export, and reproducible CPU fixtures are complete; see [DIAMOND guide](diamond/README.md). The covered A1 CPU numerical audit and A2 observation-denoiser assembly/load are complete; first full raw calls pass CPU reference tolerances at batches 1/2 and the early one-node graph matches standalone. See [A2 report](diamond/a2_model.md). A3 full-frame/rollout is implemented with strict checkpoint parity still open; see [A3 report](diamond/a3_sampling.md). Stage 7 full loops and the real-model harness spec now pass initial CPU gates; see [runtime evidence](diamond/stage7_runtime.md). The covered Stage 8 pinned-checkpoint CPU campaign now passes 18/18 checks on both backends; see [validation evidence](diamond/stage8_validation.md). A4 performance work, higher concurrency/hardware coverage and Stage 9 remain pending.
 
 ### Known gaps carried forward
-- CUDA backend has never been built or tested (no GPU so far). Validate on Colab GPU before any CUDA claims.
+- User-run Colab T4 functional CUDA correctness is reviewed; see [evidence and runner correction](diamond/cuda_t4_review.md). Native GPU timing/memory accounting and performance claims remain gated.
 - `concat_rows` / `split_rows` are now device-native (Stage 4); the compiled-backend import issue from the hw4 push is fixed.
 
 ## Who does what
@@ -32,7 +32,7 @@ Every stage has one owner; others review. All three tracks run **in parallel**. 
 
 Implementation rule: model/runtime code uses our own Needle and code written from scratch. External ML frameworks are restricted to separate reference validation, fixture/checkpoint export, and benchmark tooling; see [AGENTS.md](../AGENTS.md).
 
-A0 is complete for the synthetic CPU denoiser/observation-rollout reference: pinned source/checkpoint/config, strict checkpoint decoding, executed-path inventory, weight mappings, and reproducible fixtures. See [DIAMOND reference and next steps](diamond/README.md), [artifact lock](diamond/reference.lock.json), and [operator audit](diamond/operator_audit.md). Needle numerical parity and CUDA validation remain pending.
+A0 is complete for the synthetic CPU denoiser/observation-rollout reference: pinned source/checkpoint/config, strict checkpoint decoding, executed-path inventory, weight mappings, and reproducible fixtures. See [DIAMOND reference and next steps](diamond/README.md), [artifact lock](diamond/reference.lock.json), and [operator audit](diamond/operator_audit.md). Covered Needle numerical acceptance and T4 functional CUDA correctness are now documented in [current progress](diamond/progress.md); strict free-rollout equality remains failing.
 
 ### A0. Pin the reference and build an inventory from the model actually running
 
@@ -46,7 +46,7 @@ A0 is complete for the synthetic CPU denoiser/observation-rollout reference: pin
 
 ### A1. Operator audit and missing ops
 
-**CPU numerical gate passed for covered pinned-DIAMOND paths:** GroupNorm/AdaGroupNorm, SiLU, sin/cos, differentiable concat, nearest upsample, clamp/floor/uint8-grid quantization, existing convolution/embedding/conditioning, middle attention, and EDM coefficients. See [normalization](diamond/a1_normalization.md), [trig/concat](diamond/a1_trig_concat.md), [image-op validation](diamond/a1_image.md), and [overall progress](diamond/progress.md). See [existing-operator audit and fixes](diamond/a1_existing_ops.md). A2 model assembly/loading and the first-call graph checkpoint are now implemented; see [A2 evidence](diamond/a2_model.md). The DIAMOND action embedding now stays on-device; the generic legacy embedding is unchanged. A4 native-batched-kernel work and CUDA validation remain open.
+**CPU numerical gate passed for covered pinned-DIAMOND paths:** GroupNorm/AdaGroupNorm, SiLU, sin/cos, differentiable concat, nearest upsample, clamp/floor/uint8-grid quantization, existing convolution/embedding/conditioning, middle attention, and EDM coefficients. See [normalization](diamond/a1_normalization.md), [trig/concat](diamond/a1_trig_concat.md), [image-op validation](diamond/a1_image.md), and [overall progress](diamond/progress.md). See [existing-operator audit and fixes](diamond/a1_existing_ops.md). A2 model assembly/loading and the first-call graph checkpoint are now implemented; see [A2 evidence](diamond/a2_model.md). The DIAMOND action embedding now stays on-device; the generic legacy embedding is unchanged. A4 native-batched-kernel work and CUDA timing/performance validation remain open; covered T4 functional correctness is reviewed.
 
 Starting draft based on DIAMOND's `blocks.py` / `denoiser.py` / `diffusion_sampler.py` vs. our hw4 Needle. **A0's inventory overrides this table.**
 
@@ -125,7 +125,7 @@ Varun does not wait for DIAMOND. He builds the tooling against the existing engi
 1. **Validation harness (Stage 8 groundwork):** reusable checks that take any `Model`: batched = isolated, batch-row reordering preserves results, mixed loop limits and arrival times, cancellation/failure cleanup, no retained autograd history, bounded memory over long runs. Run it against Stage 3 now; it becomes the Stage 4 and Stage 7 acceptance gate.
 2. **Benchmark harness (Stage 9 groundwork):** workload generator (equal, staggered, mixed horizons, mixed loop budgets, bursts), metric collection (p50/p95 latency incl. admission wait, time to first output, outputs/s, requests/s, evals/s, batch occupancy, queue wait, scheduling overhead, peak memory), warmup and device-sync handling, result/trace saving.
 3. **Baselines:** handwritten serial Needle, serial graph executor (`SerialExecutor`), fixed-cohort batched Needle. The continuously batched baseline arrives with Akshita's Stage 4.
-4. **CUDA check on Colab GPU:** build the CUDA backend and run `tests/hw4` and `tests/runtime` with `NEEDLE_BACKEND=nd` on GPU; nobody has validated CUDA yet.
+4. **CUDA check on Colab GPU:** build the CUDA backend and run `tests/hw4` and `tests/runtime` with `NEEDLE_BACKEND=nd` on GPU. The dedicated framework-free CUDA/Diamond campaign now supplies [reviewed T4 evidence](diamond/cuda_t4_review.md).
 
 ### Integration points
 | When | Who | Check |
