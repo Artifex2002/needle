@@ -7,6 +7,8 @@
 #include <cstring>
 #include <iostream>
 #include <stdexcept>
+#include <memory>
+#include "allocation_stats_pybind.h"
 
 namespace needle {
 namespace cpu {
@@ -22,17 +24,35 @@ const size_t ELEM_SIZE = sizeof(scalar_t);
  * memory.  This alignment should be at least TILE * ELEM_SIZE, though we make it even larger
  * here by default.
  */
+std::shared_ptr<AllocationStats> CpuStats() {
+  static auto stats = std::make_shared<AllocationStats>();
+  return stats;
+}
+
 struct AlignedArray {
-  AlignedArray(const size_t size) {
-    int ret = posix_memalign((void**)&ptr, ALIGNMENT, size * ELEM_SIZE);
-    if (ret != 0) throw std::bad_alloc();
-    this->size = size;
+  explicit AlignedArray(const size_t count) : ptr(nullptr), size(count), stats(CpuStats()) {
+    try {
+      size_t bytes = CheckedAllocationBytes(count, ELEM_SIZE);
+      int ret = posix_memalign((void**)&ptr, ALIGNMENT, bytes);
+      if (ret != 0) throw std::bad_alloc();
+      stats->allocated(bytes);
+    } catch (...) {
+      stats->allocation_failed();
+      throw;
+    }
   }
-  ~AlignedArray() { free(ptr); }
-  size_t ptr_as_int() {return (size_t)ptr; }
+  AlignedArray(const AlignedArray&) = delete;
+  AlignedArray& operator=(const AlignedArray&) = delete;
+  ~AlignedArray() {
+    free(ptr);
+    stats->freed(size*ELEM_SIZE);
+  }
+  size_t ptr_as_int() { return (size_t)ptr; }
   scalar_t* ptr;
   size_t size;
+  std::shared_ptr<AllocationStats> stats;
 };
+
 
 
 
@@ -368,6 +388,8 @@ PYBIND11_MODULE(ndarray_backend_cpu, m) {
 
   m.attr("__device_name__") = "cpu";
   m.attr("__tile_size__") = TILE;
+  m.def("allocation_stats", [] { return AllocationStatsDict(CpuStats()->snapshot()); });
+  m.def("reset_peak_allocation_stats", [] { return AllocationStatsDict(CpuStats()->reset_peak()); });
 
   py::class_<AlignedArray>(m, "Array")
       .def(py::init<size_t>(), py::return_value_policy::take_ownership)

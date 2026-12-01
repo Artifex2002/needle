@@ -7,7 +7,8 @@ and [expanded numerical acceptance](cpu_acceptance.md). The latter uses an expli
 precision-aware local mapping policy; strict free-rollout equality still fails
 and is retained in reports/plots. [User-run T4 functional correctness now passes
 review](cuda_t4_review.md); the original aggregate failure from a mis-scoped CPU
-benchmark is preserved. Native memory/timing and performance coverage remain next.
+benchmark is preserved. [Native measurement APIs](measurement.md) are now implemented and CPU-tested;
+CUDA measurement validation and performance coverage remain next.
 
 A0/A1 CPU reference and operator work is complete for the pinned target. A2's
 own Needle observation denoiser, checkpoint-array loader and early graph node
@@ -99,7 +100,9 @@ The full suites pass 337 NumPy and 408 NDArray tests, with existing skips.
 [Step 3 functional CUDA correctness is reviewed on T4](cuda_t4_review.md). The
 original runner aggregate is failed solely by a CPU benchmark selected in error;
 the corrected runner selection is locally tested and awaits GPU confirmation.
-Step 4 now validates native synchronization/timing and memory counters; step 5 expands
+Step 4 now has [native synchronization/timing and Array payload counters](measurement.md),
+CPU validation and cost controls. CUDA mechanism evidence is pending the user-run
+measurement notebook; benchmark timing stays blocked until review; step 5 expands
 performance workloads and the original-framework baseline on identical hardware.
 No CUDA experiments may run before notifying the user and providing the notebook.
 More CPU kernel work should follow a measured bottleneck; the rejected tiled

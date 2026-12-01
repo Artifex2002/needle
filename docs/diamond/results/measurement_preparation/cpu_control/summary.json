@@ -1,0 +1,72 @@
+{
+  "purpose": "instrumentation cost control, not a speedup claim",
+  "cpu_only": true,
+  "pairs": [
+    {
+      "pair": 0,
+      "old_allocation_free_seconds": 0.03700291599670891,
+      "new_allocation_free_seconds": 0.039374125000904314,
+      "allocation_free_cost_ratio": 1.0640816795196981,
+      "old_model_wall_seconds": 2.628886666003382,
+      "new_model_wall_seconds": 2.6195110420012497,
+      "model_wall_ratio": 0.996433614227887
+    },
+    {
+      "pair": 1,
+      "old_allocation_free_seconds": 0.03865104099531891,
+      "new_allocation_free_seconds": 0.038429542000812944,
+      "allocation_free_cost_ratio": 0.9942692618671567,
+      "old_model_wall_seconds": 2.6827019170013955,
+      "new_model_wall_seconds": 2.636086124999565,
+      "model_wall_ratio": 0.9826235662984371
+    },
+    {
+      "pair": 2,
+      "old_allocation_free_seconds": 0.03770283299672883,
+      "new_allocation_free_seconds": 0.040318415994988754,
+      "allocation_free_cost_ratio": 1.069373646232018,
+      "old_model_wall_seconds": 2.669799499999499,
+      "new_model_wall_seconds": 2.6440172500006156,
+      "model_wall_ratio": 0.9903430014130693
+    }
+  ],
+  "median_allocation_free_cost_ratio": 1.0640816795196981,
+  "median_model_wall_ratio": 0.9903430014130693,
+  "result_digest": "a9b5bc178458",
+  "frames_per_timed_model_run": 2,
+  "denoiser_rows_per_timed_model_run": 6,
+  "order": [
+    [
+      "old",
+      "new"
+    ],
+    [
+      "new",
+      "old"
+    ],
+    [
+      "old",
+      "new"
+    ]
+  ],
+  "limitations": [
+    "three cross-process pairs; no power to exclude small regressions or other workloads",
+    "100000 Array(128) allocation/free pairs per micro repetition, five repetitions per process",
+    "real-model warmup and timing use own benchmark harness; old/new package copies differ only in loaded CPU extension",
+    "counter accounting/overflow guards have a cost; these data are not a new optimization or GPU result"
+  ],
+  "files_sha256": {
+    "0-new.json": "6c677037ef08c91b0f52b905efa75e3d39d863ff98fc1432d317c18fb7103a42",
+    "0-new.log": "69fbe1240791844aeec44a8b88f0da307a37e31790729ef8765dde8fdb8d7942",
+    "0-old.json": "d00373d53a963f5835924b64b59300c66884d4d42c3d30704d74d783d319155b",
+    "0-old.log": "69fbe1240791844aeec44a8b88f0da307a37e31790729ef8765dde8fdb8d7942",
+    "1-new.json": "7967ba1e76d459aaaf152b0cc63a3b6fe3510747d20a90885674230d39bcbb8e",
+    "1-new.log": "69fbe1240791844aeec44a8b88f0da307a37e31790729ef8765dde8fdb8d7942",
+    "1-old.json": "cc98e5fda690f06ae05a974cead3bc0577892d819e42111245230fc4fce090ac",
+    "1-old.log": "69fbe1240791844aeec44a8b88f0da307a37e31790729ef8765dde8fdb8d7942",
+    "2-new.json": "8b83edc98dfdfb6498dbac296d059d9037f99babfe02c38442b599bb99321df0",
+    "2-new.log": "69fbe1240791844aeec44a8b88f0da307a37e31790729ef8765dde8fdb8d7942",
+    "2-old.json": "a98cfafa7a126bd1d2a873112b805f3283ccd08489713fa2a64e5fba3b7df051",
+    "2-old.log": "69fbe1240791844aeec44a8b88f0da307a37e31790729ef8765dde8fdb8d7942"
+  }
+}
