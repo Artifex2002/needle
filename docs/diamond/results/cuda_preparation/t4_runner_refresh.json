@@ -1,0 +1,18 @@
+{
+  "code_commit": "45388905b0648aa7276cbedfc812ae0b7c2b02f1",
+  "notebook_sha256": "5adc8f0143cdd8e63e996bd2f9b98357d8871119370538fb60d2dc501719febb",
+  "changes": [
+    "Exclude explicit CPU benchmark marker from CUDA correctness runner; timing guard remains intact",
+    "Bootstrap with venv --without-pip and official get-pip, pin bootstrap pip and preserve installer/hash"
+  ],
+  "validation": {
+    "notebook_schema": true,
+    "all_code_cells_compile": true,
+    "numpy": "341 passed, 13 skipped",
+    "ndarray": "412 passed, 19 skipped",
+    "targeted": "49 passed"
+  },
+  "new_cuda_run_performed": false,
+  "original_t4_aggregate_passed": false,
+  "original_t4_functional_correctness_review": "docs/diamond/cuda_t4_review.md"
+}
