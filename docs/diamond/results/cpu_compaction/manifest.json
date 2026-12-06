@@ -1,0 +1,81 @@
+{
+  "runner_sha256": "a7a7768c22c203b41008597804e208616542875bda5172617e4d8cd5e006a7ed",
+  "files_sha256": {
+    "comparison.json": "e70c294e76dc46a3d4eb7948af27d4392fbf274fed9b370aaf14bf3d4f7eb85e",
+    "profile_before.json": "6009be3cbb6f17f04aaf7203502299a46a55a0f08251b78c528654492329e817",
+    "profile_after.json": "ba9c837fb2767c2a6089223537844ec83ab1b0705da2a8851b40bf39abae7dc2",
+    "profile_before.npz": "139a6d1a6a4980a7cb3bf626ad73cd4cc7127c6802501b147fa03288a6ca061e",
+    "profile_after.npz": "139a6d1a6a4980a7cb3bf626ad73cd4cc7127c6802501b147fa03288a6ca061e",
+    "2-optimized/summary.csv": "b30c7f33d623dced6e2febad7d569bc8a390d80efe27be3d963de891afec1128",
+    "2-optimized/results.json": "1c83ba913849fefa225d47953fdc433327ac1b13ab8e1928c1c3bfb539629a13",
+    "2-optimized/command.txt": "0bcbfb2daa2cdfb8b9c642fa484ff982d695fc938285433f2f9d38a799941f17",
+    "3-optimized/summary.csv": "6e582bdc91d641fefeccfaf940634fbc3642d4d881a70ee4a21ac2918f0ca62e",
+    "3-optimized/results.json": "cf1ae72dfd79f6d66f55a5a62fe274cf8a164237d68f025210cd5ff86433d91a",
+    "3-optimized/command.txt": "6cc9210b3a7e92d3e6122b9593fca1bf85753a34a170a85eea058c50deb8436f",
+    "1-control/summary.csv": "79ac491365112bb47acad6e548d91e0b8e8e87ba53b69785b7574ed1cd0f3c2a",
+    "1-control/results.json": "34a9e0f713115ffb6bbe6cf9be1526076ce51555c0b6bac8817fdd380630be23",
+    "1-control/command.txt": "b377ed44f9799977577e98b7fb860340107038ee4f6365a04ed37b81a8cf2203",
+    "1-optimized/summary.csv": "6873fd3aed85a4c1b1aeb8e8d41e4ffefe63d0616af0a6e6e36b8eaec90aae12",
+    "1-optimized/results.json": "7acfdd82f9acdf399ab4bf04d9f8c994da938ebf9fe060e255792658ab07a1bc",
+    "1-optimized/command.txt": "31a240d17af214693e3590090ce8f16f1dc045f712e26d6e3dcaadb658f88398",
+    "2-control/summary.csv": "3a6f57f813a34e2f48c640087b809e3b76e3c8d05f9a7c690f8eab012f8cd431",
+    "2-control/results.json": "14e7687ef4bf1cf8b4c582a8887ff1b3804319872537cc39902aeb8c77eec2e1",
+    "2-control/command.txt": "4ed12281291acc9f97a6b7f0524aae4bd94b5808357d6aa50a45019e8b171b0f",
+    "3-control/summary.csv": "28e308dd95122b0891c79a90e5cd25693cdf377cc2c832c4f717576bf3a275a1",
+    "3-control/results.json": "16fb47421f09cee83bcb7a72340d38292715977421eaeebcde0c247303f54ed9",
+    "3-control/command.txt": "d4add9f02474cd5dbf29532659bb579e1ff9d20fa68dbb7ad9ebc95961bbd432",
+    "mixed_budget_ablations/summary.csv": "e6426930e3d10f2b0361cbd8c635550e235c87053c36db85cccc7ca77701048f",
+    "mixed_budget_ablations/results.json": "3a78041925a318ca0abb54f1b94252bc51ab83ba92aecae402330d3142157982",
+    "mixed_budget_ablations/command.txt": "302d4d5794e755f7ceff2b457c88bde8c40813e5ae1e8f710d043668066997e2"
+  },
+  "profile_output_bits_identical": true,
+  "all_controlled_trial_inputs_identical": true,
+  "benchmark_digests_identical": true,
+  "digest_scope": "benchmark digests round numbers to five decimals; bit-level copy tests and profile outputs supply separate bitwise evidence",
+  "archives": {
+    "profile_before.npz": {
+      "batch1/output": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0cd4a7ee6d5f8ac4ca94f2235aeba128488e9a6fbb2a36611720c338561fb951"
+      },
+      "batch2/output": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b941d7ae0edb100b3fccbfc5de32adb77ab0665129512bb17bebcec0d4e62f18"
+      }
+    },
+    "profile_after.npz": {
+      "batch1/output": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0cd4a7ee6d5f8ac4ca94f2235aeba128488e9a6fbb2a36611720c338561fb951"
+      },
+      "batch2/output": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b941d7ae0edb100b3fccbfc5de32adb77ab0665129512bb17bebcec0d4e62f18"
+      }
+    }
+  }
+}

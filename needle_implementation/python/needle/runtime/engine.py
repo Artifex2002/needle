@@ -32,7 +32,7 @@ from .interpreter import ExecutionCursor, ExecutionLimitError, ReadyNode, Serial
 from .loading import ComponentStore
 from .model import Model
 from .request import Request
-from .state import RequestState, StateError
+from .state import RequestState, StateError, owned_state_tensor
 
 
 class RequestStatus(str, Enum):
@@ -64,13 +64,14 @@ class EngineLimits:
 
     max_active: int = 8              # requests with live cursors/state
     max_pending: int = 64            # submitted but not yet admitted
-    max_retained: int = 64           # finished results not yet collected
+    max_retained: int = 64           # reserved execution/terminal result slots
     max_attempts: int = 1            # forward attempts per step before failing
 
     def __post_init__(self):
         for name in ("max_active", "max_pending", "max_retained", "max_attempts"):
-            if getattr(self, name) < 1:
-                raise ValueError(f"{name} must be >= 1")
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+                raise ValueError(f"{name} must be a positive integer")
 
 
 @dataclass(frozen=True, eq=False)
@@ -159,10 +160,16 @@ class Engine:
         if missing:
             raise StateError(f"shared state not provided: {missing}")
 
+        # One owned shared-state snapshot per engine; request reads cannot mutate it.
+        self.shared_state = {spec.name: owned_state_tensor(spec, self.shared_state[spec.name],
+            self.store.device, self.store.dtype) for spec in self.state_specs if spec.lifetime == 'shared'}
+
         self._pending: Deque[Request] = deque()
         self._active: "OrderedDict[str, _Active]" = OrderedDict()
         self._finished: "OrderedDict[str, _Finished]" = OrderedDict()
         self._known: set = set()  # ids pending/active/finished-uncollected
+        self._reserved_results: set = set()  # execution/terminal slots, released only by result()
+        self._pending_cancelled: set = set()  # bounded by the pending queue
         self._rr = 0  # round-robin pointer for step()
 
     # ------------------------------------------------------------------ intake
@@ -186,16 +193,18 @@ class Engine:
         (retryable) and admission stops for this round, preserving order.
         Admission also pauses while uncollected results fill ``max_retained``.
         """
+        self._apply_cancellations()
         admitted = []
         while (self._pending
                and len(self._active) < self.limits.max_active
-               and len(self._finished) < self.limits.max_retained):
+               and self._has_result_slot()):
             request = self._pending[0]
             if self.admission is not None and not self.admission(request):
                 self._emit("delayed", request.request_id)
                 break
             self._pending.popleft()
             rid = request.request_id
+            self._reserve_result(rid)
             try:
                 cursor = self.executor.start(request)
                 with inference_mode():
@@ -345,8 +354,12 @@ class Engine:
             if req.request_id == request_id:
                 # delete by position: deque.remove() compares Requests with ==, which
                 # compares their payloads and raises for ndarray inputs
-                del self._pending[i]
-                self._finish(request_id, RequestStatus.CANCELLED, None)
+                if self._has_result_slot():
+                    del self._pending[i]
+                    self._reserve_result(request_id)
+                    self._finish(request_id, RequestStatus.CANCELLED, None)
+                else:
+                    self._pending_cancelled.add(request_id)
                 return True
         act = self._active.get(request_id)
         if act is None:
@@ -370,6 +383,7 @@ class Engine:
             raise KeyError(f"request {request_id!r} has no result yet ({self.status(request_id).value})")
         del self._finished[request_id]
         self._known.discard(request_id)
+        self._reserved_results.remove(request_id)
         if fin.status is RequestStatus.FAILED:
             raise RequestFailed(f"request {request_id!r} failed: {fin.value!r}") from fin.value
         if fin.status is RequestStatus.CANCELLED:
@@ -391,12 +405,29 @@ class Engine:
     # ---------------------------------------------------------- internals
     def _can_admit(self) -> bool:
         return (len(self._active) < self.limits.max_active
-                and len(self._finished) < self.limits.max_retained
+                and self._has_result_slot()
                 and (self.admission is None or self.admission(self._pending[0])))
+
+    def _has_result_slot(self):
+        return len(self._reserved_results) < self.limits.max_retained
+
+    def _reserve_result(self, rid):
+        if not self._has_result_slot():
+            raise EngineFull("result capacity exhausted; collect a terminal result")
+        self._reserved_results.add(rid)
 
     def _apply_cancellations(self):
         for rid in [r for r, a in self._active.items() if a.cancel_requested]:
             self._finish(rid, RequestStatus.CANCELLED, None)
+        if self._pending_cancelled and self._has_result_slot():
+            remaining = deque()
+            for request in self._pending:
+                if request.request_id in self._pending_cancelled and self._has_result_slot():
+                    self._reserve_result(request.request_id)
+                    self._finish(request.request_id, RequestStatus.CANCELLED, None)
+                else:
+                    remaining.append(request)
+            self._pending = remaining
 
     def _complete(self, rid: str):
         act = self._active[rid]
@@ -411,6 +442,9 @@ class Engine:
         self._finish(rid, RequestStatus.COMPLETED, value)
 
     def _finish(self, rid: str, status: RequestStatus, value: Any):
+        if rid not in self._reserved_results:
+            raise RuntimeError("terminal result has no reserved slot")
+        self._pending_cancelled.discard(rid)
         act = self._active.pop(rid, None)
         if act is not None:
             act.state.release()

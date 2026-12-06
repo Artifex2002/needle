@@ -7,21 +7,14 @@ import sys
 import numpy as np
 import pytest
 
+from devices import devices
+
 import needle as ndl
 from needle.backend_selection import BACKEND, array_api
 from needle.models.diamond import (Denoiser, DenoiserConfig, InnerModelConfig,
                                    load_weights, named_tensors, validate_actions)
 from needle.models.diamond.blocks import ActionEmbedding, UNet
 from needle.models.diamond.loading import WeightError
-
-
-def devices():
-    if BACKEND == 'np':
-        return [ndl.cpu()]
-    result = [ndl.cpu_numpy()]
-    if ndl.cpu().enabled():
-        result.append(ndl.cpu())
-    return result
 
 
 def tiny(device):

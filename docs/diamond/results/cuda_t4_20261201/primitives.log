@@ -1,0 +1,44 @@
+....................................................sss................. [ 44%]
+.................................ss...........F......................... [ 89%]
+...............ss                                                        [100%]
+=================================== FAILURES ===================================
+___ test_benchmark_counts_real_denoiser_work_and_streams_first_frame[cuda()] ___
+
+module = <needle.models.diamond.model.Denoiser object at 0x7b9f0a110890>
+
+    def test_benchmark_counts_real_denoiser_work_and_streams_first_frame(module):
+        from needle.harness.bench import BenchConfig, run_benchmark
+        from needle.harness.diamond import diamond_spec
+        from needle.harness.workloads import equal
+        spec = diamond_spec(module, max_frames=3, max_denoise_steps=3, default_frames=2)
+>       report = run_benchmark(spec, [equal(spec, 2)], BenchConfig(max_active=2, warmup=0, repeats=2))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+needle_implementation/tests/diamond/test_rollout_runtime.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+needle_implementation/python/needle/harness/bench.py:592: in run_benchmark
+    sync_device(spec.device)  # fail before loading/executing on unsupported hardware
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+device = 'cuda()'
+
+    def sync_device(device: str):
+        """CPU kernels are synchronous. Reject unsupported device timing up front.
+    
+        Never use output-to-host copies as a timing fence. GPU timing remains
+        disabled until Needle exposes and validates its own synchronization API.
+        """
+        if str(device) not in ('cpu', 'cpu()', 'needle.cpu()', 'cpu_numpy()'):
+>           raise NotImplementedError('benchmark requires tested native synchronization; CPU timing only for now')
+E           NotImplementedError: benchmark requires tested native synchronization; CPU timing only for now
+
+needle_implementation/python/needle/harness/bench.py:114: NotImplementedError
+-- generated xml file: /content/needle-step3-2nll7fx5/results/primitives.xml ---
+=========================== short test summary info ============================
+SKIPPED [1] needle_implementation/tests/diamond/test_image_ops.py:109: NDArray supports float32 only
+SKIPPED [2] needle_implementation/tests/diamond/test_image_ops.py:115: float64 finite differences use NumPy backend
+SKIPPED [2] needle_implementation/tests/diamond/test_normalization.py:124: float64 finite differences use the NumPy backend
+SKIPPED [2] needle_implementation/tests/diamond/test_trig_concat.py:138: float64 finite differences require NumPy backend
+FAILED needle_implementation/tests/diamond/test_rollout_runtime.py::test_benchmark_counts_real_denoiser_work_and_streams_first_frame[cuda()]
+1 failed, 153 passed, 7 skipped in 9.71s

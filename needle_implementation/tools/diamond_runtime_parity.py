@@ -1,4 +1,4 @@
-"""CPU full-runtime DIAMOND correctness; intentionally not timing instrumentation."""
+"""Device-specific full-runtime DIAMOND correctness; intentionally not timing instrumentation."""
 import argparse
 from contextlib import ExitStack
 import hashlib
@@ -23,12 +23,16 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--acceptance-trace', type=Path, help='use the real eight-frame acceptance cases')
+    parser.add_argument('--device',choices=['cpu','cuda'],default='cpu')
     args = parser.parse_args()
     if args.out.exists():
         parser.error('--out must be new')
     baseline = verify_directory(ROOT/'docs/diamond/fixtures')
     cfg = baseline['denoiser_config']
-    device = ndl.cpu()
+    if args.device == 'cuda' and (BACKEND != 'nd' or not ndl.cuda().enabled()):
+        raise RuntimeError('CUDA explicitly requested but compiled backend is unavailable')
+    device = ndl.cuda() if args.device == 'cuda' else ndl.cpu()
     module = Denoiser(DenoiserConfig(InnerModelConfig(**cfg['inner_model']), cfg['sigma_data'], cfg['sigma_offset_noise']), device)
     cache = ROOT/'.reference/diamond/fixtures'
     weight_manifest = verify_directory(cache)
@@ -38,8 +42,23 @@ def main():
         parameter.requires_grad = False
     with np.load(ROOT/'docs/diamond/fixtures/inputs.npz') as archive:
         inputs = {key: archive[key].copy() for key in archive.files}
+    if args.acceptance_trace is not None:
+        trace_manifest = verify_directory(args.acceptance_trace)
+        if (trace_manifest.get('device','cpu()') != str(device)
+                or trace_manifest['source'] != baseline['source']
+                or trace_manifest['checkpoint'] != baseline['checkpoint']):
+            raise ValueError('acceptance trace must match the selected device and pinned reference')
+        with np.load(ROOT/'docs/diamond/fixtures/acceptance/arrays.npz') as archive:
+            acceptance = {k:archive[k].copy() for k in archive.files}
+        with np.load(args.acceptance_trace/'arrays.npz') as archive:
+            saved = {k:archive[k].copy() for k in archive.files}
+        inputs = dict(history_uint8=np.stack([acceptance[f'real{i}/history_uint8'] for i in range(2)]),
+            actions=np.stack([acceptance[f'real{i}/actions'] for i in range(2)]),
+            next_actions=np.stack([acceptance[f'real{i}/next_actions'] for i in range(2)],axis=1),
+            frame_noise=np.stack([acceptance[f'real{i}/noise'] for i in range(2)],axis=1))
+    limits = [(0,8,3),(1,8,3)] if args.acceptance_trace is not None else [(0,3,3),(1,2,2)]
     requests, expected = [], {}
-    for row, frames, steps in [(0, 3, 3), (1, 2, 2)]:
+    for row, frames, steps in limits:
         host = dict(history=inputs['history_uint8'][row].astype('float32')/255*2-1,
                     actions=inputs['actions'][row], next_actions=inputs['next_actions'][:frames, row],
                     noises=inputs['frame_noise'][:frames, row])
@@ -48,12 +67,25 @@ def main():
         requests.append(request)
         def tensor(value):
             return ndl.Tensor(value, device=device, requires_grad=False)
-        print(f'CPU standalone request {row}: {frames} frames, {steps} steps', flush=True)
+        if args.acceptance_trace is not None:
+            from types import SimpleNamespace
+            expected[request.request_id] = SimpleNamespace(
+                frames=[SimpleNamespace(sample=SimpleNamespace(frame=tensor(saved[f'real{row}/frame{f}']))) for f in range(frames)],
+                final_history=tensor(saved[f'real{row}/final_history']),
+                final_actions=None)
+            # Action history cycles: replace last, then rotate left, once per frame.
+            actions = host['actions'].copy()
+            for action in host['next_actions']:
+                actions[-1] = action
+                actions = np.roll(actions,-1)
+            expected[request.request_id].final_actions = tensor(actions[None].astype('float32'))
+            continue
+        print(f'{device} standalone request {row}: {frames} frames, {steps} steps', flush=True)
         result = EulerSampler(module, SamplerConfig(num_steps_denoising=steps)).rollout(
             tensor(host['history'][None]), tensor(host['actions'][None].astype('float32')),
             tensor(host['next_actions'][:, None].astype('float32')), tensor(host['noises'][:, None]))
         expected[request.request_id] = result
-    adapter = DiamondRolloutModel(module, max_frames=3, max_denoise_steps=3)
+    adapter = DiamondRolloutModel(module, max_frames=max(f for _,f,_ in limits), max_denoise_steps=3)
     serial = SerialExecutor(adapter)
     checks, arrays = {}, {}
     def compare_result(prefix, result, expected_rollout):
@@ -98,9 +130,9 @@ def main():
     traces = list(scheduler.traces)
     denoiser_traces = [trace for trace in traces if trace.node == 'denoise_step']
     evals = sum(trace.rows for trace in denoiser_traces)
-    checks['work_accounting'] = dict(exact=evals == 13 and sum(map(len, emitted.values())) == 5, detached=True)
+    checks['work_accounting'] = dict(exact=evals == sum(f*s for _,f,s in limits) and sum(map(len, emitted.values())) == sum(f for _,f,_ in limits), detached=True)
     checks['real_batch_formed'] = dict(exact=any(trace.size > 1 for trace in denoiser_traces), detached=True)
-    report = dict(purpose='CPU full-runtime correctness, not a benchmark', backend=BACKEND, device=str(device),
+    report = dict(purpose='device-specific full-runtime correctness, not a benchmark', backend=BACKEND, device=str(device),
         source=baseline['source'], checkpoint_sha256=weight_manifest['checkpoint_sha256'],
         python=sys.version, numpy=np.__version__, platform=platform.platform(), host_readback_guard='passed',
         request_limits=[dict(request_id=r.request_id, **r.settings.loop_limits) for r in requests],

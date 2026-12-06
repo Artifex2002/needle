@@ -7,6 +7,8 @@
 #include <cstring>
 #include <iostream>
 #include <stdexcept>
+#include <memory>
+#include "allocation_stats_pybind.h"
 
 namespace needle {
 namespace cpu {
@@ -22,17 +24,35 @@ const size_t ELEM_SIZE = sizeof(scalar_t);
  * memory.  This alignment should be at least TILE * ELEM_SIZE, though we make it even larger
  * here by default.
  */
+std::shared_ptr<AllocationStats> CpuStats() {
+  static auto stats = std::make_shared<AllocationStats>();
+  return stats;
+}
+
 struct AlignedArray {
-  AlignedArray(const size_t size) {
-    int ret = posix_memalign((void**)&ptr, ALIGNMENT, size * ELEM_SIZE);
-    if (ret != 0) throw std::bad_alloc();
-    this->size = size;
+  explicit AlignedArray(const size_t count) : ptr(nullptr), size(count), stats(CpuStats()) {
+    try {
+      size_t bytes = CheckedAllocationBytes(count, ELEM_SIZE);
+      int ret = posix_memalign((void**)&ptr, ALIGNMENT, bytes);
+      if (ret != 0) throw std::bad_alloc();
+      stats->allocated(bytes);
+    } catch (...) {
+      stats->allocation_failed();
+      throw;
+    }
   }
-  ~AlignedArray() { free(ptr); }
-  size_t ptr_as_int() {return (size_t)ptr; }
+  AlignedArray(const AlignedArray&) = delete;
+  AlignedArray& operator=(const AlignedArray&) = delete;
+  ~AlignedArray() {
+    free(ptr);
+    stats->freed(size*ELEM_SIZE);
+  }
+  size_t ptr_as_int() { return (size_t)ptr; }
   scalar_t* ptr;
   size_t size;
+  std::shared_ptr<AllocationStats> stats;
 };
+
 
 
 
@@ -86,6 +106,26 @@ void Compact(const AlignedArray& a, AlignedArray* out, std::vector<int32_t> shap
    *  function will implement here, so we won't repeat this note.)
    */
   /// BEGIN SOLUTION
+  // Compact always writes a fresh allocation. Copy each contiguous suffix as
+  // one run, preserving every bit, instead of recomputing its address per float.
+  // Singleton axes have no address effect; broadcast/negative/gapped strides
+  // stop the suffix and retain the existing general strided traversal.
+  size_t first = shape.size();
+  size_t span = 1;
+  while (first > 0) {
+    size_t d = first - 1;
+    if (shape[d] != 1 && static_cast<int64_t>(strides[d]) != static_cast<int64_t>(span)) break;
+    span *= shape[d];
+    --first;
+  }
+  if (span > 1) {
+    std::vector<int32_t> outer_shape(shape.begin(), shape.begin() + first);
+    std::vector<int32_t> outer_strides(strides.begin(), strides.begin() + first);
+    StridedApply(outer_shape, outer_strides, offset, [&](size_t cnt, size_t idx) {
+      std::memcpy(out->ptr + cnt * span, a.ptr + idx, span * ELEM_SIZE);
+    });
+    return;
+  }
   StridedApply(shape, strides, offset, [&](size_t cnt, size_t idx) { out->ptr[cnt] = a.ptr[idx]; });
   /// END SOLUTION
 }
@@ -348,6 +388,8 @@ PYBIND11_MODULE(ndarray_backend_cpu, m) {
 
   m.attr("__device_name__") = "cpu";
   m.attr("__tile_size__") = TILE;
+  m.def("allocation_stats", [] { return AllocationStatsDict(CpuStats()->snapshot()); });
+  m.def("reset_peak_allocation_stats", [] { return AllocationStatsDict(CpuStats()->reset_peak()); });
 
   py::class_<AlignedArray>(m, "Array")
       .def(py::init<size_t>(), py::return_value_policy::take_ownership)

@@ -187,3 +187,17 @@ For remaining runtime work and fair speed comparisons, see
 
 The full runtime rollout graph and real-model harness spec are now implemented.
 See [Stage 7 correctness evidence and usage](stage7_runtime.md).
+
+The pinned-checkpoint Stage 8 CPU campaign now passes all 18 checks on both
+backends; see [validation results and limitations](stage8_validation.md).
+
+CPU benchmark accounting and timing now use the [schema 2 measurement contract](benchmark_measurement.md).
+
+The [initial CPU benchmark pilot](cpu_benchmark_pilot.md) is complete: all work/result
+gates pass, with no consistent throughput gain on this CPU.
+
+[Profile-guided CPU compaction and controlled A/B](cpu_compaction.md) now show a
+backend throughput gain; the first mixed-budget scheduling ablations remain near parity.
+
+See [the rejected matmul trial, arrival tests and graphs](tiled_matmul_and_arrivals.md)
+and [the ordered remaining-work checklist](remaining_work.md).

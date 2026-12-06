@@ -5,6 +5,11 @@
 
 #include <iostream>
 #include <sstream>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <cmath>
+#include "allocation_stats_pybind.h"
 
 namespace needle {
 namespace cuda {
@@ -15,17 +20,97 @@ namespace cuda {
 typedef float scalar_t;
 const size_t ELEM_SIZE = sizeof(scalar_t);
 
+void CheckCuda(cudaError_t error) {
+  if (error != cudaSuccess) throw std::runtime_error(cudaGetErrorString(error));
+}
+
+int CurrentDevice() {
+  int device;
+  CheckCuda(cudaGetDevice(&device));
+  return device;
+}
+
+std::shared_ptr<AllocationStats> CudaStats(int device) {
+  static std::mutex mutex;
+  static std::map<int, std::shared_ptr<AllocationStats>> registry;
+  std::lock_guard<std::mutex> lock(mutex);
+  auto& stats = registry[device];
+  if (!stats) stats = std::make_shared<AllocationStats>();
+  return stats;
+}
+
 struct CudaArray {
-  CudaArray(const size_t size) {
-    cudaError_t err = cudaMalloc(&ptr, size * ELEM_SIZE);
-    if (err != cudaSuccess) throw std::runtime_error(cudaGetErrorString(err));
-    this->size = size;
+  explicit CudaArray(const size_t count)
+      : ptr(nullptr), size(count), device(CurrentDevice()), stats(CudaStats(device)) {
+    try {
+      size_t bytes = CheckedAllocationBytes(count, ELEM_SIZE);
+      CheckCuda(cudaMalloc(&ptr, bytes));
+      stats->allocated(bytes);
+    } catch (...) {
+      stats->allocation_failed();
+      throw;
+    }
   }
-  ~CudaArray() { cudaFree(ptr); }
+  CudaArray(const CudaArray&) = delete;
+  CudaArray& operator=(const CudaArray&) = delete;
+  ~CudaArray() {
+    // A failed cudaFree must not falsely report released storage. Destructors
+    // cannot throw; retain conservative live counts and expose failed_frees.
+    if (cudaFree(ptr) == cudaSuccess) stats->freed(size*ELEM_SIZE);
+    else stats->free_failed();
+  }
   size_t ptr_as_int() { return (size_t)ptr; }
-  
   scalar_t* ptr;
   size_t size;
+  int device;
+  std::shared_ptr<AllocationStats> stats;
+};
+
+class CudaEvent {
+ public:
+  CudaEvent() : device_(CurrentDevice()), recorded_(false) {
+    CheckCuda(cudaEventCreate(&event_));
+  }
+  CudaEvent(const CudaEvent&) = delete;
+  CudaEvent& operator=(const CudaEvent&) = delete;
+  ~CudaEvent() { cudaEventDestroy(event_); }
+  void record() {
+    check_device();
+    CheckCuda(cudaGetLastError());  // surface preceding kernel launch errors
+    CheckCuda(cudaEventRecord(event_, 0));  // same default stream as own kernels
+    recorded_ = true;
+  }
+  void synchronize() {
+    check_recorded();
+    CheckCuda(cudaEventSynchronize(event_));
+  }
+  bool query() {
+    check_recorded();
+    cudaError_t status = cudaEventQuery(event_);
+    if (status == cudaErrorNotReady) return false;
+    CheckCuda(status);
+    return true;
+  }
+  float elapsed_ms(const CudaEvent& end) const {
+    check_recorded();
+    end.check_recorded();
+    if (device_ != end.device_) throw std::invalid_argument("CUDA events must use the same device");
+    float ms;
+    CheckCuda(cudaEventElapsedTime(&ms, event_, end.event_));
+    if (!std::isfinite(ms) || ms < 0) throw std::runtime_error("invalid CUDA event interval");
+    return ms;
+  }
+ private:
+  void check_device() const {
+    if (CurrentDevice() != device_) throw std::invalid_argument("CUDA event current-device mismatch");
+  }
+  void check_recorded() const {
+    check_device();
+    if (!recorded_) throw std::invalid_argument("CUDA event has not been recorded");
+  }
+  cudaEvent_t event_;
+  int device_;
+  bool recorded_;
 };
 
 struct CudaDims {
@@ -440,6 +525,36 @@ PYBIND11_MODULE(ndarray_backend_cuda, m) {
 
   m.attr("__device_name__") = "cuda";
   m.attr("__tile_size__") = TILE;
+  m.def("synchronize", [] {
+    CheckCuda(cudaGetLastError());
+    CheckCuda(cudaDeviceSynchronize());
+  },
+        py::call_guard<py::gil_scoped_release>());
+  m.def("allocation_stats", [] {
+    auto d = AllocationStatsDict(CudaStats(CurrentDevice())->snapshot());
+    d["device_id"] = CurrentDevice();
+    return d;
+  });
+  m.def("reset_peak_allocation_stats", [] {
+    auto d = AllocationStatsDict(CudaStats(CurrentDevice())->reset_peak());
+    d["device_id"] = CurrentDevice();
+    return d;
+  });
+  m.def("memory_info", [] {
+    size_t free, total;
+    CheckCuda(cudaMemGetInfo(&free, &total));
+    py::dict d;
+    d["device_id"] = CurrentDevice();
+    d["free_bytes"] = free;
+    d["total_bytes"] = total;
+    return d;
+  });
+  py::class_<CudaEvent>(m, "Event")
+      .def(py::init<>())
+      .def("record", &CudaEvent::record)
+      .def("synchronize", &CudaEvent::synchronize, py::call_guard<py::gil_scoped_release>())
+      .def("query", &CudaEvent::query)
+      .def("elapsed_ms", &CudaEvent::elapsed_ms);
 
   py::class_<CudaArray>(m, "Array")
       .def(py::init<size_t>(), py::return_value_policy::take_ownership)

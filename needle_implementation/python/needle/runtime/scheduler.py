@@ -22,7 +22,7 @@ decides *which* compatible tasks run together and records a trace of it.
 """
 import time
 from collections import Counter, deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable, Deque, Dict, List, Optional, Tuple
 
 from .engine import Engine, EngineFull, Prepared, Task
@@ -40,9 +40,10 @@ class SchedulerConfig:
     def __post_init__(self):
         if self.policy not in POLICIES:
             raise ValueError(f"policy must be one of {POLICIES}")
-        if self.max_batch_requests is not None and self.max_batch_requests < 1:
+        if self.max_batch_requests is not None and (isinstance(self.max_batch_requests, bool)
+                or not isinstance(self.max_batch_requests, int) or self.max_batch_requests < 1):
             raise ValueError("max_batch_requests must be >= 1")
-        if self.trace_limit < 1:
+        if isinstance(self.trace_limit, bool) or not isinstance(self.trace_limit, int) or self.trace_limit < 1:
             raise ValueError("trace_limit must be >= 1")
 
 
@@ -114,11 +115,11 @@ class Scheduler:
             queues.setdefault(t.node, []).append(t)
         for q in queues.values():
             q.sort(key=lambda t: self._ready_since[id(t.token)])
-        node = self._pick_node(queues)
-        prepared = self.engine.prepare(queues[node])
-        if not prepared:  # every task declined; they stay ready
+        selection = self._select_prepared(queues)
+        node, prepared = selection
+        if not prepared:
             self._record(node, [], (), 0.0, [], admitted, queues)
-            return True
+            return True  # deferred work remains ready; callers may retry later
 
         batch = self._fill_batch(prepared)
         waits = tuple(max(0.0, now - self._ready_since[id(p.task.token)]) for p in batch)
@@ -139,14 +140,36 @@ class Scheduler:
         return rounds
 
     # --------------------------------------------------------- policies
-    def _pick_node(self, queues: Dict[str, List[Task]]) -> str:
-        nodes = sorted(queues)
+    def _select_prepared(self, queues):
+        """Oldest executable row wins; declined heads cannot lend it their age.
+
+        Normal ready queues need one preparation. Only blocked/partially blocked
+        queues require looking farther; raw head ages bound unseen priorities.
+        """
+        nodes = list(queues)
         if self.config.policy == "round_robin":
-            node = nodes[self._rr % len(nodes)]
-            self._rr += 1
-            return node
-        # oldest: the queue whose head has waited longest (ties: name order)
-        return min(nodes, key=lambda n: (self._ready_since[id(queues[n][0].token)], n))
+            nodes.sort()
+            start = self._rr % len(nodes)
+            order = nodes[start:]+nodes[:start]
+        else:
+            order = sorted(nodes, key=lambda n: (self._ready_since[id(queues[n][0].token)], n))
+        best, priority = None, None
+        for node in order:
+            raw = (self._ready_since[id(queues[node][0].token)], node)
+            if self.config.policy == "oldest" and priority is not None and priority <= raw:
+                break
+            prepared = self.engine.prepare(queues[node])
+            if not prepared:
+                continue
+            if self.config.policy == "round_robin":
+                self._rr = (nodes.index(node)+1) % len(nodes)
+                return node, prepared
+            candidate = (self._ready_since[id(prepared[0].task.token)], node)
+            if priority is None or candidate < priority:
+                best, priority = (node, prepared), candidate
+        if self.config.policy == "round_robin":
+            self._rr = (start+1) % len(nodes)
+        return best if best is not None else (order[0], [])
 
     def _fill_batch(self, prepared: List[Prepared]) -> List[Prepared]:
         """Oldest task's compatibility group, filled in age order within limits."""

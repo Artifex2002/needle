@@ -1,0 +1,38 @@
+[ 25%] Building NVCC (Device) object CMakeFiles/ndarray_backend_cuda.dir/src/ndarray_backend_cuda_generated_ndarray_backend_cuda.cu.o
+[ 50%] Building CXX object CMakeFiles/ndarray_backend_cpu.dir/src/ndarray_backend_cpu.cc.o
+In file included from /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h:33,
+                 from /usr/include/c++/13/bits/allocator.h:46,
+                 from /usr/include/c++/13/bits/forward_list.h:40,
+                 from /usr/include/c++/13/forward_list:40,
+                 from /content/needle-step3-2nll7fx5/needle-env/lib/python3.11/site-packages/pybind11/include/pybind11/detail/common.h:317,
+                 from /content/needle-step3-2nll7fx5/needle-env/lib/python3.11/site-packages/pybind11/include/pybind11/attr.h:13,
+                 from /content/needle-step3-2nll7fx5/needle-env/lib/python3.11/site-packages/pybind11/include/pybind11/detail/class.h:12,
+                 from /content/needle-step3-2nll7fx5/needle-env/lib/python3.11/site-packages/pybind11/include/pybind11/pybind11.h:12,
+                 from /content/needle-step3-2nll7fx5/needle-env/lib/python3.11/site-packages/pybind11/include/pybind11/numpy.h:12,
+                 from /content/needle-step3-2nll7fx5/needle/needle_implementation/src/ndarray_backend_cpu.cc:1:
+In member function ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = int]’,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = int]’ at /usr/include/c++/13/bits/alloc_traits.h:517:23,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_deallocate(pointer, std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/13/bits/stl_vector.h:390:19,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::~_Vector_base() [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/13/bits/stl_vector.h:369:15,
+    inlined from ‘std::vector<_Tp, _Alloc>::~vector() [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/13/bits/stl_vector.h:738:7,
+    inlined from ‘void needle::cpu::StridedApply(const std::vector<int>&, const std::vector<int>&, size_t, F) [with F = Compact(const AlignedArray&, AlignedArray*, std::vector<int>, std::vector<int>, size_t)::<lambda(size_t, size_t)>]’ at /content/needle-step3-2nll7fx5/needle/needle_implementation/src/ndarray_backend_cpu.cc:70:1,
+    inlined from ‘void needle::cpu::Compact(const AlignedArray&, AlignedArray*, std::vector<int>, std::vector<int>, size_t)’ at /content/needle-step3-2nll7fx5/needle/needle_implementation/src/ndarray_backend_cpu.cc:104:17:
+/usr/include/c++/13/bits/new_allocator.h:172:33: warning: ‘void operator delete(void*)’ called on pointer ‘<unknown>’ with nonzero offset [4, 9223372036854775804] [-Wfree-nonheap-object]
+  172 |         _GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+      |                                 ^
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = int]’,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = int]’ at /usr/include/c++/13/bits/alloc_traits.h:482:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/13/bits/stl_vector.h:381:33,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/13/bits/stl_vector.h:378:7,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_create_storage(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/13/bits/stl_vector.h:398:44,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::_Vector_base(std::size_t, const allocator_type&) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/13/bits/stl_vector.h:335:26,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(size_type, const value_type&, const allocator_type&) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/13/bits/stl_vector.h:571:47,
+    inlined from ‘void needle::cpu::StridedApply(const std::vector<int>&, const std::vector<int>&, size_t, F) [with F = Compact(const AlignedArray&, AlignedArray*, std::vector<int>, std::vector<int>, size_t)::<lambda(size_t, size_t)>]’ at /content/needle-step3-2nll7fx5/needle/needle_implementation/src/ndarray_backend_cpu.cc:60:24,
+    inlined from ‘void needle::cpu::Compact(const AlignedArray&, AlignedArray*, std::vector<int>, std::vector<int>, size_t)’ at /content/needle-step3-2nll7fx5/needle/needle_implementation/src/ndarray_backend_cpu.cc:104:17:
+/usr/include/c++/13/bits/new_allocator.h:151:55: note: returned from ‘void* operator new(std::size_t)’
+  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                       ^
+[ 75%] Linking CXX shared module /content/needle-step3-2nll7fx5/needle/needle_implementation/python/needle/backend_ndarray/ndarray_backend_cpu.cpython-311-x86_64-linux-gnu.so
+[ 75%] Built target ndarray_backend_cpu
+[100%] Linking CXX shared module /content/needle-step3-2nll7fx5/needle/needle_implementation/python/needle/backend_ndarray/ndarray_backend_cuda.cpython-311-x86_64-linux-gnu.so
+[100%] Built target ndarray_backend_cuda

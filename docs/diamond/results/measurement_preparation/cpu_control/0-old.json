@@ -1,0 +1,183 @@
+{
+  "purpose": "Small CPU instrumentation-cost control; no scheduler/GPU speedup claim.",
+  "binary": "/tmp/needle-step4-controls/old/needle/backend_ndarray/ndarray_backend_cpu.cpython-313-darwin.so",
+  "binary_sha256": "b4f39ec92c88016ba8686172e93b8a9deee56d43f28bfe899b476b53ff2ac600",
+  "has_native_counters": false,
+  "allocation_free_100000_seconds": [
+    0.03830058300081873,
+    0.03700291599670891,
+    0.0367662909993669,
+    0.03603754199866671,
+    0.03711891700368142
+  ],
+  "benchmark": {
+    "meta": {
+      "timestamp": "2026-12-01T23:25:52+00:00",
+      "command": "needle_implementation/tools/measurement_cpu_control.py --out /Users/ashutoshpanda/Documents/Projects/needle/.reference/diamond/measurement-cpu-control/0-old.json",
+      "python": "3.13.9",
+      "numpy": "2.4.1",
+      "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+      "cpu_count": 8,
+      "NEEDLE_BACKEND": "nd",
+      "git_commit": null,
+      "git_dirty": false,
+      "benchmark_schema": 2,
+      "execution_order": [
+        {
+          "workload": "equal",
+          "repeat": 0,
+          "executors": [
+            "handwritten"
+          ]
+        }
+      ],
+      "output_unit": "frames",
+      "evaluation_unit": "denoiser_rows",
+      "evaluation_nodes": [
+        "denoise_step"
+      ],
+      "timing": "synchronous CPU wall clock; no per-component output readback",
+      "memory": "tracemalloc Python-tracked allocations only; native/device bytes unavailable"
+    },
+    "config": {
+      "executors": [
+        "handwritten"
+      ],
+      "max_active": 8,
+      "max_batch_requests": null,
+      "warmup": 1,
+      "repeats": 1,
+      "virtual_idle": true,
+      "memory": false,
+      "check_results": true,
+      "seed": 0
+    },
+    "spec": "diamond_rollout",
+    "runs": [
+      {
+        "workload": {
+          "name": "equal",
+          "requests": 1,
+          "params": {
+            "n": 1,
+            "limits": {}
+          },
+          "last_arrival_s": 0.0
+        },
+        "executor": "handwritten",
+        "summary": {
+          "requests": 1,
+          "completed": 1,
+          "failed": 0,
+          "unfinished": 0,
+          "wall_s": 2.628886666003382,
+          "busy_s": 2.628886666003382,
+          "idle_s": 0.0,
+          "requests_per_s": 0.3803891635694856,
+          "outputs": 2,
+          "outputs_per_s": 0.7607783271389712,
+          "evals": 6,
+          "evals_per_s": 2.2823349814169136,
+          "latency_p50_s": 2.628885291000188,
+          "latency_p95_s": 2.628885291000188,
+          "latency_mean_s": 2.628885291000188,
+          "admission_wait_p50_s": 2.8330032364465296e-06,
+          "admission_wait_p95_s": 2.8330032364465296e-06,
+          "ttfo_p50_s": 1.3139166660039336,
+          "ttfo_p95_s": 1.3139166660039336,
+          "forwards": null,
+          "eval_forwards": 6,
+          "expected_outputs": 2,
+          "expected_evals": 6,
+          "work_counts_match": true,
+          "mean_batch_size": 1.0,
+          "mean_batch_requests": 1.0,
+          "batch_request_capacity": null,
+          "batch_occupancy": null,
+          "queue_wait_mean_s": null,
+          "queue_wait_p95_s": null,
+          "forward_time_s": null,
+          "scheduling_overhead_frac": null,
+          "max_batch_size": 1,
+          "peak_python_memory_mb": null,
+          "peak_native_memory_mb": null,
+          "peak_device_memory_mb": null
+        },
+        "repeats": [
+          {
+            "requests": 1,
+            "completed": 1,
+            "failed": 0,
+            "unfinished": 0,
+            "wall_s": 2.628886666003382,
+            "busy_s": 2.628886666003382,
+            "idle_s": 0.0,
+            "requests_per_s": 0.3803891635694856,
+            "outputs": 2,
+            "outputs_per_s": 0.7607783271389712,
+            "evals": 6,
+            "evals_per_s": 2.2823349814169136,
+            "latency_p50_s": 2.628885291000188,
+            "latency_p95_s": 2.628885291000188,
+            "latency_mean_s": 2.628885291000188,
+            "admission_wait_p50_s": 2.8330032364465296e-06,
+            "admission_wait_p95_s": 2.8330032364465296e-06,
+            "ttfo_p50_s": 1.3139166660039336,
+            "ttfo_p95_s": 1.3139166660039336,
+            "forwards": null,
+            "eval_forwards": 6,
+            "expected_outputs": 2,
+            "expected_evals": 6,
+            "work_counts_match": true,
+            "mean_batch_size": 1.0,
+            "mean_batch_requests": 1.0,
+            "batch_request_capacity": null,
+            "batch_occupancy": null,
+            "queue_wait_mean_s": null,
+            "queue_wait_p95_s": null,
+            "forward_time_s": null,
+            "scheduling_overhead_frac": null,
+            "max_batch_size": 1,
+            "peak_python_memory_mb": null,
+            "peak_native_memory_mb": null,
+            "peak_device_memory_mb": null
+          }
+        ],
+        "agrees_with": "handwritten",
+        "agree": true,
+        "mismatch": null,
+        "records": [
+          {
+            "request_id": "diamond-0",
+            "index": 0,
+            "arrival": 0.0,
+            "admitted": 2.8330032364465296e-06,
+            "first_output": 1.3139166660039336,
+            "finished": 2.628885291000188,
+            "status": "completed",
+            "digest": "a9b5bc178458"
+          }
+        ],
+        "traces": [],
+        "repetition_records": [
+          {
+            "repeat": 1,
+            "records": [
+              {
+                "request_id": "diamond-0",
+                "index": 0,
+                "arrival": 0.0,
+                "admitted": 2.8330032364465296e-06,
+                "first_output": 1.3139166660039336,
+                "finished": 2.628885291000188,
+                "status": "completed",
+                "digest": "a9b5bc178458"
+              }
+            ],
+            "traces": []
+          }
+        ]
+      }
+    ]
+  }
+}

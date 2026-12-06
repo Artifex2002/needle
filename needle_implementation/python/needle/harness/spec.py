@@ -29,10 +29,12 @@ class ModelSpec:
     ``horizon_loop`` /     names of the outer (frames / rollout) and inner
     ``budget_loop``        (denoise / refinement) loops; the workload generators
                            vary these.
-    ``device``             Needle device name, used for sync handling.
-    ``eval_nodes``         graph nodes whose runs count as model evaluations in
-                           benchmarks (e.g. only the denoiser, not bookkeeping
-                           nodes). ``None`` counts every node.
+    ``device``             Needle device name; current benchmark timing is CPU-only.
+    ``work_counts``        expected outputs/evaluation rows for a request.
+    ``evaluation_nodes``   graph nodes whose rows count as evaluations (default: all).
+    ``reference_with_stream`` ``(request, emit, evaluated) -> result``; emit each
+                           output when produced and report actual evaluated rows.
+    ``output_unit`` / ``evaluation_unit`` label semantic work units in reports.
     """
 
     name: str
@@ -45,7 +47,13 @@ class ModelSpec:
     device: str = "cpu"
     rtol: float = 1e-5
     atol: float = 1e-6
-    eval_nodes: Optional[Sequence[str]] = None
+    # Explicit benchmark semantics. Counts are per request, not inferred from
+    # loop names. Reference streaming must emit while computing, not afterward.
+    work_counts: Optional[Callable[[Request], Mapping[str, int]]] = None
+    evaluation_nodes: Optional[Sequence[str]] = None
+    reference_with_stream: Optional[Callable[[Request, Callable[[Any], None], Callable[[int], None]], Any]] = None
+    output_unit: str = "outputs"
+    evaluation_unit: str = "graph_node_rows"
 
     def request(self, index: int, loop_limits: Optional[Mapping[str, int]] = None) -> Request:
         limits = {**self.default_loop_limits, **(loop_limits or {})}

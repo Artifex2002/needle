@@ -87,3 +87,14 @@ Deliberately removing batching, the row limit, the request cap, or per-round adm
 ## Deferred
 - Freeing cursor intermediates after their last consumer within a Walk (a Stage 3 follow-up). It changes the Stage 2 interpreter's internals, so it's best done with Ashutosh, ideally once DIAMOND shows how much memory it actually costs.
 - Concurrent execution of independent ready nodes (e.g. on CUDA streams): rounds run one forward at a time.
+
+## Declined preparation and fairness
+
+Selection now uses the oldest *executable* row. A fully declined node cannot
+block a ready peer, and a declined old head cannot donate its age to younger
+executable rows. Raw queue-head timestamps bound how far oldest-first must look:
+the common non-declined case prepares only the selected node. Round robin skips
+fully declined nodes within its round. Declined rows retain their original age
+and retry on later rounds; a permanently blocked workload still needs a caller
+round limit or an external readiness change. Traces record one selection per
+round, including an empty selection when all rows decline.

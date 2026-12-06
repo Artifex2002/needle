@@ -1,0 +1,35 @@
+{
+  "status": "native APIs implemented and CPU-validated; CUDA compile/validation pending user-run Colab",
+  "parent_commit": "00633cf6197853c3e516fd08cd5da99d817117d9",
+  "cpu_tests": {
+    "ndarray": "419 passed, 25 skipped; 7.26s",
+    "numpy": "346 passed, 21 skipped; 4.38s"
+  },
+  "initial_numpy_issue": "synchronize did not recognize NumPy device repr needle.cpu(); fixed CPU alias and full suite passed",
+  "native_counter_cpp_concurrency": {
+    "updates": 20000,
+    "snapshot_reset_checks": 1000,
+    "passed": true
+  },
+  "cpu_extension_sha256": "712f6720622e40a89df325abdfc4fe285b6fef2c822984e64fbea3f3ee39e9dc",
+  "cpu_build_command": "PYTHONPATH=/tmp/needle-step4-build-deps cmake -S needle_implementation -B /tmp/needle-step4-build -DPython_EXECUTABLE=/opt/anaconda3/bin/python -DCMAKE_DISABLE_FIND_PACKAGE_CUDA=TRUE; cmake --build /tmp/needle-step4-build --parallel 2",
+  "numerical_kernel_regions_unchanged": true,
+  "cuda_compilation_performed": false,
+  "cuda_experiment_performed": false,
+  "gpu_measurement_tests_pending": 6,
+  "cuda_benchmark_guard_unchanged": true,
+  "cpu_cost_control": "cpu_control/summary.json",
+  "files_sha256": {
+    "needle_implementation/python/needle/measurement.py": "6bceb7c078e3a790f053e842deeb12aa7fbd57c89fe7803abdd6c16e6d33aa1a",
+    "needle_implementation/src/allocation_stats.h": "4e1ae9aa65a3cccf76f27f9814f1c1f54bcea4cabd9c0dc1f2a89a50b3ab8ad3",
+    "needle_implementation/src/allocation_stats_pybind.h": "b9f122e480fa4deb5dcf4833cbb396ec6ea0ad02666c47fb15e94c4d4a311ceb",
+    "needle_implementation/src/ndarray_backend_cpu.cc": "07af579e8b8f0f231020a410ec93ba50311ddb82964b397e2b25db8761ed5072",
+    "needle_implementation/src/ndarray_backend_cuda.cu": "7effce0f522349ec6844c5c2317846e5cb84c0c121642cf1cc1e75080920e7b5",
+    "needle_implementation/tests/backend/test_allocation_stats_header.py": "610d53ff6219e04420ba3b6c6cefe9a45ba1b3a5abe3b0710eabb1c197dc99b7",
+    "needle_implementation/tests/backend/test_measurement.py": "77dbddb71bf858612a948fc0b1541fad0f4887b68c33a85b05ec8fc9c01c1951",
+    "needle_implementation/tests/harness/test_measurement_timer.py": "47ecdd0becb778597d7088475b1f7d252de00830957b91a8a660f672a58d60a4",
+    "needle_implementation/tests/measurement/test_cuda_measurement.py": "3ac47e81de4564fc5f72d12353b5959bf052a11d7c4935caaef5e4fa0083f84b",
+    "needle_implementation/tools/diamond_measurement_check.py": "e01456cba5094f0e1467b582e7f19e2996dc8042572185b1cdf86f6d336ac868",
+    "needle_implementation/tools/measurement_cpu_control.py": "401cc57fd58d96a3fc897a30f9c3b77dd6e57b00b09b195355fefe9625db4f85"
+  }
+}

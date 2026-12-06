@@ -5,18 +5,20 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from devices import requested_device
+
 import needle as ndl
 from needle.models.diamond.sampling import EulerSampler, SamplerConfig, build_sigmas
 
 FIXTURES = Path(__file__).resolve().parents[3]/'docs/diamond/fixtures/a3_sampling'
 MANIFEST = json.loads((FIXTURES/'manifest.json').read_text())
-DEVICE = ndl.cpu()
+DEVICE = requested_device(ndl.cpu())
 pytestmark = pytest.mark.skipif(hasattr(DEVICE, 'enabled') and not DEVICE.enabled(),
                                 reason='native CPU backend is not built')
 
 
 def tensor(value):
-    return ndl.Tensor(value, device=ndl.cpu(), requires_grad=False)
+    return ndl.Tensor(value, device=DEVICE, requires_grad=False)
 
 
 class Probe:
@@ -37,7 +39,7 @@ class Probe:
 @pytest.mark.parametrize('count', MANIFEST['schedule_step_counts'])
 def test_reference_schedule(count):
     with np.load(FIXTURES/'arrays.npz') as arrays:
-        actual = build_sigmas(SamplerConfig(num_steps_denoising=count), ndl.cpu()).numpy()
+        actual = build_sigmas(SamplerConfig(num_steps_denoising=count), DEVICE).numpy()
         np.testing.assert_allclose(actual, arrays[f'sigmas/{count}'], rtol=2e-6, atol=1e-8)
         if count == 3:
             np.testing.assert_array_equal(actual, arrays[f'sigmas/{count}'])
@@ -50,7 +52,7 @@ def test_reference_rollout(case, monkeypatch):
         host = {key: arrays[f'{name}/{key}'].copy() for key in ('history', 'actions', 'next_actions', 'noises')}
         inputs = {key: tensor(value) for key, value in host.items()}
         probe = Probe()
-        sampler = EulerSampler(probe, SamplerConfig(num_steps_denoising=case['steps']), device=ndl.cpu())
+        sampler = EulerSampler(probe, SamplerConfig(num_steps_denoising=case['steps']), device=DEVICE)
         def forbidden(*args, **kwargs):
             raise AssertionError('host readback inside sampler')
         with monkeypatch.context() as guard:
@@ -79,4 +81,4 @@ def test_reject_unsupported_config(kwargs):
 @pytest.mark.parametrize('sigmas', [[5, .2, 0], [5, .2, .3, 0], [5, .2, .1, .01], [5, float('nan'), .1, 0]])
 def test_reject_bad_custom_schedule(sigmas):
     with pytest.raises(ValueError):
-        EulerSampler(Probe(), device=ndl.cpu(), sigmas=sigmas)
+        EulerSampler(Probe(), device=DEVICE, sigmas=sigmas)

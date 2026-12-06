@@ -1,0 +1,1 @@
+needle_implementation/tools/diamond_benchmark.py --requests 4 --frames 2 --repeats 3 --max-active 4 --batch-cap 2 --workloads mixed_budgets --executors continuous continuous_no_batching continuous_same_step --out .reference/diamond/compact-ablation-mixed-v1

@@ -143,3 +143,26 @@ Build against the existing engine and toy models now; rerun on DIAMOND when it l
 - Batching policy, fairness across queues, refill and tracing (Stage 4, Akshita).
 - Serving API, registry, config (Stage 5, Akshita).
 - Growing caches and recurrent state beyond bounded histories: the `StateSpec` / `StateHandle` interface leaves room for them.
+
+## Hardened ownership and result bounds
+
+`max_retained` reserves a result slot at admission, including initialization
+failure, until `result()` collects success/failure/cancellation. Thus active plus
+terminal reservations never exceed that cap; setting it below `max_active`
+limits admission. No result is dropped. A pending cancellation stays PENDING in
+the bounded pending queue if all result slots are occupied; it becomes CANCELLED
+at the next admission boundary with space and never executes. Consumers must
+collect terminal results to release backpressure.
+
+State ingress, staged writes, and reads own independent device snapshots.
+Mutating a returned tensor/list or the supplied initializer cannot commit state.
+Only `write`/`append` followed by successful commit changes it. Handles expire at
+commit. Scratch resets are allocated before committed values change. Compatible
+tensor ingestion avoids host conversion; snapshot isolation still costs device
+copies, including history reads. Shared state is copied once at engine creation
+and exposed through independent snapshots. This is a correctness contract, not a
+performance optimization. DIAMOND's explicit graph edges declare no StateSpec,
+so these state snapshots do not add copies to its denoiser path.
+
+See `tests/runtime/test_hardening.py` and the recorded negative control in
+`docs/diamond/runtime_hardening.md` at the repository root.

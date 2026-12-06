@@ -1,0 +1,4578 @@
+{
+  "purpose": "CPU diagnostic profile; not a throughput or speedup claim",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "numpy": "2.4.1",
+  "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "batches": {
+    "1": {
+      "unprofiled_seconds": [
+        0.5613102080242243,
+        0.5499318339861929,
+        0.548997166013578
+      ],
+      "unprofiled_median": 0.5499318339861929,
+      "primitive_profile_wall": 0.5588041250011884,
+      "primitives": {
+        "scalar_power": {
+          "calls": 53,
+          "seconds": 1.9709113985300064e-05
+        },
+        "scalar_add": {
+          "calls": 97,
+          "seconds": 0.0007813749834895134
+        },
+        "scalar_mul": {
+          "calls": 193,
+          "seconds": 0.0025378716527484357
+        },
+        "ewise_mul": {
+          "calls": 191,
+          "seconds": 0.0034047091321554035
+        },
+        "ewise_log": {
+          "calls": 1,
+          "seconds": 6.250047590583563e-07
+        },
+        "scalar_div": {
+          "calls": 100,
+          "seconds": 4.1535095078870654e-05
+        },
+        "compact": {
+          "calls": 998,
+          "seconds": 0.13551642431411892
+        },
+        "matmul": {
+          "calls": 50,
+          "seconds": 0.010424248845083639
+        },
+        "ewise_cos": {
+          "calls": 1,
+          "seconds": 1.2500095181167126e-06
+        },
+        "ewise_sin": {
+          "calls": 1,
+          "seconds": 9.999785106629133e-07
+        },
+        "ewise_setitem": {
+          "calls": 112,
+          "seconds": 0.017468959093093872
+        },
+        "ewise_eq": {
+          "calls": 1,
+          "seconds": 2.9199873097240925e-07
+        },
+        "ewise_add": {
+          "calls": 282,
+          "seconds": 0.003611786989495158
+        },
+        "scalar_maximum": {
+          "calls": 94,
+          "seconds": 0.0010642071429174393
+        },
+        "ewise_exp": {
+          "calls": 94,
+          "seconds": 0.011743249895516783
+        },
+        "ewise_div": {
+          "calls": 48,
+          "seconds": 0.0005470069299917668
+        },
+        "fill": {
+          "calls": 52,
+          "seconds": 0.0008418770739808679
+        },
+        "reduce_sum": {
+          "calls": 284,
+          "seconds": 0.002109792869305238
+        },
+        "matmul_tiled": {
+          "calls": 98,
+          "seconds": 0.3455712099967059
+        },
+        "reduce_max": {
+          "calls": 2,
+          "seconds": 4.033400909975171e-05
+        },
+        "ewise_floor": {
+          "calls": 1,
+          "seconds": 2.00001522898674e-06
+        }
+      },
+      "layouts": [
+        {
+          "m": 4096,
+          "n": 576,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 8,
+          "seconds": 0.13842087701777928
+        },
+        {
+          "m": 4096,
+          "n": 1152,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.10947774999658577
+        },
+        {
+          "m": 1024,
+          "n": 576,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 9,
+          "seconds": 0.03885483194608241
+        },
+        {
+          "m": 1024,
+          "n": 1152,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.02731979201780632
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            512,
+            72,
+            8,
+            8
+          ],
+          "strides": [
+            4608,
+            8,
+            576,
+            1
+          ],
+          "calls": 8,
+          "seconds": 0.012546333979116753
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            512,
+            144,
+            8,
+            8
+          ],
+          "strides": [
+            9216,
+            8,
+            1152,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.011239791027037427
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            128
+          ],
+          "strides": [
+            524288,
+            64,
+            1,
+            4096
+          ],
+          "calls": 9,
+          "seconds": 0.010817832924658433
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "strides": [
+            262144,
+            1,
+            4096,
+            64
+          ],
+          "calls": 17,
+          "seconds": 0.010738211014540866
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            2,
+            32,
+            64,
+            64
+          ],
+          "strides": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 16,
+          "seconds": 0.010553335101576522
+        },
+        {
+          "m": 256,
+          "n": 576,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 9,
+          "seconds": 0.009639751020586118
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "strides": [
+            64,
+            1,
+            0,
+            0
+          ],
+          "calls": 16,
+          "seconds": 0.009429458063095808
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            4,
+            32,
+            64,
+            64
+          ],
+          "strides": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.008088375005172566
+        },
+        {
+          "m": 4096,
+          "n": 576,
+          "p": 3,
+          "primitive": "matmul",
+          "calls": 1,
+          "seconds": 0.0076503749878611416
+        },
+        {
+          "m": 4096,
+          "n": 128,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.007510418014135212
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            128,
+            64,
+            64
+          ],
+          "strides": [
+            128,
+            1,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.007163958944147453
+        },
+        {
+          "m": 256,
+          "n": 1152,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.006785584060708061
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "strides": [
+            262144,
+            64,
+            1,
+            4096
+          ],
+          "calls": 10,
+          "seconds": 0.006054083904018626
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            278784,
+            4224,
+            64,
+            4224,
+            64,
+            1
+          ],
+          "calls": 9,
+          "seconds": 0.005366001074435189
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            128,
+            72,
+            8,
+            8
+          ],
+          "strides": [
+            4608,
+            8,
+            576,
+            1
+          ],
+          "calls": 9,
+          "seconds": 0.003744709974853322
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            3,
+            3,
+            128
+          ],
+          "strides": [
+            557568,
+            8448,
+            128,
+            8448,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.003735166974365711
+        },
+        {
+          "m": 64,
+          "n": 576,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 12,
+          "seconds": 0.0032121229742188007
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "strides": [
+            65536,
+            1,
+            2048,
+            64
+          ],
+          "calls": 17,
+          "seconds": 0.002671330963494256
+        },
+        {
+          "m": 4096,
+          "n": 135,
+          "p": 64,
+          "primitive": "matmul",
+          "calls": 1,
+          "seconds": 0.0025872080004774034
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            32,
+            32,
+            128
+          ],
+          "strides": [
+            131072,
+            32,
+            1,
+            1024
+          ],
+          "calls": 9,
+          "seconds": 0.0025812909880187362
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            512,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 14,
+          "seconds": 0.0025203750119544566
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            128,
+            144,
+            8,
+            8
+          ],
+          "strides": [
+            9216,
+            8,
+            1152,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.0025071670243050903
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            2,
+            32,
+            32,
+            32
+          ],
+          "strides": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 14,
+          "seconds": 0.002364374988246709
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            32,
+            32
+          ],
+          "strides": [
+            64,
+            1,
+            0,
+            0
+          ],
+          "calls": 14,
+          "seconds": 0.002152624976588413
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            4,
+            32,
+            32,
+            32
+          ],
+          "strides": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.0020364599768072367
+        },
+        {
+          "m": 1024,
+          "n": 128,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.001870208972832188
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            128,
+            32,
+            32
+          ],
+          "strides": [
+            128,
+            1,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.0018393320206087083
+        },
+        {
+          "m": 64,
+          "n": 1152,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.0017005830013658851
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            32,
+            32,
+            64
+          ],
+          "strides": [
+            65536,
+            32,
+            1,
+            1024
+          ],
+          "calls": 9,
+          "seconds": 0.0013233339705038816
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            512,
+            16,
+            8,
+            8
+          ],
+          "strides": [
+            1024,
+            8,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.0011065019643865526
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            72,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 38,
+          "seconds": 0.000925167027162388
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            32,
+            72,
+            8,
+            8
+          ],
+          "strides": [
+            4608,
+            8,
+            576,
+            1
+          ],
+          "calls": 9,
+          "seconds": 0.0009167079988401383
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            32,
+            2,
+            32,
+            2
+          ],
+          "strides": [
+            65536,
+            1024,
+            32,
+            0,
+            1,
+            0
+          ],
+          "calls": 1,
+          "seconds": 0.0008637919963803142
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            32,
+            32,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            73984,
+            2176,
+            64,
+            2176,
+            64,
+            1
+          ],
+          "calls": 8,
+          "seconds": 0.0008010000456124544
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            16,
+            16,
+            128
+          ],
+          "strides": [
+            32768,
+            16,
+            1,
+            256
+          ],
+          "calls": 9,
+          "seconds": 0.0006560399488080293
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            128,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 15,
+          "seconds": 0.0006488750514108688
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            144,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 12,
+          "seconds": 0.0006442080484703183
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            32,
+            32,
+            3,
+            3,
+            128
+          ],
+          "strides": [
+            147968,
+            4352,
+            128,
+            4352,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.0006368750182446092
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "strides": [
+            16384,
+            1,
+            1024,
+            64
+          ],
+          "calls": 17,
+          "seconds": 0.0006315808859653771
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            32,
+            144,
+            8,
+            8
+          ],
+          "strides": [
+            9216,
+            8,
+            1152,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.0006005839968565851
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            2,
+            32,
+            16,
+            16
+          ],
+          "strides": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 14,
+          "seconds": 0.0005824589461553842
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            16,
+            16
+          ],
+          "strides": [
+            64,
+            1,
+            0,
+            0
+          ],
+          "calls": 14,
+          "seconds": 0.0005274999421089888
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            4,
+            32,
+            16,
+            16
+          ],
+          "strides": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.0005002919933758676
+        },
+        {
+          "m": 256,
+          "n": 128,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.0004659589903894812
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            128,
+            16,
+            16
+          ],
+          "strides": [
+            128,
+            1,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.00044766697101294994
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            64
+          ],
+          "strides": [
+            64,
+            0,
+            0,
+            1
+          ],
+          "calls": 15,
+          "seconds": 0.0004207909805700183
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            16,
+            16,
+            64
+          ],
+          "strides": [
+            16384,
+            16,
+            1,
+            256
+          ],
+          "calls": 9,
+          "seconds": 0.00033320902730338275
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            2,
+            32,
+            8,
+            8
+          ],
+          "strides": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 26,
+          "seconds": 0.0003005840990226716
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            64,
+            64
+          ],
+          "strides": [
+            512,
+            64,
+            1,
+            0
+          ],
+          "calls": 4,
+          "seconds": 0.0002918739919550717
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            72,
+            8,
+            8
+          ],
+          "strides": [
+            4608,
+            8,
+            576,
+            1
+          ],
+          "calls": 12,
+          "seconds": 0.0002872910408768803
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "strides": [
+            64,
+            1,
+            0,
+            0
+          ],
+          "calls": 26,
+          "seconds": 0.0002683290222194046
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            128,
+            16,
+            8,
+            8
+          ],
+          "strides": [
+            1024,
+            8,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.00023295797291211784
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            8,
+            8
+          ],
+          "strides": [
+            4096,
+            1,
+            512,
+            64
+          ],
+          "calls": 22,
+          "seconds": 0.0002276659943163395
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            16,
+            2,
+            16,
+            2
+          ],
+          "strides": [
+            16384,
+            256,
+            16,
+            0,
+            1,
+            0
+          ],
+          "calls": 1,
+          "seconds": 0.00022474999423138797
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            1,
+            1,
+            128
+          ],
+          "strides": [
+            524288,
+            8192,
+            128,
+            8192,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.00020100001711398363
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            64
+          ],
+          "strides": [
+            4096,
+            8,
+            1,
+            64
+          ],
+          "calls": 19,
+          "seconds": 0.00018529201042838395
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 58,
+          "seconds": 0.000183535972610116
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            128
+          ],
+          "strides": [
+            8192,
+            8,
+            1,
+            64
+          ],
+          "calls": 9,
+          "seconds": 0.00016562498058192432
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            32,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 15,
+          "seconds": 0.0001574199995957315
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            3,
+            3,
+            15
+          ],
+          "strides": [
+            65340,
+            990,
+            15,
+            990,
+            15,
+            1
+          ],
+          "calls": 1,
+          "seconds": 0.0001469590060878545
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            15
+          ],
+          "strides": [
+            61440,
+            64,
+            1,
+            4096
+          ],
+          "calls": 1,
+          "seconds": 0.0001410839904565364
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            144,
+            8,
+            8
+          ],
+          "strides": [
+            9216,
+            8,
+            1152,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.0001380409812554717
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            4,
+            32,
+            8,
+            8
+          ],
+          "strides": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.00013358399155549705
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            16,
+            16,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            20736,
+            1152,
+            64,
+            1152,
+            64,
+            1
+          ],
+          "calls": 8,
+          "seconds": 0.00012741604587063193
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            16,
+            16,
+            3,
+            3,
+            128
+          ],
+          "strides": [
+            41472,
+            2304,
+            128,
+            2304,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.00012720897211693227
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            32,
+            32,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            278784,
+            8448,
+            128,
+            4224,
+            64,
+            1
+          ],
+          "calls": 1,
+          "seconds": 0.00012395897647365928
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            128,
+            8,
+            8
+          ],
+          "strides": [
+            128,
+            1,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.0001195410150103271
+        },
+        {
+          "m": 64,
+          "n": 128,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.00011716701555997133
+        },
+        {
+          "m": 1,
+          "n": 256,
+          "p": 128,
+          "primitive": "matmul",
+          "calls": 32,
+          "seconds": 0.00010441595804877579
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            32,
+            32,
+            64
+          ],
+          "strides": [
+            64,
+            0,
+            0,
+            1
+          ],
+          "calls": 15,
+          "seconds": 0.00010370905511081219
+        },
+        {
+          "m": 64,
+          "n": 64,
+          "p": 192,
+          "primitive": "matmul_tiled",
+          "calls": 2,
+          "seconds": 0.00010066700633615255
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            3,
+            64,
+            64
+          ],
+          "strides": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 3,
+          "seconds": 8.604195318184793e-05
+        },
+        {
+          "m": 1,
+          "n": 256,
+          "p": 256,
+          "primitive": "matmul",
+          "calls": 14,
+          "seconds": 8.11668869573623e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            16,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 12,
+          "seconds": 6.925201159901917e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            32,
+            16,
+            8,
+            8
+          ],
+          "strides": [
+            1024,
+            8,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 6.341800326481462e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            192,
+            8,
+            8
+          ],
+          "strides": [
+            12288,
+            1,
+            1536,
+            192
+          ],
+          "calls": 2,
+          "seconds": 5.929201142862439e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            64,
+            8
+          ],
+          "strides": [
+            12288,
+            512,
+            1,
+            64
+          ],
+          "calls": 6,
+          "seconds": 5.929201142862439e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            8,
+            2,
+            8,
+            2
+          ],
+          "strides": [
+            4096,
+            64,
+            8,
+            0,
+            1,
+            0
+          ],
+          "calls": 1,
+          "seconds": 5.816700286231935e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            32,
+            32,
+            1,
+            1,
+            128
+          ],
+          "strides": [
+            131072,
+            4096,
+            128,
+            4096,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 4.7792011173442006e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            64
+          ],
+          "strides": [
+            4096,
+            512,
+            1,
+            8
+          ],
+          "calls": 4,
+          "seconds": 3.88339685741812e-05
+        },
+        {
+          "m": 64,
+          "n": 64,
+          "p": 8,
+          "primitive": "matmul_tiled",
+          "calls": 16,
+          "seconds": 3.837302210740745e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            6400,
+            640,
+            64,
+            640,
+            64,
+            1
+          ],
+          "calls": 11,
+          "seconds": 3.587495302781463e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "strides": [
+            128,
+            64,
+            1
+          ],
+          "calls": 64,
+          "seconds": 3.4455821150913835e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            16,
+            16,
+            64
+          ],
+          "strides": [
+            64,
+            0,
+            0,
+            1
+          ],
+          "calls": 15,
+          "seconds": 3.424996975809336e-05
+        },
+        {
+          "m": 64,
+          "n": 64,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 2,
+          "seconds": 3.395802923478186e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            3,
+            64,
+            64
+          ],
+          "strides": [
+            12288,
+            1,
+            192,
+            3
+          ],
+          "calls": 1,
+          "seconds": 2.90420139208436e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            3,
+            3,
+            128
+          ],
+          "strides": [
+            12800,
+            1280,
+            128,
+            1280,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 2.4625012883916497e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            16,
+            16,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            73984,
+            4352,
+            128,
+            2176,
+            64,
+            1
+          ],
+          "calls": 1,
+          "seconds": 2.4250010028481483e-05
+        },
+        {
+          "m": 64,
+          "n": 8,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 16,
+          "seconds": 2.316691097803414e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            64
+          ],
+          "strides": [
+            64,
+            0,
+            0,
+            1
+          ],
+          "calls": 20,
+          "seconds": 2.2292864741757512e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64,
+            3
+          ],
+          "strides": [
+            3,
+            0,
+            0,
+            1
+          ],
+          "calls": 1,
+          "seconds": 2.2124993847683072e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            128
+          ],
+          "strides": [
+            0,
+            1
+          ],
+          "calls": 32,
+          "seconds": 2.0457053324207664e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            1,
+            8,
+            8
+          ],
+          "strides": [
+            64,
+            8,
+            8,
+            1
+          ],
+          "calls": 32,
+          "seconds": 1.8000078853219748e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            24,
+            8,
+            8
+          ],
+          "strides": [
+            1536,
+            8,
+            192,
+            1
+          ],
+          "calls": 2,
+          "seconds": 1.787496148608625e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            1
+          ],
+          "calls": 32,
+          "seconds": 1.7254933482035995e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            16,
+            8,
+            8
+          ],
+          "strides": [
+            1024,
+            8,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 1.6583013348281384e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            8,
+            24,
+            8
+          ],
+          "strides": [
+            1536,
+            8,
+            64,
+            1
+          ],
+          "calls": 2,
+          "seconds": 1.633301144465804e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 16,
+          "seconds": 1.5669938875362277e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64
+          ],
+          "strides": [
+            4096,
+            64,
+            1
+          ],
+          "calls": 16,
+          "seconds": 1.425005029886961e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            1,
+            128
+          ],
+          "strides": [
+            256,
+            128,
+            1
+          ],
+          "calls": 24,
+          "seconds": 1.2873992091044784e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            256
+          ],
+          "strides": [
+            0,
+            1
+          ],
+          "calls": 14,
+          "seconds": 1.0039919288828969e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            64
+          ],
+          "strides": [
+            512,
+            64,
+            1
+          ],
+          "calls": 16,
+          "seconds": 9.41494363360107e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            16,
+            16,
+            1,
+            1,
+            128
+          ],
+          "strides": [
+            32768,
+            2048,
+            128,
+            2048,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 9.332987247034907e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            8,
+            1,
+            8
+          ],
+          "strides": [
+            64,
+            8,
+            64,
+            1
+          ],
+          "calls": 16,
+          "seconds": 8.875940693542361e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            192
+          ],
+          "strides": [
+            192,
+            0,
+            0,
+            1
+          ],
+          "calls": 2,
+          "seconds": 4.04199818149209e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            1,
+            1,
+            64
+          ],
+          "strides": [
+            4096,
+            512,
+            64,
+            512,
+            64,
+            1
+          ],
+          "calls": 4,
+          "seconds": 3.6249984987080097e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            20736,
+            2304,
+            128,
+            1152,
+            64,
+            1
+          ],
+          "calls": 1,
+          "seconds": 3.416993422433734e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            1,
+            1,
+            128
+          ],
+          "strides": [
+            8192,
+            1024,
+            128,
+            1024,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 3.3329997677356005e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            4,
+            4
+          ],
+          "strides": [
+            0,
+            1
+          ],
+          "calls": 1,
+          "seconds": 8.330098353326321e-07
+        },
+        {
+          "m": 4,
+          "n": 4,
+          "p": 64,
+          "primitive": "matmul",
+          "calls": 1,
+          "seconds": 6.250047590583563e-07
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            4,
+            4
+          ],
+          "strides": [
+            1,
+            0
+          ],
+          "calls": 1,
+          "seconds": 5.839974619448185e-07
+        },
+        {
+          "m": 1,
+          "n": 1,
+          "p": 128,
+          "primitive": "matmul",
+          "calls": 1,
+          "seconds": 4.580069798976183e-07
+        }
+      ],
+      "cprofile_top_self": [
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.matmul_tiled>",
+          "primitive_calls": 98,
+          "calls": 98,
+          "self_seconds": 0.350337707,
+          "cumulative_seconds": 0.350337707
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.compact>",
+          "primitive_calls": 998,
+          "calls": 998,
+          "self_seconds": 0.13881210900000002,
+          "cumulative_seconds": 0.13881210900000002
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_setitem>",
+          "primitive_calls": 112,
+          "calls": 112,
+          "self_seconds": 0.017507084000000003,
+          "cumulative_seconds": 0.017507084000000003
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_exp>",
+          "primitive_calls": 94,
+          "calls": 94,
+          "self_seconds": 0.01189271,
+          "cumulative_seconds": 0.01189271
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.matmul>",
+          "primitive_calls": 50,
+          "calls": 50,
+          "self_seconds": 0.011403335,
+          "cumulative_seconds": 0.011403335
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 138,
+          "function": "compact_strides",
+          "primitive_calls": 8323,
+          "calls": 8323,
+          "self_seconds": 0.005030151,
+          "cumulative_seconds": 0.007099298
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 148,
+          "function": "make",
+          "primitive_calls": 5092,
+          "calls": 5092,
+          "self_seconds": 0.003902931,
+          "cumulative_seconds": 0.008847217000000001
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 101,
+          "function": "realize_cached_data",
+          "primitive_calls": 3652,
+          "calls": 6883,
+          "self_seconds": 0.0037482130000000002,
+          "cumulative_seconds": 0.586975553
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_add>",
+          "primitive_calls": 282,
+          "calls": 282,
+          "self_seconds": 0.0037387070000000004,
+          "cumulative_seconds": 0.0037387070000000004
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_mul>",
+          "primitive_calls": 191,
+          "calls": 191,
+          "self_seconds": 0.0033731290000000003,
+          "cumulative_seconds": 0.0033731290000000003
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 221,
+          "function": "is_compact",
+          "primitive_calls": 4750,
+          "calls": 4750,
+          "self_seconds": 0.002571584,
+          "cumulative_seconds": 0.007810279000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_mul>",
+          "primitive_calls": 193,
+          "calls": 193,
+          "self_seconds": 0.002440556,
+          "cumulative_seconds": 0.002440556
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 661,
+          "function": "<genexpr>",
+          "primitive_calls": 260,
+          "calls": 260,
+          "self_seconds": 0.002416492,
+          "cumulative_seconds": 0.002416492
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.reduce_sum>",
+          "primitive_calls": 284,
+          "calls": 284,
+          "self_seconds": 0.002103591,
+          "cumulative_seconds": 0.002103591
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/ops/ops_mathematic.py",
+          "line": 549,
+          "function": "compute",
+          "primitive_calls": 68,
+          "calls": 68,
+          "self_seconds": 0.002060613,
+          "cumulative_seconds": 0.460542167
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "primitive_calls": 30727,
+          "calls": 30727,
+          "self_seconds": 0.0017519100000000002,
+          "cumulative_seconds": 0.0017519100000000002
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 229,
+          "function": "compact",
+          "primitive_calls": 3836,
+          "calls": 3836,
+          "self_seconds": 0.001614221,
+          "cumulative_seconds": 0.14983683
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/nn/nn_basic.py",
+          "line": 73,
+          "function": "__call__",
+          "primitive_calls": 1,
+          "calls": 332,
+          "self_seconds": 0.0014047250000000001,
+          "cumulative_seconds": 0.6003562090000001
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 245,
+          "function": "make_const",
+          "primitive_calls": 2487,
+          "calls": 2487,
+          "self_seconds": 0.001324578,
+          "cumulative_seconds": 0.002045304
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method _functools.reduce>",
+          "primitive_calls": 8527,
+          "calls": 8527,
+          "self_seconds": 0.001245287,
+          "cumulative_seconds": 0.001245287
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 357,
+          "function": "__getitem__",
+          "primitive_calls": 270,
+          "calls": 270,
+          "self_seconds": 0.001169031,
+          "cumulative_seconds": 0.002155838
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_maximum>",
+          "primitive_calls": 94,
+          "calls": 94,
+          "self_seconds": 0.001116882,
+          "cumulative_seconds": 0.001116882
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 17,
+          "function": "prod",
+          "primitive_calls": 8527,
+          "calls": 8527,
+          "self_seconds": 0.001092151,
+          "cumulative_seconds": 0.0023374380000000003
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 438,
+          "function": "ewise_or_scalar",
+          "primitive_calls": 1006,
+          "calls": 1006,
+          "self_seconds": 0.001078727,
+          "cumulative_seconds": 0.026933152000000002
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 276,
+          "function": "permute",
+          "primitive_calls": 662,
+          "calls": 662,
+          "self_seconds": 0.00101336,
+          "cumulative_seconds": 0.0023568260000000002
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 235,
+          "function": "make_from_op",
+          "primitive_calls": 2530,
+          "calls": 2530,
+          "self_seconds": 0.0010129190000000001,
+          "cumulative_seconds": 0.5907398810000001
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 119,
+          "function": "_init",
+          "primitive_calls": 5111,
+          "calls": 5111,
+          "self_seconds": 0.000984402,
+          "cumulative_seconds": 0.002087048
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method __new__ of type object at 0x100d87388>",
+          "primitive_calls": 10201,
+          "calls": 10201,
+          "self_seconds": 0.000928277,
+          "cumulative_seconds": 0.000928277
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 34,
+          "function": "__getattr__",
+          "primitive_calls": 7011,
+          "calls": 7011,
+          "self_seconds": 0.0008485260000000001,
+          "cumulative_seconds": 0.0013908730000000002
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 171,
+          "function": "shape",
+          "primitive_calls": 17135,
+          "calls": 17135,
+          "self_seconds": 0.000824121,
+          "cumulative_seconds": 0.000824121
+        }
+      ],
+      "cprofile_total_seconds": 0.6011553749999999,
+      "profiled_outputs_identical": true,
+      "host_readback_guard": "passed"
+    },
+    "2": {
+      "unprofiled_seconds": [
+        1.1804159169842023,
+        1.1418371250038035,
+        1.1403309580055065
+      ],
+      "unprofiled_median": 1.1418371250038035,
+      "primitive_profile_wall": 1.1339829159842338,
+      "primitives": {
+        "scalar_power": {
+          "calls": 53,
+          "seconds": 2.420504461042583e-05
+        },
+        "scalar_add": {
+          "calls": 97,
+          "seconds": 0.0020317471062298864
+        },
+        "scalar_mul": {
+          "calls": 193,
+          "seconds": 0.006778744864277542
+        },
+        "ewise_mul": {
+          "calls": 191,
+          "seconds": 0.008650622970890254
+        },
+        "ewise_log": {
+          "calls": 1,
+          "seconds": 7.080088835209608e-07
+        },
+        "scalar_div": {
+          "calls": 100,
+          "seconds": 5.724906804971397e-05
+        },
+        "compact": {
+          "calls": 1158,
+          "seconds": 0.2829997772932984
+        },
+        "matmul": {
+          "calls": 50,
+          "seconds": 0.013065960025414824
+        },
+        "ewise_cos": {
+          "calls": 1,
+          "seconds": 2.334010787308216e-06
+        },
+        "ewise_sin": {
+          "calls": 1,
+          "seconds": 1.8749851733446121e-06
+        },
+        "ewise_setitem": {
+          "calls": 144,
+          "seconds": 0.03513620380545035
+        },
+        "ewise_eq": {
+          "calls": 1,
+          "seconds": 5.00003807246685e-07
+        },
+        "ewise_add": {
+          "calls": 282,
+          "seconds": 0.009056833805516362
+        },
+        "scalar_maximum": {
+          "calls": 94,
+          "seconds": 0.003248709166655317
+        },
+        "ewise_exp": {
+          "calls": 94,
+          "seconds": 0.024529082205845043
+        },
+        "ewise_div": {
+          "calls": 48,
+          "seconds": 0.0016387950163334608
+        },
+        "fill": {
+          "calls": 52,
+          "seconds": 0.0019066280219703913
+        },
+        "reduce_sum": {
+          "calls": 284,
+          "seconds": 0.004103525716345757
+        },
+        "matmul_tiled": {
+          "calls": 130,
+          "seconds": 0.6971651640778873
+        },
+        "reduce_max": {
+          "calls": 2,
+          "seconds": 7.987403660081327e-05
+        },
+        "ewise_floor": {
+          "calls": 1,
+          "seconds": 2.541986759752035e-06
+        }
+      },
+      "layouts": [
+        {
+          "m": 8192,
+          "n": 576,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 8,
+          "seconds": 0.2805750410188921
+        },
+        {
+          "m": 8192,
+          "n": 1152,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.22113804100081325
+        },
+        {
+          "m": 2048,
+          "n": 576,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 9,
+          "seconds": 0.07773529301630333
+        },
+        {
+          "m": 2048,
+          "n": 1152,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.05460479098837823
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1024,
+            72,
+            8,
+            8
+          ],
+          "strides": [
+            4608,
+            8,
+            576,
+            1
+          ],
+          "calls": 8,
+          "seconds": 0.03196808500797488
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1024,
+            144,
+            8,
+            8
+          ],
+          "strides": [
+            9216,
+            8,
+            1152,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.02245525101898238
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            64
+          ],
+          "strides": [
+            262144,
+            1,
+            4096,
+            64
+          ],
+          "calls": 17,
+          "seconds": 0.022298169031273574
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            128
+          ],
+          "strides": [
+            524288,
+            64,
+            1,
+            4096
+          ],
+          "calls": 9,
+          "seconds": 0.02197491700644605
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            2,
+            32,
+            64,
+            64
+          ],
+          "strides": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 16,
+          "seconds": 0.021407292952062562
+        },
+        {
+          "m": 512,
+          "n": 576,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 9,
+          "seconds": 0.019270250981207937
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            64
+          ],
+          "strides": [
+            64,
+            1,
+            0,
+            0
+          ],
+          "calls": 14,
+          "seconds": 0.017111791006755084
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            4,
+            32,
+            64,
+            64
+          ],
+          "strides": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.016339751047780737
+        },
+        {
+          "m": 8192,
+          "n": 128,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.015151291008805856
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            128,
+            64,
+            64
+          ],
+          "strides": [
+            128,
+            1,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.014602748997276649
+        },
+        {
+          "m": 512,
+          "n": 1152,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.013578373967902735
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            64
+          ],
+          "strides": [
+            262144,
+            64,
+            1,
+            4096
+          ],
+          "calls": 10,
+          "seconds": 0.012248001992702484
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            278784,
+            4224,
+            64,
+            4224,
+            64,
+            1
+          ],
+          "calls": 9,
+          "seconds": 0.011356124014128
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            3,
+            3,
+            128
+          ],
+          "strides": [
+            557568,
+            8448,
+            128,
+            8448,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.008653416996821761
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            256,
+            72,
+            8,
+            8
+          ],
+          "strides": [
+            4608,
+            8,
+            576,
+            1
+          ],
+          "calls": 9,
+          "seconds": 0.007912749948445708
+        },
+        {
+          "m": 8192,
+          "n": 576,
+          "p": 3,
+          "primitive": "matmul",
+          "calls": 1,
+          "seconds": 0.007550667010946199
+        },
+        {
+          "m": 128,
+          "n": 576,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 12,
+          "seconds": 0.006423540995456278
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1024,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 14,
+          "seconds": 0.0057117510586977005
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            32,
+            32
+          ],
+          "strides": [
+            65536,
+            1,
+            2048,
+            64
+          ],
+          "calls": 17,
+          "seconds": 0.005485207017045468
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            32,
+            32,
+            128
+          ],
+          "strides": [
+            131072,
+            32,
+            1,
+            1024
+          ],
+          "calls": 9,
+          "seconds": 0.00522671002545394
+        },
+        {
+          "m": 8192,
+          "n": 135,
+          "p": 64,
+          "primitive": "matmul",
+          "calls": 1,
+          "seconds": 0.005195582984015346
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            2,
+            32,
+            32,
+            32
+          ],
+          "strides": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 14,
+          "seconds": 0.004730080923764035
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            256,
+            144,
+            8,
+            8
+          ],
+          "strides": [
+            9216,
+            8,
+            1152,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.004360959021141753
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            32,
+            32
+          ],
+          "strides": [
+            64,
+            1,
+            0,
+            0
+          ],
+          "calls": 14,
+          "seconds": 0.004304041009163484
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            4,
+            32,
+            32,
+            32
+          ],
+          "strides": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.00406958200619556
+        },
+        {
+          "m": 2048,
+          "n": 128,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.003727750008692965
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            128,
+            32,
+            32
+          ],
+          "strides": [
+            128,
+            1,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.0036593340046238154
+        },
+        {
+          "m": 128,
+          "n": 1152,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.0033968329953495413
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            32,
+            32,
+            64
+          ],
+          "strides": [
+            65536,
+            32,
+            1,
+            1024
+          ],
+          "calls": 9,
+          "seconds": 0.0026573749782983214
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            64
+          ],
+          "strides": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "calls": 2,
+          "seconds": 0.0024390420003328472
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1024,
+            16,
+            8,
+            8
+          ],
+          "strides": [
+            1024,
+            8,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.002208168007200584
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            32,
+            32,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            73984,
+            2176,
+            64,
+            2176,
+            64,
+            1
+          ],
+          "calls": 8,
+          "seconds": 0.001990626013139263
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            64,
+            72,
+            8,
+            8
+          ],
+          "strides": [
+            4608,
+            8,
+            576,
+            1
+          ],
+          "calls": 9,
+          "seconds": 0.001883125922176987
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            64
+          ],
+          "strides": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "calls": 15,
+          "seconds": 0.0017316259327344596
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            32,
+            2,
+            32,
+            2
+          ],
+          "strides": [
+            65536,
+            1024,
+            32,
+            0,
+            1,
+            0
+          ],
+          "calls": 1,
+          "seconds": 0.0017185419856105
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            32,
+            32,
+            3,
+            3,
+            128
+          ],
+          "strides": [
+            147968,
+            4352,
+            128,
+            4352,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.0016774160030763596
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            16,
+            16,
+            128
+          ],
+          "strides": [
+            32768,
+            16,
+            1,
+            256
+          ],
+          "calls": 9,
+          "seconds": 0.001303331955568865
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            16,
+            16
+          ],
+          "strides": [
+            16384,
+            1,
+            1024,
+            64
+          ],
+          "calls": 17,
+          "seconds": 0.0012692939781118184
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            64,
+            144,
+            8,
+            8
+          ],
+          "strides": [
+            9216,
+            8,
+            1152,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.0012210000131744891
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            256,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 15,
+          "seconds": 0.0012191680434625596
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            2,
+            32,
+            16,
+            16
+          ],
+          "strides": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 14,
+          "seconds": 0.0011494590144138783
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            16,
+            16
+          ],
+          "strides": [
+            64,
+            1,
+            0,
+            0
+          ],
+          "calls": 14,
+          "seconds": 0.0010466290987096727
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            4,
+            32,
+            16,
+            16
+          ],
+          "strides": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.0009832909854594618
+        },
+        {
+          "m": 512,
+          "n": 128,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.0009351669868919998
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            72,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 38,
+          "seconds": 0.0009050010412465781
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            128,
+            16,
+            16
+          ],
+          "strides": [
+            128,
+            1,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.000891501025762409
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            16,
+            16,
+            64
+          ],
+          "strides": [
+            16384,
+            16,
+            1,
+            256
+          ],
+          "calls": 9,
+          "seconds": 0.0006657479971181601
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            64,
+            64
+          ],
+          "strides": [
+            512,
+            64,
+            1,
+            0
+          ],
+          "calls": 4,
+          "seconds": 0.0005816659540869296
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            2,
+            32,
+            8,
+            8
+          ],
+          "strides": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 26,
+          "seconds": 0.0005768730479758233
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            144,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 12,
+          "seconds": 0.0005756670725531876
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            1,
+            1,
+            128
+          ],
+          "strides": [
+            524288,
+            8192,
+            128,
+            8192,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.0005644159973599017
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            16,
+            72,
+            8,
+            8
+          ],
+          "strides": [
+            4608,
+            8,
+            576,
+            1
+          ],
+          "calls": 12,
+          "seconds": 0.0005287099920678884
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            16,
+            16,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            20736,
+            1152,
+            64,
+            1152,
+            64,
+            1
+          ],
+          "calls": 8,
+          "seconds": 0.00048100101412273943
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            256,
+            16,
+            8,
+            8
+          ],
+          "strides": [
+            1024,
+            8,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.0004636670055333525
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            16,
+            2,
+            16,
+            2
+          ],
+          "strides": [
+            16384,
+            256,
+            16,
+            0,
+            1,
+            0
+          ],
+          "calls": 1,
+          "seconds": 0.0004460829950403422
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            8,
+            8
+          ],
+          "strides": [
+            4096,
+            1,
+            512,
+            64
+          ],
+          "calls": 22,
+          "seconds": 0.00043733397615142167
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            8,
+            8
+          ],
+          "strides": [
+            64,
+            1,
+            0,
+            0
+          ],
+          "calls": 22,
+          "seconds": 0.00043516402365639806
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            64
+          ],
+          "strides": [
+            4096,
+            8,
+            1,
+            64
+          ],
+          "calls": 19,
+          "seconds": 0.0003569149994291365
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            128
+          ],
+          "strides": [
+            8192,
+            8,
+            1,
+            64
+          ],
+          "calls": 9,
+          "seconds": 0.0003253330651205033
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            3,
+            3,
+            15
+          ],
+          "strides": [
+            65340,
+            990,
+            15,
+            990,
+            15,
+            1
+          ],
+          "calls": 1,
+          "seconds": 0.00032016600016504526
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            64,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 15,
+          "seconds": 0.00031170700094662607
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            15
+          ],
+          "strides": [
+            61440,
+            64,
+            1,
+            4096
+          ],
+          "calls": 1,
+          "seconds": 0.00028762497822754085
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            16,
+            144,
+            8,
+            8
+          ],
+          "strides": [
+            9216,
+            8,
+            1152,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.00027783296536654234
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            4,
+            32,
+            8,
+            8
+          ],
+          "strides": [
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.0002624169865157455
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            32,
+            32,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            278784,
+            8448,
+            128,
+            4224,
+            64,
+            1
+          ],
+          "calls": 1,
+          "seconds": 0.0002553749945946038
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            16,
+            16,
+            3,
+            3,
+            128
+          ],
+          "strides": [
+            41472,
+            2304,
+            128,
+            2304,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.00023954201606102288
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            128,
+            8,
+            8
+          ],
+          "strides": [
+            128,
+            1,
+            0,
+            0
+          ],
+          "calls": 6,
+          "seconds": 0.00023408301058225334
+        },
+        {
+          "m": 128,
+          "n": 128,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 3,
+          "seconds": 0.00023345800582319498
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 66,
+          "seconds": 0.0002039220416918397
+        },
+        {
+          "m": 128,
+          "n": 64,
+          "p": 192,
+          "primitive": "matmul_tiled",
+          "calls": 2,
+          "seconds": 0.0002026250003837049
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            16,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 36,
+          "seconds": 0.00020058496738784015
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            32,
+            32,
+            64
+          ],
+          "strides": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "calls": 15,
+          "seconds": 0.00017929304158315063
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            3,
+            64,
+            64
+          ],
+          "strides": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "calls": 3,
+          "seconds": 0.00017754200962372124
+        },
+        {
+          "m": 2,
+          "n": 256,
+          "p": 128,
+          "primitive": "matmul",
+          "calls": 32,
+          "seconds": 0.00017471000319346786
+        },
+        {
+          "m": 2,
+          "n": 256,
+          "p": 256,
+          "primitive": "matmul",
+          "calls": 14,
+          "seconds": 0.00014362501678988338
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            64,
+            16,
+            8,
+            8
+          ],
+          "strides": [
+            1024,
+            8,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.00011712397099472582
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            192,
+            8,
+            8
+          ],
+          "strides": [
+            12288,
+            1,
+            1536,
+            192
+          ],
+          "calls": 2,
+          "seconds": 0.00011683296179398894
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            64,
+            8
+          ],
+          "strides": [
+            12288,
+            512,
+            1,
+            64
+          ],
+          "calls": 6,
+          "seconds": 0.00011474898201413453
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            32,
+            32,
+            1,
+            1,
+            128
+          ],
+          "strides": [
+            131072,
+            4096,
+            128,
+            4096,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 0.00011425098637118936
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            8,
+            2,
+            8,
+            2
+          ],
+          "strides": [
+            4096,
+            64,
+            8,
+            0,
+            1,
+            0
+          ],
+          "calls": 1,
+          "seconds": 0.00011125000310130417
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            8,
+            8
+          ],
+          "strides": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "calls": 4,
+          "seconds": 7.90000194683671e-05
+        },
+        {
+          "m": 64,
+          "n": 64,
+          "p": 8,
+          "primitive": "matmul_tiled",
+          "calls": 32,
+          "seconds": 7.816404104232788e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            64
+          ],
+          "strides": [
+            4096,
+            512,
+            1,
+            8
+          ],
+          "calls": 4,
+          "seconds": 7.499902858398855e-05
+        },
+        {
+          "m": 128,
+          "n": 64,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 2,
+          "seconds": 6.72510068397969e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            6400,
+            640,
+            64,
+            640,
+            64,
+            1
+          ],
+          "calls": 11,
+          "seconds": 6.233400199562311e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            3,
+            64,
+            64
+          ],
+          "strides": [
+            12288,
+            1,
+            192,
+            3
+          ],
+          "calls": 1,
+          "seconds": 6.162500358186662e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            16,
+            16,
+            64
+          ],
+          "strides": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "calls": 15,
+          "seconds": 6.133201532065868e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            16,
+            16,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            73984,
+            4352,
+            128,
+            2176,
+            64,
+            1
+          ],
+          "calls": 1,
+          "seconds": 5.629201768897474e-05
+        },
+        {
+          "m": 64,
+          "n": 8,
+          "p": 64,
+          "primitive": "matmul_tiled",
+          "calls": 32,
+          "seconds": 4.7293055104091763e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            64,
+            64,
+            3
+          ],
+          "strides": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "calls": 1,
+          "seconds": 4.016701132059097e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            1,
+            64
+          ],
+          "strides": [
+            128,
+            64,
+            1
+          ],
+          "calls": 64,
+          "seconds": 3.966715303249657e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            1,
+            8,
+            8
+          ],
+          "strides": [
+            64,
+            8,
+            8,
+            1
+          ],
+          "calls": 64,
+          "seconds": 3.570987610146403e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            1
+          ],
+          "calls": 64,
+          "seconds": 3.345709410496056e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            64,
+            64
+          ],
+          "strides": [
+            4096,
+            64,
+            1
+          ],
+          "calls": 32,
+          "seconds": 3.1085044611245394e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            16,
+            8,
+            24,
+            8
+          ],
+          "strides": [
+            1536,
+            8,
+            64,
+            1
+          ],
+          "calls": 2,
+          "seconds": 3.087500226683915e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            16,
+            16,
+            8,
+            8
+          ],
+          "strides": [
+            1024,
+            8,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 3.070800448767841e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            8,
+            8
+          ],
+          "strides": [
+            512,
+            8,
+            64,
+            1
+          ],
+          "calls": 32,
+          "seconds": 2.983503509312868e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            64
+          ],
+          "strides": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "calls": 20,
+          "seconds": 2.9207963962107897e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            3,
+            3,
+            128
+          ],
+          "strides": [
+            12800,
+            1280,
+            128,
+            1280,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 2.5208020815625787e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            128
+          ],
+          "strides": [
+            0,
+            1
+          ],
+          "calls": 32,
+          "seconds": 2.2585998522117734e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            16,
+            16,
+            1,
+            1,
+            128
+          ],
+          "strides": [
+            32768,
+            2048,
+            128,
+            2048,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 1.9917992176488042e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            8,
+            1,
+            8
+          ],
+          "strides": [
+            64,
+            8,
+            64,
+            1
+          ],
+          "calls": 32,
+          "seconds": 1.7835060134530067e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            24,
+            8,
+            8
+          ],
+          "strides": [
+            1536,
+            8,
+            192,
+            1
+          ],
+          "calls": 2,
+          "seconds": 1.7707992810755968e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            1,
+            8,
+            64
+          ],
+          "strides": [
+            512,
+            64,
+            1
+          ],
+          "calls": 32,
+          "seconds": 1.604092540219426e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            1,
+            128
+          ],
+          "strides": [
+            256,
+            128,
+            1
+          ],
+          "calls": 24,
+          "seconds": 1.5959900338202715e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            256
+          ],
+          "strides": [
+            0,
+            1
+          ],
+          "calls": 14,
+          "seconds": 1.2293021427467465e-05
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            3,
+            3,
+            64
+          ],
+          "strides": [
+            20736,
+            2304,
+            128,
+            1152,
+            64,
+            1
+          ],
+          "calls": 1,
+          "seconds": 5.874986527487636e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            192
+          ],
+          "strides": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "calls": 2,
+          "seconds": 5.624984623864293e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            1,
+            1,
+            128
+          ],
+          "strides": [
+            8192,
+            1024,
+            128,
+            1024,
+            128,
+            1
+          ],
+          "calls": 3,
+          "seconds": 5.291978595778346e-06
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            2,
+            8,
+            8,
+            1,
+            1,
+            64
+          ],
+          "strides": [
+            4096,
+            512,
+            64,
+            512,
+            64,
+            1
+          ],
+          "calls": 4,
+          "seconds": 4.458008334040642e-06
+        },
+        {
+          "m": 8,
+          "n": 4,
+          "p": 64,
+          "primitive": "matmul",
+          "calls": 1,
+          "seconds": 7.080088835209608e-07
+        },
+        {
+          "m": 2,
+          "n": 1,
+          "p": 128,
+          "primitive": "matmul",
+          "calls": 1,
+          "seconds": 6.67001586407423e-07
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            4
+          ],
+          "strides": [
+            1,
+            0
+          ],
+          "calls": 1,
+          "seconds": 6.250047590583563e-07
+        },
+        {
+          "primitive": "compact",
+          "shape": [
+            8,
+            4
+          ],
+          "strides": [
+            0,
+            1
+          ],
+          "calls": 1,
+          "seconds": 6.250047590583563e-07
+        }
+      ],
+      "cprofile_top_self": [
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.matmul_tiled>",
+          "primitive_calls": 130,
+          "calls": 130,
+          "self_seconds": 0.697058878,
+          "cumulative_seconds": 0.697058878
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.compact>",
+          "primitive_calls": 1158,
+          "calls": 1158,
+          "self_seconds": 0.286105489,
+          "cumulative_seconds": 0.286105489
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_setitem>",
+          "primitive_calls": 144,
+          "calls": 144,
+          "self_seconds": 0.035255909,
+          "cumulative_seconds": 0.035255909
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_exp>",
+          "primitive_calls": 94,
+          "calls": 94,
+          "self_seconds": 0.024614703,
+          "cumulative_seconds": 0.024614703
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.matmul>",
+          "primitive_calls": 50,
+          "calls": 50,
+          "self_seconds": 0.02249075,
+          "cumulative_seconds": 0.02249075
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_add>",
+          "primitive_calls": 282,
+          "calls": 282,
+          "self_seconds": 0.009392056000000001,
+          "cumulative_seconds": 0.009392056000000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_mul>",
+          "primitive_calls": 191,
+          "calls": 191,
+          "self_seconds": 0.008751257,
+          "cumulative_seconds": 0.008751257
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/autograd.py",
+          "line": 101,
+          "function": "realize_cached_data",
+          "primitive_calls": 3652,
+          "calls": 6883,
+          "self_seconds": 0.007888628,
+          "cumulative_seconds": 1.160219587
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/ops/ops_mathematic.py",
+          "line": 549,
+          "function": "compute",
+          "primitive_calls": 68,
+          "calls": 68,
+          "self_seconds": 0.007879227,
+          "cumulative_seconds": 0.916164623
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_mul>",
+          "primitive_calls": 193,
+          "calls": 193,
+          "self_seconds": 0.007366874000000001,
+          "cumulative_seconds": 0.007366874000000001
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/nn/nn_basic.py",
+          "line": 73,
+          "function": "__call__",
+          "primitive_calls": 1,
+          "calls": 332,
+          "self_seconds": 0.006911611000000001,
+          "cumulative_seconds": 1.188401958
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 138,
+          "function": "compact_strides",
+          "primitive_calls": 9027,
+          "calls": 9027,
+          "self_seconds": 0.005797732000000001,
+          "cumulative_seconds": 0.008148656
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 148,
+          "function": "make",
+          "primitive_calls": 5604,
+          "calls": 5604,
+          "self_seconds": 0.0046479220000000005,
+          "cumulative_seconds": 0.010266894
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.reduce_sum>",
+          "primitive_calls": 284,
+          "calls": 284,
+          "self_seconds": 0.004068287,
+          "cumulative_seconds": 0.004068287
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/nn/nn_conv.py",
+          "line": 42,
+          "function": "forward",
+          "primitive_calls": 68,
+          "calls": 68,
+          "self_seconds": 0.0037430450000000004,
+          "cumulative_seconds": 0.9372884960000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_maximum>",
+          "primitive_calls": 94,
+          "calls": 94,
+          "self_seconds": 0.0036004160000000004,
+          "cumulative_seconds": 0.0036004160000000004
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 221,
+          "function": "is_compact",
+          "primitive_calls": 5134,
+          "calls": 5134,
+          "self_seconds": 0.0029540290000000004,
+          "cumulative_seconds": 0.008929617
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/models/diamond/blocks.py",
+          "line": 106,
+          "function": "forward",
+          "primitive_calls": 22,
+          "calls": 22,
+          "self_seconds": 0.002413985,
+          "cumulative_seconds": 1.0511048330000001
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.scalar_add>",
+          "primitive_calls": 97,
+          "calls": 97,
+          "self_seconds": 0.002038458,
+          "cumulative_seconds": 0.002038458
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<method 'append' of 'list' objects>",
+          "primitive_calls": 32903,
+          "calls": 32903,
+          "self_seconds": 0.0019714240000000003,
+          "cumulative_seconds": 0.0019714240000000003
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 229,
+          "function": "compact",
+          "primitive_calls": 4092,
+          "calls": 4092,
+          "self_seconds": 0.0019324400000000001,
+          "cumulative_seconds": 0.299035098
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.fill>",
+          "primitive_calls": 52,
+          "calls": 52,
+          "self_seconds": 0.001879709,
+          "cumulative_seconds": 0.001879709
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method needle.backend_ndarray.ndarray_backend_cpu.ewise_div>",
+          "primitive_calls": 48,
+          "calls": 48,
+          "self_seconds": 0.001846961,
+          "cumulative_seconds": 0.001846961
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 357,
+          "function": "__getitem__",
+          "primitive_calls": 366,
+          "calls": 366,
+          "self_seconds": 0.001605906,
+          "cumulative_seconds": 0.002901771
+        },
+        {
+          "file": "~",
+          "line": 0,
+          "function": "<built-in method _functools.reduce>",
+          "primitive_calls": 9327,
+          "calls": 9327,
+          "self_seconds": 0.001425019,
+          "cumulative_seconds": 0.001425019
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/models/diamond/model.py",
+          "line": 38,
+          "function": "forward",
+          "primitive_calls": 1,
+          "calls": 1,
+          "self_seconds": 0.0012344160000000001,
+          "cumulative_seconds": 1.187401583
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 17,
+          "function": "prod",
+          "primitive_calls": 9327,
+          "calls": 9327,
+          "self_seconds": 0.0012247480000000001,
+          "cumulative_seconds": 0.0026497670000000004
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 438,
+          "function": "ewise_or_scalar",
+          "primitive_calls": 1006,
+          "calls": 1006,
+          "self_seconds": 0.001200583,
+          "cumulative_seconds": 0.056611396
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/nn/nn_activations.py",
+          "line": 9,
+          "function": "forward",
+          "primitive_calls": 46,
+          "calls": 46,
+          "self_seconds": 0.001167711,
+          "cumulative_seconds": 0.046027504000000004
+        },
+        {
+          "file": "/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/python/needle/backend_ndarray/ndarray.py",
+          "line": 276,
+          "function": "permute",
+          "primitive_calls": 694,
+          "calls": 694,
+          "self_seconds": 0.0011643530000000001,
+          "cumulative_seconds": 0.002578978
+        }
+      ],
+      "cprofile_total_seconds": 1.189284458,
+      "profiled_outputs_identical": true,
+      "host_readback_guard": "passed"
+    }
+  },
+  "sources_sha256": {
+    "needle_implementation/python/needle/__init__.py": "f8a77a4c915d8869a5232b499bf54ab78b2eed7cffd2fc36b9e863519a802def",
+    "needle_implementation/python/needle/autograd.py": "b1e9891b6ec4c51d454a63ab76aa434c025fb1b14ca5016653049aaa1bbdfb3c",
+    "needle_implementation/python/needle/backend_ndarray/__init__.py": "4df44fc5dcfcdd8d6872a4090c30b1632ce9286eedc2e3a49bb938f71ced2d2b",
+    "needle_implementation/python/needle/backend_ndarray/ndarray.py": "09f3b42e2d9de16431d2ba21796a3e001a08899b38a25f18f9cf287e85b67905",
+    "needle_implementation/python/needle/backend_ndarray/ndarray_backend_numpy.py": "7fe913d6d3776b3208f15af5b425d3beae18b85c75f478c641c7b39600066cf7",
+    "needle_implementation/python/needle/backend_numpy.py": "ff0a6db95e142f8a856d6eb60329ffdb49fd784914a7886fdf05d13a7eb716f2",
+    "needle_implementation/python/needle/backend_selection.py": "9ad8a1b56ad92cfe84bb642ce7726cb8acc9bd788772ef3ef7c511deb4a4bdbe",
+    "needle_implementation/python/needle/data/__init__.py": "2a65385d45b915a0d04d2e0858115c8d2e3e08ef5b940bd464f2adac45a11e81",
+    "needle_implementation/python/needle/data/data_basic.py": "c9c68b536af607d451c0957564f83466d258c1d5ae9e60d0e896ce3c2b79cb21",
+    "needle_implementation/python/needle/data/data_transforms.py": "8b1a2a99b87ffa4727fc34b6feecbd379f5dc8b1bdde479e0d64ede21197ab9b",
+    "needle_implementation/python/needle/data/datasets/__init__.py": "7be6aa59a3dddc634abf0ff97d4043b5192c05ed875ff7079ea3435f257b30ee",
+    "needle_implementation/python/needle/data/datasets/cifar10_dataset.py": "ce1dc6b560128c0b9044dcb9b7ffefe09331274f7dc0e064774ecf2796d808cb",
+    "needle_implementation/python/needle/data/datasets/mnist_dataset.py": "c806759b569c6e518695eeabab73c2ff75b266e4e5e4999aa88c0c8a16d9552a",
+    "needle_implementation/python/needle/data/datasets/ndarray_dataset.py": "e1fb8ec8019d65755bdb862ce1db31c51b2301b0795492af80bd0a1d599e1036",
+    "needle_implementation/python/needle/data/datasets/ptb_dataset.py": "8d066f0cfa04b383e1d890b535b8ea9564528a0bad6a67a3f6f69d6dcddf575c",
+    "needle_implementation/python/needle/harness/__init__.py": "867c4bc839b31d273c995d28c31e4b20b7000d936e6f6f215361c90c2ab119aa",
+    "needle_implementation/python/needle/harness/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "needle_implementation/python/needle/harness/bench.py": "1c91b71245d1777713414ca6e2b23fe1cad4ec8de4d2b9b9368ee92eb197a2e6",
+    "needle_implementation/python/needle/harness/cli.py": "2917f9fb0667b8005513dfd36af61543b8f87c5999b2733e0b352b587177d938",
+    "needle_implementation/python/needle/harness/compare.py": "7ec4ce8736df663551a5d0c6bbefe27be95ae7622fef8f2a8bd27b549f57d7d1",
+    "needle_implementation/python/needle/harness/diamond.py": "9565a49d4332508b9dc6c380b2ec14befc315a69f86632c8b8c187a5fd1b42ba",
+    "needle_implementation/python/needle/harness/spec.py": "3178437785379ed04cff688ae2af27b981a789bf2b0e5ebe943de8803309f075",
+    "needle_implementation/python/needle/harness/stack.py": "3f21dda493854c764f285cc5faf1bfe7f9968cd2c4c1bdda5bc7d1758ac298c0",
+    "needle_implementation/python/needle/harness/stage5.py": "94bfacb5699d61ca484c086e80190a6905bdf49b10d8af6764827bdb8ae85b19",
+    "needle_implementation/python/needle/harness/toy.py": "6f2cd0a00f07e141e0139761c26473c2bb4384778e462336e952ad767665522d",
+    "needle_implementation/python/needle/harness/validation.py": "d1cf499f3d0ddcb1d6c32fe052602c2507db846bf53ee925f87ff26be524c885",
+    "needle_implementation/python/needle/harness/workloads.py": "7fa65d55dcc310544cd37ab861022fd702cc209a56ca426a36bd6a06d5076c4f",
+    "needle_implementation/python/needle/init/__init__.py": "dd543102f79a83507a5d406b01e5b50e576b3af4a7fb931986e1f21f87469c43",
+    "needle_implementation/python/needle/init/init_basic.py": "6f617122684b1e23ed92284c216a2807eb51fbbfb597f4503b21a84b2fde26fb",
+    "needle_implementation/python/needle/init/init_initializers.py": "d2061aa778f9fb14e4e44fdac52c23fc2f28530f600fb638ed93dddc081dd063",
+    "needle_implementation/python/needle/models/__init__.py": "8e92470a36fb11486d616c71452894e98e20ca7b3c0ccb4cceee8f55c41e8070",
+    "needle_implementation/python/needle/models/diamond/__init__.py": "86761f250eafc174127bacb581f60272a966f73803afbe2127dd724bb543be9f",
+    "needle_implementation/python/needle/models/diamond/adapter.py": "30110f46371f38632b785257546507bcc3554f3c02c75eb8ea1cbea3fd246846",
+    "needle_implementation/python/needle/models/diamond/blocks.py": "61e1872d8a0c22f64ee62cbfc7982dcdab5790cb2ed021dac77575a6308d5f5f",
+    "needle_implementation/python/needle/models/diamond/config.py": "a0c8dfda7c03e87b475c3918dd7242da48149feaf96bf572cd86cdc54790aa9b",
+    "needle_implementation/python/needle/models/diamond/loading.py": "a4bc1f863701452ebce6f3c90348b4004a17d7a4d816a195f0731f959ecd3614",
+    "needle_implementation/python/needle/models/diamond/model.py": "842862855b19ee97dd3089b21d3e9cb75b27d425e2b28378618fa18d14bfea0d",
+    "needle_implementation/python/needle/models/diamond/rollout.py": "41cf56318248480fd7e11534d1e645dfcd2b056b185312fdd41aebb609d869a4",
+    "needle_implementation/python/needle/models/diamond/sampling.py": "db0cc70080f14a666f0ff699b6497d6049488adfc54419d5c2049a3a4bae2d99",
+    "needle_implementation/python/needle/nn/__init__.py": "276d47eac06c150aa31160ce935f9d1eae602ae1eb5d7217b43b0f8cc8c036cf",
+    "needle_implementation/python/needle/nn/nn_activations.py": "a4651d6a0c649693e8dcd1f7ec73e83beeddabb3429118238afac56f7280f74d",
+    "needle_implementation/python/needle/nn/nn_basic.py": "3e87a8c4461bff8f2701d2cd973179984e1b0ff2fbb83122efb6686ca385865b",
+    "needle_implementation/python/needle/nn/nn_conv.py": "691150845c94d0a603f1b9fded8697170cceaf923b43dcd2984b16aab0cb28df",
+    "needle_implementation/python/needle/nn/nn_normalization.py": "d8af8d00267e016bcd18add26680ad203881d516af12910363103964ea7270d5",
+    "needle_implementation/python/needle/nn/nn_sequence.py": "efde5a8c6203612a735e840daa7323f51ff6c6dd295b74968d1f399046d9f596",
+    "needle_implementation/python/needle/nn/nn_transformer.py": "1c7ef48e676cc3b608c34e91c9f42030ba8ad48eb4fe3342cce34ee03226b5d8",
+    "needle_implementation/python/needle/ops/__init__.py": "8c659d50acc4298ed912d34e32866ee42d2cb494fbab874b154cfbe570de59c5",
+    "needle_implementation/python/needle/ops/ops_concat.py": "7b6664633d220aaad0eb98f6cefd3ae8f9c3c56038c1ec5ff0ef857f6b238ee4",
+    "needle_implementation/python/needle/ops/ops_image.py": "1909d3896d573816acd6d334fe5da20099a694bbd384429530366058c27fb594",
+    "needle_implementation/python/needle/ops/ops_logarithmic.py": "8af17c2d38f6a417a8208aa0f2ce8c66c2f359d3a4ba98db6a65cee67613c7b1",
+    "needle_implementation/python/needle/ops/ops_mathematic.py": "661848578ab1b709aba0cb523bf32b141b3cbb3ae7992ae9db32a01b57094966",
+    "needle_implementation/python/needle/ops/ops_trigonometric.py": "7a59f89d4028834fbb0ba782bf72ed9a5ce9d2b3df8415d112061a39bdced9b4",
+    "needle_implementation/python/needle/ops/ops_tuple.py": "0b017f646ccb9f9871d7fa0b50ab8122c4486fc18e08285c096a60a485151fa5",
+    "needle_implementation/python/needle/optim.py": "f881379a18b17503dc8631399132a943f75c11402186b5efe07da41dfeaa9411",
+    "needle_implementation/python/needle/runtime/__init__.py": "8c483f2e2f60541a5a6a06d10cb49d7870d9d1e099fd0d18a029ea76e51079ad",
+    "needle_implementation/python/needle/runtime/bundle.py": "abcf43d3607c616ce298e168149c17ab3e9e207dc5811da67fcd616195c323d5",
+    "needle_implementation/python/needle/runtime/component.py": "3227690ba2dd91c0794cece85bd9ef93f1283acb70f5455914e03e155dfc916b",
+    "needle_implementation/python/needle/runtime/config.py": "f266a30f6f4856ed5d36bcab3d5c97b47d9ee15002ff03c156f61559fc5f8986",
+    "needle_implementation/python/needle/runtime/device.py": "b2c4558b89574f2f9dbf24839550436a2fc6ace3af2acc8cf5134ca73a0ad1e7",
+    "needle_implementation/python/needle/runtime/engine.py": "32ba516b424eda660412c82a8321660fe79015c6d0f0ce0690aba2280ccd8d79",
+    "needle_implementation/python/needle/runtime/graph.py": "40f990ab770cd6989df68c55af6f45f43fd5a9d37e27e814befdd5f11938a572",
+    "needle_implementation/python/needle/runtime/interpreter.py": "d7a143b7f6060cd626aa79caaf6ae040035b015d8708e82bbc8f089a531d33ad",
+    "needle_implementation/python/needle/runtime/loading.py": "8f3de66aa83be56b6fcd1bbd8242691ca79076c6af8707cd56d6d26100a4b4f5",
+    "needle_implementation/python/needle/runtime/model.py": "3989c42a837939a84619eb1fcc51cea48f7aea75d865aa888c4caa8b50d2a03e",
+    "needle_implementation/python/needle/runtime/registry.py": "64600d840027ba9dffcad7b8c0433e21d9e51bf3d0a1784f6ede8ede569533e5",
+    "needle_implementation/python/needle/runtime/request.py": "0852f3ba4fa837acf614a14574c44e196c6c04f2742cd38a13c6a41d7f33eb9f",
+    "needle_implementation/python/needle/runtime/scheduler.py": "8e7cadab83f68ad9d765bca993ca8ba9189ae80c4f6cbdc955c3cb84f57a72f6",
+    "needle_implementation/python/needle/runtime/server.py": "d413997be4c32e660be04a78005a37013d9e39cc1c997155e013a2c16274eb45",
+    "needle_implementation/python/needle/runtime/state.py": "042c11d6d148caeaa15fd4f6be528074b4a4c8b4d44903dbd662f213e9a4986f",
+    "needle_implementation/src/ndarray_backend_cpu.cc": "ae698a83107e5acaf6bb5991324fbd0c036c768ba619f73975585f22b5caa1f3",
+    "needle_implementation/tools/diamond_profile.py": "0ebb112068ffa0ddcddd800c9dc35f29c5b2c9b98594a18e95e3234bbb84214d"
+  },
+  "binaries_sha256": {
+    "needle_implementation/python/needle/backend_ndarray/ndarray_backend_cpu.cpython-313-darwin.so": "05e5894e23aa42aeb230adb7dd737fd8bfbaa0b5669b75b1be319fd09fc97d8b"
+  },
+  "archives": {
+    "arrays.npz": {
+      "batch1/output": {
+        "shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "0cd4a7ee6d5f8ac4ca94f2235aeba128488e9a6fbb2a36611720c338561fb951"
+      },
+      "batch2/output": {
+        "shape": [
+          2,
+          3,
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "b941d7ae0edb100b3fccbfc5de32adb77ab0665129512bb17bebcec0d4e62f18"
+      }
+    }
+  }
+}

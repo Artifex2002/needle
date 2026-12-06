@@ -13,7 +13,7 @@ python -m needle.harness validate                       # all checks, both modes
 python -m needle.harness validate --model decoder       # toy | fusion | decoder | nested
 python -m needle.harness bench --n 16 --ablations --out bench_results/toy
 python -m pytest tests/harness -q
-python tools/cuda_check.py                              # on a Colab GPU runtime
+python tools/cuda_check.py --reference-python /path/to/reference/bin/python --out /tmp/new-cuda-check  # correctness only
 ```
 
 ## Validation (Stage 8 gate)
@@ -68,19 +68,20 @@ Stage 9 ablations (`--ablations`), each removing one feature from `continuous`:
 forward), `continuous_same_step` (only requests at the same loop iteration batch, i.e.
 no mixed-step batching). All still must produce identical results.
 
-Counting: outputs are streamed partials (frames/tokens), or one per completed request
-that streams nothing. Evaluations are request-steps on `ModelSpec.eval_nodes` (the
-denoiser only, for the toy and DIAMOND specs; every node if unset), and mean batch
-size uses the same nodes. `handwritten` has no graph to instrument, so it takes both
-counts from a runtime executor that completed the same requests (blank if none ran).
+Counting is declared per spec, not inferred. `ModelSpec.work_counts(request)` gives the
+expected outputs (frames/tokens) and evaluation rows; `evaluation_nodes` says which
+graph nodes count as evaluations (the denoiser only, for the toy and DIAMOND specs);
+`reference_with_stream` lets the handwritten baseline emit outputs and report rows as it
+computes. Every executor's actual counts are compared with the expected ones
+(`work_counts_match`), and a run that does a different amount of work raises.
 
 Metrics: latency p50/p95 (arrival to finish, includes admission wait), admission
 wait, time to first output (first streamed partial; completion if the executor has
-no partials), requests/s, outputs/s, evals/s (committed request-steps), mean batch
+no partials), requests/s, outputs/s, evals/s (evaluation-node rows), mean batch
 size, occupancy (mean rows per forward / capacity), queue wait (scheduler traces),
 scheduling overhead (busy time not inside component forwards), optional peak memory
-(`python_peak_memory_mb`: Python allocations only, not native or device tensors).
-Warmup requests are run and discarded; CUDA work is synced before clocks are read;
+(`peak_python_memory_mb`: Python allocations only, not native or device tensors).
+Warmup requests are run and discarded; timing is CPU-only (CUDA timing is rejected);
 `--real-idle` sleeps through arrival gaps instead of skipping them. A run raises
 `BenchmarkMismatch` if any executor's results differ from `serial_graph`.
 `--out DIR` saves `results.json` (config, environment, git commit, per-request
@@ -109,17 +110,28 @@ records, scheduler traces), `summary.csv` and the command.
 
 - `tests/runtime` + `tests/harness` pass on both `NEEDLE_BACKEND=np` and `nd`
   (compiled CPU backend; build with `make`, which needs `pybind11`; PyYAML is
-  needed by the Stage 5 tests; the repo venv now has both).
-- **CUDA is not verified.** `tools/cuda_check.py` is written but has never run on a GPU.
-- DIAMOND (`harness/diamond.py`, Stages 6-7): with a **small shape and random weights**
-  on compiled CPU, all 18 validation checks pass with exact matching, and all six
-  executors agree and report the expected frame and denoiser counts. This is not a
-  pinned-checkpoint campaign or a performance result.
-- **Before any CUDA timing:** `bench.sync_device` copies an output to the host after
-  every component, which distorts timings. It needs a real backend synchronize call.
-  Device/native memory is not measured. Other open items are listed in
-  `docs/diamond/benchmark_readiness.md` (repo root).
-- Still open: a broader real-checkpoint Stage 8 run, and the decision on batch-failure
-  isolation.
+  needed by the Stage 5 tests; the repo venv now has both). CMake takes the first Python it
+  finds, so on a Mac with Homebrew Python run it as
+  `VIRTUAL_ENV=<venv> PATH=<venv>/bin:$PATH make`, and delete `build/CMakeCache.txt` after a
+  failed configure.
+- **Reported by Ashutosh, not re-run by me:** the pinned-checkpoint Stage 8 CPU campaign passes 18/18 checks on both
+  backends (`docs/diamond/stage8_validation.md`), and a user-run Tesla T4 passed correctness review
+  (`docs/diamond/cuda_t4_review.md`; the runner's aggregate status was *failed* and is kept in that file).
+- What I ran on the merged code: the same 18 checks on the DIAMOND rollout spec with a **small shape and random
+  weights** on compiled CPU, with exact matching. That shows batching leaves results unchanged for the
+  model structure; it says nothing about the real checkpoint or about speed.
+- **GPU benchmark timing is disabled** (`bench.sync_device` raises for non-CPU devices) until Needle has a tested
+  synchronization API. The old behaviour copied an output to the host after every component. Benchmarks are CPU-only;
+  native and device memory are not measured (`peak_native_memory_mb` / `peak_device_memory_mb` are empty).
+- Still open: the decision on batch-failure isolation, and any speedup claim: see
+  `docs/diamond/benchmark_readiness.md` and `docs/diamond/cpu_benchmark_pilot.md` for what Ashutosh measured.
 - The toy model is tiny, so Python scheduling overhead dominates (about two thirds of
   busy time). Treat toy numbers as a tooling check, not as batching results.
+
+## CPU benchmark measurement update
+
+The harness now uses schema 2: explicit output/evaluation units, streamed
+handwritten timing, every-repeat result/work checks, alternating executor order,
+and `peak_python_memory_mb` (native/device byte metrics unavailable). CUDA timing
+is rejected until a native synchronization API is validated. See
+[the DIAMOND measurement contract](../../docs/diamond/benchmark_measurement.md).

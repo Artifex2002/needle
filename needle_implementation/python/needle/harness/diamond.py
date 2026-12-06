@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import numpy as np
 
-import needle as ndl
+from needle import ops
 from needle.models.diamond.rollout import DiamondRolloutModel
 from needle.models.diamond.sampling import EulerSampler, SamplerConfig
 from needle.runtime import GenerationSettings, InputPart, Request
@@ -41,23 +41,29 @@ def diamond_spec(module, *, max_frames=16, max_denoise_steps=8, default_frames=3
         return Request(prototype.model_id, {name: InputPart('array', value) for name, value in values.items()},
                        request_id=f'diamond-{index}', settings=GenerationSettings(loop_limits=dict(limits)))
 
-    def handwritten(request):
+    def handwritten(request, emit=None, evaluated=None):
         # Validate through the same ingest contract, but execute no graph/runtime.
         prepared = prototype.process_input(request)
         limits = prototype.loop_caps(request)
         frames = limits['rollout']
-        def tensor(value):
-            return ndl.Tensor(value, device=device, requires_grad=False)
+        def supplied_prefix(value):
+            if value.shape[1] != frames:
+                value = ops.split_sections(value, (frames, value.shape[1]-frames), axis=1)[0]
+            return value.transpose((0, 1))
         result = EulerSampler(module, replace(sampler, num_steps_denoising=limits['denoise'])).rollout(
-            prepared['history'], prepared['actions'],
-            tensor(np.asarray(request.input('next_actions').payload[:frames], dtype='float32')[:, None]),
-            tensor(np.asarray(request.input('noises').payload[:frames], dtype='float32')[:, None]))
-        return dict(final_frame=result.frames[-1].sample.frame,
+            prepared['history'], prepared['actions'], supplied_prefix(prepared['next_actions']),
+            supplied_prefix(prepared['noises']), on_frame=emit, retain_frames=False, on_evaluation=evaluated)
+        return dict(final_frame=result.final_frame,
                     final_history=result.final_history, final_actions=result.final_actions)
+
+    def work_counts(request):
+        limits = prototype.loop_caps(request)
+        return dict(outputs=limits['rollout'], evals=limits['rollout']*limits['denoise'])
 
     return ModelSpec(name='diamond_rollout',
         model_factory=lambda: DiamondRolloutModel(module, max_frames=max_frames,
             max_denoise_steps=max_denoise_steps, sampler=sampler),
         make_request=make_request, default_loop_limits={'rollout': default_frames, 'denoise': sampler.num_steps_denoising},
         reference=handwritten, horizon_loop='rollout', budget_loop='denoise', device=str(device), rtol=0, atol=0,
-        eval_nodes=('denoise_step',))
+        reference_with_stream=handwritten, work_counts=work_counts, evaluation_nodes=('denoise_step',),
+        output_unit='frames', evaluation_unit='denoiser_rows')

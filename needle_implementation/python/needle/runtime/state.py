@@ -12,13 +12,13 @@ for their node, whose writes are *staged*. The engine commits the staged
 writes only after the forward and the cursor completion both succeed, so a
 failed or retried step leaves state exactly as it was.
 """
-from typing import Any, Dict, Iterable, List, Mapping, Optional
+from typing import Any, Dict, Iterable, Mapping, Optional
 
-import numpy as np
 
 import needle as ndl
+from needle import init
 
-from .device import concat_rows, to_tensor
+from .device import concat_rows, copy_tensor, resolve_device, to_tensor
 from .model import StateSpec
 
 LIFETIMES = ("request", "step", "shared")
@@ -47,10 +47,21 @@ def _matches(spec: StateSpec, shape) -> bool:
     return all(want in (-1, got) for want, got in zip(spec.shape, shape))
 
 
+def _snapshot(value):
+    return [copy_tensor(t) for t in value] if isinstance(value, list) else copy_tensor(value)
+
+
+def owned_state_tensor(spec, value, device=None, dtype='float32'):
+    tensor = to_tensor(value, device, spec.dtype or dtype).detach()
+    if not _matches(spec, tuple(tensor.shape)):
+        raise StateError(f"state {spec.name!r}: shape {tuple(tensor.shape)} does not match {spec.shape}")
+    return copy_tensor(tensor)
+
+
 class StateHandle:
     """One node's view of one request's state during one step.
 
-    Reads see committed values plus this step's own staged writes.
+    Reads return independent device snapshots of committed values plus this step's own staged writes.
     Nothing is visible to other steps until :meth:`RequestState.commit`.
     """
 
@@ -58,8 +69,12 @@ class StateHandle:
         self._store = store
         self.node = node
         self._staged: Dict[str, Any] = {}
+        self._version = store.version
 
     def _spec(self, name: str, *, write: bool) -> StateSpec:
+        self._store._check_open()
+        if self._version != self._store.version:
+            raise StateError("state handle belongs to an earlier step")
         spec = self._store.specs.get(name)
         if spec is None:
             raise StateError(f"request {self._store.request_id}: unknown state {name!r}")
@@ -80,8 +95,8 @@ class StateHandle:
         if name in self._staged:
             value = self._staged[name]
         else:
-            value = self._store.value(name)
-        return list(value) if isinstance(value, list) else value
+            value = self._store._value_ref(name)
+        return _snapshot(value)
 
     def write(self, name: str, tensor: "ndl.Tensor") -> None:
         """Stage a replacement value."""
@@ -95,7 +110,8 @@ class StateHandle:
         spec = self._spec(name, write=True)
         if spec.capacity is None:
             raise StateError(f"state {name!r} has no capacity; use write()")
-        history = self.read(name) if spec.intent != "write" else list(self._staged.get(name, []))
+        history = (list(self._staged[name] if name in self._staged else self._store._value_ref(name))
+                   if spec.intent != "write" else list(self._staged.get(name, [])))
         history.append(self._store.validate(spec, tensor))
         self._staged[name] = history[-spec.capacity:]
 
@@ -108,7 +124,7 @@ class StateHandle:
 
     @property
     def staged(self) -> Mapping[str, Any]:
-        return self._staged
+        return {name: _snapshot(value) for name, value in self._staged.items()}
 
 
 class RequestState:
@@ -147,18 +163,17 @@ class RequestState:
         if value is None:
             if -1 in spec.shape:
                 raise StateError(f"state {spec.name!r} has a wildcard shape; supply an initial value")
-            value = np.zeros(spec.shape, dtype=spec.dtype)
+            value = init.zeros(*spec.shape, device=resolve_device(self.device), dtype=spec.dtype, requires_grad=False)
         return self.validate(spec, value)
 
     def validate(self, spec: StateSpec, value) -> "ndl.Tensor":
-        tensor = to_tensor(value, self.device, spec.dtype or self.dtype).detach()
-        if not _matches(spec, tuple(tensor.shape)):
-            raise StateError(
-                f"state {spec.name!r}: shape {tuple(tensor.shape)} does not match {spec.shape}"
-            )
-        return tensor
+        return owned_state_tensor(spec, value, self.device, self.dtype)
 
     def value(self, name: str):
+        """Independent device snapshot; mutating a read never commits a write."""
+        return _snapshot(self._value_ref(name))
+
+    def _value_ref(self, name: str):
         self._check_open()
         spec = self.specs[name]
         if spec.lifetime == "shared":
@@ -169,7 +184,7 @@ class RequestState:
 
     def snapshot(self) -> Dict[str, Any]:
         """Committed per-request values (for tests / debugging)."""
-        return {k: (list(v) if isinstance(v, list) else v) for k, v in self._values.items()}
+        return {k: _snapshot(v) for k, v in self._values.items()}
 
     # -- transactions --------------------------------------------------------
     def handle(self, node: str) -> StateHandle:
@@ -179,15 +194,21 @@ class RequestState:
     def commit(self, handles: Iterable[StateHandle]) -> None:
         """Apply staged writes atomically, then clear step-lifetime scratch."""
         self._check_open()
+        handles = list(handles)
         updates: Dict[str, Any] = {}
         for h in handles:
             if h._store is not self:
                 raise StateError("handle belongs to a different request")
-            updates.update(h.staged)
+            if h._version != self.version:
+                raise StateError("state handle belongs to an earlier step")
+            updates.update(h._staged)
+        # Allocate/validate resets before changing committed state.
+        resets = {name: self._initial(spec, None) for name, spec in self.specs.items()
+                  if spec.lifetime == "step"}
         self._values.update(updates)
-        for name, spec in self.specs.items():
-            if spec.lifetime == "step":
-                self._values[name] = self._initial(spec, None)
+        for h in handles:
+            h._staged.clear()
+        self._values.update(resets)
         self.version += 1
 
     def num_tensors(self) -> int:

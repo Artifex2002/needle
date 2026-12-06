@@ -1,0 +1,53 @@
+{
+  "device": "CPU only",
+  "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "numpy": "2.4.1",
+  "parent_commit": "c8d690c",
+  "files_sha256": {
+    "needle_implementation/python/needle/models/diamond/__init__.py": "86761f250eafc174127bacb581f60272a966f73803afbe2127dd724bb543be9f",
+    "needle_implementation/python/needle/models/diamond/adapter.py": "30110f46371f38632b785257546507bcc3554f3c02c75eb8ea1cbea3fd246846",
+    "needle_implementation/python/needle/models/diamond/blocks.py": "61e1872d8a0c22f64ee62cbfc7982dcdab5790cb2ed021dac77575a6308d5f5f",
+    "needle_implementation/python/needle/models/diamond/config.py": "a0c8dfda7c03e87b475c3918dd7242da48149feaf96bf572cd86cdc54790aa9b",
+    "needle_implementation/python/needle/models/diamond/loading.py": "a4bc1f863701452ebce6f3c90348b4004a17d7a4d816a195f0731f959ecd3614",
+    "needle_implementation/python/needle/models/diamond/model.py": "842862855b19ee97dd3089b21d3e9cb75b27d425e2b28378618fa18d14bfea0d",
+    "needle_implementation/python/needle/models/diamond/rollout.py": "41cf56318248480fd7e11534d1e645dfcd2b056b185312fdd41aebb609d869a4",
+    "needle_implementation/python/needle/models/diamond/sampling.py": "db0cc70080f14a666f0ff699b6497d6049488adfc54419d5c2049a3a4bae2d99",
+    "needle_implementation/python/needle/runtime/__init__.py": "8c483f2e2f60541a5a6a06d10cb49d7870d9d1e099fd0d18a029ea76e51079ad",
+    "needle_implementation/python/needle/runtime/bundle.py": "abcf43d3607c616ce298e168149c17ab3e9e207dc5811da67fcd616195c323d5",
+    "needle_implementation/python/needle/runtime/component.py": "3227690ba2dd91c0794cece85bd9ef93f1283acb70f5455914e03e155dfc916b",
+    "needle_implementation/python/needle/runtime/config.py": "f266a30f6f4856ed5d36bcab3d5c97b47d9ee15002ff03c156f61559fc5f8986",
+    "needle_implementation/python/needle/runtime/device.py": "f34890063ea41fad3921c17cedd7b5564f4426d5d1d7cb7e1fa16b38bc702a38",
+    "needle_implementation/python/needle/runtime/engine.py": "be526d43019b543da52f5e5b1be2db45068b10950107419dd0b373f7f1126f5e",
+    "needle_implementation/python/needle/runtime/graph.py": "40f990ab770cd6989df68c55af6f45f43fd5a9d37e27e814befdd5f11938a572",
+    "needle_implementation/python/needle/runtime/interpreter.py": "d7a143b7f6060cd626aa79caaf6ae040035b015d8708e82bbc8f089a531d33ad",
+    "needle_implementation/python/needle/runtime/loading.py": "8f3de66aa83be56b6fcd1bbd8242691ca79076c6af8707cd56d6d26100a4b4f5",
+    "needle_implementation/python/needle/runtime/model.py": "3989c42a837939a84619eb1fcc51cea48f7aea75d865aa888c4caa8b50d2a03e",
+    "needle_implementation/python/needle/runtime/registry.py": "64600d840027ba9dffcad7b8c0433e21d9e51bf3d0a1784f6ede8ede569533e5",
+    "needle_implementation/python/needle/runtime/request.py": "0852f3ba4fa837acf614a14574c44e196c6c04f2742cd38a13c6a41d7f33eb9f",
+    "needle_implementation/python/needle/runtime/scheduler.py": "adfcf38d29500c072e64eaaf59b5b725b9db5696158c8d94818d688ea8e11c9e",
+    "needle_implementation/python/needle/runtime/server.py": "d413997be4c32e660be04a78005a37013d9e39cc1c997155e013a2c16274eb45",
+    "needle_implementation/python/needle/runtime/state.py": "d7ed0cf904688b75bf279ba121787380c69a938af85183bf264640c7034dc5e4",
+    "needle_implementation/tools/diamond_acceptance.py": "a2f2b811f66860bef06f8f1a4403c9ed02e7ff33d8020388192c081e049a82ef",
+    "needle_implementation/tools/reference/export_acceptance.py": "73e01a38e873aa4095fa760d8b6206ec71d0b33b7f19a60471d51a40e1ca450c",
+    "needle_implementation/tools/reference/prepare_acceptance_inputs.py": "f425782d9958a431ff884aa8f400811931e6b0bd1c0b6833f8a7faa72c9c79ad"
+  },
+  "evidence_sha256": {
+    "hardening.control.json": "8898373136f6301bf0e5d78b26e96c8999269e06f56ddea12bcab019aea0f7a7",
+    "hardening.unfixed.txt": "8cfccff86a6e50dbec0f2058372d92aca9221279f006e3ffcbd3ac7a2b4341ea",
+    "native.acceptance.json": "3f27195936f47998de2919b2331e1fea44252a8d4d23758aeb71c7e838ef29f4",
+    "native.oracle.manifest.json": "fa78e3877081bd44a644cbda25b8e7ea5dcb9550ba239c068ac1adaab3060c62",
+    "native.runtime.json": "35a21521486bb4b96ec5a3219c0b40b70246ff26e2ace321a9d05508a1dbc1aa",
+    "native.trace.manifest.json": "b8645cbbd44987d2fb310cb6257671b6f5f53d9518859648983203731e178d91",
+    "numpy.acceptance.json": "f196156f677ceb722a0805838ad6481e463ef3209a1e5e07dd693e0d26b6604b",
+    "numpy.oracle.manifest.json": "2e702df9dffbe6f6396002104cf0c77692411f74f98eb76c356f915a1c306104",
+    "numpy.runtime.json": "8d4eebffa2926f479a2467f12ea6ac27a4ee7de8eb1bb5e40c8a5f85d9da99a2",
+    "numpy.trace.manifest.json": "400787d948fbf6e6cae5cf960b638cb6be5ba09276748c1ea1ad9ebce19406e4"
+  },
+  "tests": {
+    "np": "337 passed, 1 skipped",
+    "nd": "408 passed, 7 skipped (full idle-CPU rerun)"
+  },
+  "scope": "pinned Breakout observation denoiser only; precision-aware local numerical acceptance; strict free rollout diagnostics preserved; no CUDA or performance claim"
+}

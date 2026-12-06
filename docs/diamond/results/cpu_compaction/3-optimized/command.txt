@@ -1,0 +1,1 @@
+/Users/ashutoshpanda/Documents/Projects/needle/needle_implementation/tools/diamond_benchmark.py --requests 4 --frames 2 --repeats 1 --max-active 2 --batch-cap 2 --workloads equal --executors handwritten continuous --out .reference/diamond/compact-controlled-v1/3-optimized

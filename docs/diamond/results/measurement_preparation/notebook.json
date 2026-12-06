@@ -1,0 +1,14 @@
+{
+  "status": "prepared; user-run GPU mechanism evidence required",
+  "code_commit": "6de3d5d1df66a7d730fbe074d2670808a269a70f",
+  "notebook_sha256": "70b63f6b79eaa28b365111cedf6e34a4cb8db7808a8fa0b8a288b61fa01d267a",
+  "notebook_schema_valid": true,
+  "all_python_cells_compile": true,
+  "gpu_cells_executed_locally": false,
+  "cuda_benchmark_enabled": false,
+  "required_reports": [
+    "results/summary.json",
+    "results/measurement/report.json"
+  ],
+  "cpu_checks": "cpu_checks.json"
+}

@@ -203,8 +203,9 @@ def test_oldest_first_policy_does_not_starve_a_late_queue():
     assert engine.result("L") == pytest.approx(expected([1.0], "long", 1))
 
     class BiggestQueueFirst(Scheduler):  # a policy that does starve
-        def _pick_node(self, queues):
-            return max(sorted(queues), key=lambda n: len(queues[n]))
+        def _select_prepared(self, queues):
+            node = max(sorted(queues), key=lambda n: len(queues[n]))
+            return node, self.engine.prepare(queues[node])
 
     starved_wait, _ = run(BiggestQueueFirst)
     assert starved_wait > 20
