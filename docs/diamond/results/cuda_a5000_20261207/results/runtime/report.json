@@ -1,0 +1,1494 @@
+{
+  "purpose": "device-specific full-runtime correctness, not a benchmark",
+  "backend": "nd",
+  "device": "cuda()",
+  "source": {
+    "repository": "https://github.com/eloialonso/diamond",
+    "commit": "5bcd1599755b4f2fae8e5e079e02f0728e174965"
+  },
+  "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+  "python": "3.11.11 (main, Mar 17 2025, 21:02:09) [Clang 20.1.0 ]",
+  "numpy": "2.4.1",
+  "platform": "Linux-5.4.0-139-generic-x86_64-with-glibc2.31",
+  "host_readback_guard": "passed",
+  "request_limits": [
+    {
+      "request_id": "fixture-0",
+      "rollout": 8,
+      "denoise": 3
+    },
+    {
+      "request_id": "fixture-1",
+      "rollout": 8,
+      "denoise": 3
+    }
+  ],
+  "frame_count": 16,
+  "denoiser_row_evaluations": 48,
+  "maximum_denoiser_batch": 2,
+  "scheduler_batches": [
+    {
+      "node": "init_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            0
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            0
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            0
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            0
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            0
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            0
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "commit_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "init_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            1
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            1
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            1
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            1
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            1
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            1
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "commit_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "init_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            2
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            2
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            2
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            2
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            2
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            2
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "commit_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "init_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            3
+          ]
+        ],
+        [
+          [
+            "rollout",
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            3
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            3
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            3
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            3
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            3
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            3
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "commit_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            3
+          ]
+        ],
+        [
+          [
+            "rollout",
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "init_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            4
+          ]
+        ],
+        [
+          [
+            "rollout",
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            4
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            4
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            4
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            4
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            4
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            4
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "commit_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            4
+          ]
+        ],
+        [
+          [
+            "rollout",
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "init_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            5
+          ]
+        ],
+        [
+          [
+            "rollout",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            5
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            5
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            5
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            5
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            5
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            5
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "commit_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            5
+          ]
+        ],
+        [
+          [
+            "rollout",
+            5
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "init_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            6
+          ]
+        ],
+        [
+          [
+            "rollout",
+            6
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            6
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            6
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            6
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            6
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            6
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            6
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "commit_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            6
+          ]
+        ],
+        [
+          [
+            "rollout",
+            6
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "init_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            7
+          ]
+        ],
+        [
+          [
+            "rollout",
+            7
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            7
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ],
+        [
+          [
+            "rollout",
+            7
+          ],
+          [
+            "denoise",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            7
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ],
+        [
+          [
+            "rollout",
+            7
+          ],
+          [
+            "denoise",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "denoise_step",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            7
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ],
+        [
+          [
+            "rollout",
+            7
+          ],
+          [
+            "denoise",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "node": "commit_frame",
+      "requests": [
+        "fixture-0",
+        "fixture-1"
+      ],
+      "iterations": [
+        [
+          [
+            "rollout",
+            7
+          ]
+        ],
+        [
+          [
+            "rollout",
+            7
+          ]
+        ]
+      ]
+    }
+  ],
+  "checks": {
+    "serial/fixture-0/final_frame": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "serial/fixture-0/final_history": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "serial/fixture-0/final_actions": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "scheduler/fixture-0/final_frame": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "scheduler/fixture-0/final_history": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "scheduler/fixture-0/final_actions": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "streams/fixture-0/count": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-0/0": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-0/1": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-0/2": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-0/3": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-0/4": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-0/5": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-0/6": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-0/7": {
+      "exact": true,
+      "detached": true
+    },
+    "serial/fixture-1/final_frame": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "serial/fixture-1/final_history": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "serial/fixture-1/final_actions": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "scheduler/fixture-1/final_frame": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "scheduler/fixture-1/final_history": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "scheduler/fixture-1/final_actions": {
+      "exact": true,
+      "max_abs": 0.0,
+      "detached": true
+    },
+    "streams/fixture-1/count": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-1/0": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-1/1": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-1/2": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-1/3": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-1/4": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-1/5": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-1/6": {
+      "exact": true,
+      "detached": true
+    },
+    "streams/fixture-1/7": {
+      "exact": true,
+      "detached": true
+    },
+    "work_accounting": {
+      "exact": true,
+      "detached": true
+    },
+    "real_batch_formed": {
+      "exact": true,
+      "detached": true
+    }
+  },
+  "passed": true,
+  "sources_sha256": {
+    "needle_implementation/python/needle/models/diamond/__init__.py": "86761f250eafc174127bacb581f60272a966f73803afbe2127dd724bb543be9f",
+    "needle_implementation/python/needle/models/diamond/adapter.py": "30110f46371f38632b785257546507bcc3554f3c02c75eb8ea1cbea3fd246846",
+    "needle_implementation/python/needle/models/diamond/blocks.py": "61e1872d8a0c22f64ee62cbfc7982dcdab5790cb2ed021dac77575a6308d5f5f",
+    "needle_implementation/python/needle/models/diamond/config.py": "a0c8dfda7c03e87b475c3918dd7242da48149feaf96bf572cd86cdc54790aa9b",
+    "needle_implementation/python/needle/models/diamond/loading.py": "a4bc1f863701452ebce6f3c90348b4004a17d7a4d816a195f0731f959ecd3614",
+    "needle_implementation/python/needle/models/diamond/model.py": "842862855b19ee97dd3089b21d3e9cb75b27d425e2b28378618fa18d14bfea0d",
+    "needle_implementation/python/needle/models/diamond/rollout.py": "41cf56318248480fd7e11534d1e645dfcd2b056b185312fdd41aebb609d869a4",
+    "needle_implementation/python/needle/models/diamond/sampling.py": "db0cc70080f14a666f0ff699b6497d6049488adfc54419d5c2049a3a4bae2d99"
+  },
+  "arrays": {
+    "scheduler/fixture-0/final_actions": {
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4"
+    },
+    "scheduler/fixture-0/final_frame": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "29e2c0cc982b4a91d1af8374416730ee616c1e9947c7a20a314b6f33891e53e3"
+    },
+    "scheduler/fixture-0/final_history": {
+      "shape": [
+        1,
+        4,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "644cd2c074351c84722ee655cd1b3c3f8e1eb9225ddf0d228899d0c1815b19ed"
+    },
+    "scheduler/fixture-1/final_actions": {
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4"
+    },
+    "scheduler/fixture-1/final_frame": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "14f80714a036886e09d9bb05c239a074b5d58e8399e160ff453abf3fa7224a8e"
+    },
+    "scheduler/fixture-1/final_history": {
+      "shape": [
+        1,
+        4,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "07ae748a7fc7b31a3b634da8b7ffc97097942f5238efc32249e0714e02ca1140"
+    },
+    "serial/fixture-0/final_actions": {
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4"
+    },
+    "serial/fixture-0/final_frame": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "29e2c0cc982b4a91d1af8374416730ee616c1e9947c7a20a314b6f33891e53e3"
+    },
+    "serial/fixture-0/final_history": {
+      "shape": [
+        1,
+        4,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "644cd2c074351c84722ee655cd1b3c3f8e1eb9225ddf0d228899d0c1815b19ed"
+    },
+    "serial/fixture-1/final_actions": {
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4"
+    },
+    "serial/fixture-1/final_frame": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "14f80714a036886e09d9bb05c239a074b5d58e8399e160ff453abf3fa7224a8e"
+    },
+    "serial/fixture-1/final_history": {
+      "shape": [
+        1,
+        4,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "07ae748a7fc7b31a3b634da8b7ffc97097942f5238efc32249e0714e02ca1140"
+    },
+    "streams/fixture-0/0": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "6ad3d072c3cb2d655b17973c959d70180f157773523736c8bd87e01d6b9cf46f"
+    },
+    "streams/fixture-0/1": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "43a2cf5d7b8dde9be58618ea79911135bc99785b65b95eee3e265b48b8f2f30f"
+    },
+    "streams/fixture-0/2": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "e85c2b56db7da06e28f3351d73cab777a4c00f93986f8155acb469adad0b0848"
+    },
+    "streams/fixture-0/3": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "2f9ae19739d8855b99e798ea68de2f1385a7e9eeba594ab48a047788618109a2"
+    },
+    "streams/fixture-0/4": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "712b96cda02b3e75d78ad13ec5780d1f2f4bd223b8d3b502a64fc71a7f1e3182"
+    },
+    "streams/fixture-0/5": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "962c5466bf8ac4f3b8ad9a497bbb18301659aaa45831a69a239a122b32394d69"
+    },
+    "streams/fixture-0/6": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "e15c5fb5e9f009f18b59129e625e19b4d4a53c875176c5a3975b023f28030d39"
+    },
+    "streams/fixture-0/7": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "29e2c0cc982b4a91d1af8374416730ee616c1e9947c7a20a314b6f33891e53e3"
+    },
+    "streams/fixture-1/0": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "a548f95dc638fcb2ab19fc359dfa17f84feda2c568f0cf899330901c4967ce44"
+    },
+    "streams/fixture-1/1": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "4521c42ea5c1fb6fa1f6e1f50e1d0b1476fca32fba77f983ad9beea9ac7f8a44"
+    },
+    "streams/fixture-1/2": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "398ec8cfde1d937298eb2815c21c9eb41b8f2d9a154a910412e58572fc68c6d1"
+    },
+    "streams/fixture-1/3": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "8acf740ffe73b8464e39621db5020b7911411d1043e1f490f5a30e6f60c1081b"
+    },
+    "streams/fixture-1/4": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "785af2fde251e8be5e2e04fdb4715f627c1d4ce2b0aeff84517690b1efdd5be2"
+    },
+    "streams/fixture-1/5": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "2298fc051945c410454608239dbbab40f9e3eb32920ef83a8dd5a09807b8cb66"
+    },
+    "streams/fixture-1/6": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "58765ab5306098dc7fae71edaaf103c8fa6ec16b2c768dbc4beca75db2c98a8b"
+    },
+    "streams/fixture-1/7": {
+      "shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "sha256": "14f80714a036886e09d9bb05c239a074b5d58e8399e160ff453abf3fa7224a8e"
+    }
+  }
+}

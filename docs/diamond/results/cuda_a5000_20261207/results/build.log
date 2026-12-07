@@ -1,0 +1,6 @@
+[ 25%] Building NVCC (Device) object CMakeFiles/ndarray_backend_cuda.dir/src/ndarray_backend_cuda_generated_ndarray_backend_cuda.cu.o
+[ 50%] Building CXX object CMakeFiles/ndarray_backend_cpu.dir/src/ndarray_backend_cpu.cc.o
+[ 75%] Linking CXX shared module /data_new/vchandr2/needle_step4/needle/needle_implementation/python/needle/backend_ndarray/ndarray_backend_cpu.cpython-311-x86_64-linux-gnu.so
+[ 75%] Built target ndarray_backend_cpu
+[100%] Linking CXX shared module /data_new/vchandr2/needle_step4/needle/needle_implementation/python/needle/backend_ndarray/ndarray_backend_cuda.cpython-311-x86_64-linux-gnu.so
+[100%] Built target ndarray_backend_cuda

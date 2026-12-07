@@ -1,0 +1,3 @@
+Using needle backend
+Running full serial graph and continuous scheduler with host reads forbidden...
+{"passed": true, "frame_count": 16, "denoiser_row_evaluations": 48, "maximum_denoiser_batch": 2}

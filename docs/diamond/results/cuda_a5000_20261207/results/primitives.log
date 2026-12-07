@@ -1,0 +1,10 @@
+....................................................sss................. [ 45%]
+.................................ss..................................... [ 90%]
+..............ss                                                         [100%]
+-- generated xml file: /data_new/vchandr2/needle_step4/results/primitives.xml --
+=========================== short test summary info ============================
+SKIPPED [1] needle_implementation/tests/diamond/test_image_ops.py:109: NDArray supports float32 only
+SKIPPED [2] needle_implementation/tests/diamond/test_image_ops.py:115: float64 finite differences use NumPy backend
+SKIPPED [2] needle_implementation/tests/diamond/test_normalization.py:124: float64 finite differences use the NumPy backend
+SKIPPED [2] needle_implementation/tests/diamond/test_trig_concat.py:138: float64 finite differences require NumPy backend
+153 passed, 7 skipped, 1 deselected in 6.21s

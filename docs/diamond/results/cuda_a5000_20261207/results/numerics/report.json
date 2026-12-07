@@ -1,0 +1,2514 @@
+{
+  "protocol_checks": {
+    "real0": true,
+    "real1": true,
+    "synthetic3301": true,
+    "synthetic3302": true
+  },
+  "free_rollouts_diagnostic": {
+    "real0/frame0": {
+      "exact": true,
+      "different_values": 0,
+      "max_abs": 0.0
+    },
+    "real0/frame1": {
+      "exact": true,
+      "different_values": 0,
+      "max_abs": 0.0
+    },
+    "real0/frame2": {
+      "exact": true,
+      "different_values": 0,
+      "max_abs": 0.0
+    },
+    "real0/frame3": {
+      "exact": false,
+      "different_values": 1,
+      "max_abs": 0.00784313678741455
+    },
+    "real0/frame4": {
+      "exact": false,
+      "different_values": 1,
+      "max_abs": 0.00784313678741455
+    },
+    "real0/frame5": {
+      "exact": false,
+      "different_values": 1,
+      "max_abs": 0.00784313678741455
+    },
+    "real0/frame6": {
+      "exact": false,
+      "different_values": 3,
+      "max_abs": 0.00784313678741455
+    },
+    "real0/frame7": {
+      "exact": false,
+      "different_values": 2,
+      "max_abs": 0.00784313678741455
+    },
+    "real1/frame0": {
+      "exact": false,
+      "different_values": 15,
+      "max_abs": 0.00784313678741455
+    },
+    "real1/frame1": {
+      "exact": false,
+      "different_values": 50,
+      "max_abs": 0.00784313678741455
+    },
+    "real1/frame2": {
+      "exact": false,
+      "different_values": 47,
+      "max_abs": 0.0156862735748291
+    },
+    "real1/frame3": {
+      "exact": false,
+      "different_values": 47,
+      "max_abs": 0.0156862735748291
+    },
+    "real1/frame4": {
+      "exact": false,
+      "different_values": 71,
+      "max_abs": 0.04705888032913208
+    },
+    "real1/frame5": {
+      "exact": false,
+      "different_values": 60,
+      "max_abs": 0.0156862773001194
+    },
+    "real1/frame6": {
+      "exact": false,
+      "different_values": 55,
+      "max_abs": 0.023529410362243652
+    },
+    "real1/frame7": {
+      "exact": false,
+      "different_values": 38,
+      "max_abs": 0.0156862735748291
+    },
+    "synthetic3301/frame0": {
+      "exact": false,
+      "different_values": 4,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3301/frame1": {
+      "exact": true,
+      "different_values": 0,
+      "max_abs": 0.0
+    },
+    "synthetic3301/frame2": {
+      "exact": false,
+      "different_values": 3,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3301/frame3": {
+      "exact": false,
+      "different_values": 3,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3301/frame4": {
+      "exact": false,
+      "different_values": 4,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3301/frame5": {
+      "exact": false,
+      "different_values": 17,
+      "max_abs": 0.0313725471496582
+    },
+    "synthetic3301/frame6": {
+      "exact": false,
+      "different_values": 14,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3301/frame7": {
+      "exact": false,
+      "different_values": 23,
+      "max_abs": 0.0156862735748291
+    },
+    "synthetic3302/frame0": {
+      "exact": false,
+      "different_values": 3,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3302/frame1": {
+      "exact": false,
+      "different_values": 3,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3302/frame2": {
+      "exact": false,
+      "different_values": 12,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3302/frame3": {
+      "exact": false,
+      "different_values": 9,
+      "max_abs": 0.007843196392059326
+    },
+    "synthetic3302/frame4": {
+      "exact": false,
+      "different_values": 13,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3302/frame5": {
+      "exact": false,
+      "different_values": 11,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3302/frame6": {
+      "exact": false,
+      "different_values": 8,
+      "max_abs": 0.00784313678741455
+    },
+    "synthetic3302/frame7": {
+      "exact": false,
+      "different_values": 12,
+      "max_abs": 0.00784313678741455
+    }
+  },
+  "policy": "docs/diamond/numerical_acceptance.md",
+  "backend": "nd",
+  "device": "cuda()",
+  "scope": "identical-input reference replay on own eight-frame rollout states; no reference substitution",
+  "cases": [
+    {
+      "name": "real0",
+      "kind": "real ALE observations",
+      "start_row": 65536,
+      "frames": 8,
+      "episode_id": "940d81e4404a4843b89f9dbbe908dca8"
+    },
+    {
+      "name": "real1",
+      "kind": "real ALE observations",
+      "start_row": 67536,
+      "frames": 8,
+      "episode_id": "940d81e4404a4843b89f9dbbe908dca8"
+    },
+    {
+      "name": "synthetic3301",
+      "kind": "synthetic",
+      "seed": 3301,
+      "frames": 8
+    },
+    {
+      "name": "synthetic3302",
+      "kind": "synthetic",
+      "seed": 3302,
+      "frames": 8
+    }
+  ],
+  "checks": {
+    "real0/step0": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.560204927171128e-06,
+        "maximum_budget": 0.0002196455118242119,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.2757849703337598e-06,
+        "maximum_budget": 0.00011192768797417225,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011192768797417225,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step1": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.7922379702838285e-06,
+        "maximum_budget": 0.00019515225572867595,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.648758749729701e-07,
+        "maximum_budget": 0.00011205595831330727,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011205595831330727,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step2": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 1.8940584214366396e-06,
+        "maximum_budget": 0.00011626367175510565,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.818556298997635e-07,
+        "maximum_budget": 0.00011090332663822155,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011090332663822155,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step3": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.5107006096369844e-06,
+        "maximum_budget": 0.00021910204682408415,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.3344927747294122e-06,
+        "maximum_budget": 0.00011181133156265556,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011181133156265556,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step4": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.2553329510621722e-06,
+        "maximum_budget": 0.00019018684500132717,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.686403149520515e-07,
+        "maximum_budget": 0.00011213708487532125,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011213708487532125,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step5": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 1.7679183585972424e-06,
+        "maximum_budget": 0.00011636349582056047,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 4.936861601745335e-07,
+        "maximum_budget": 0.00011079504454801283,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011079504454801283,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step6": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.841301129152818e-06,
+        "maximum_budget": 0.00021985032293992673,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.410227385256757e-06,
+        "maximum_budget": 0.00011195431018938133,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011195431018938133,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step7": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.148286919911868e-06,
+        "maximum_budget": 0.00019484575987125478,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.2599132572293e-07,
+        "maximum_budget": 0.00011216191336510052,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011216191336510052,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step8": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.2526272731582253e-06,
+        "maximum_budget": 0.00011607802033613418,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.932990055912413e-07,
+        "maximum_budget": 0.00011077634576138129,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011077634576138129,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step9": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.4887702592124583e-06,
+        "maximum_budget": 0.00022022552671410977,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.1684355775143374e-06,
+        "maximum_budget": 0.00011227170188284985,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011227170188284985,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step10": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.334453599761588e-06,
+        "maximum_budget": 0.00019363190134259072,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.063006022851482e-07,
+        "maximum_budget": 0.00011225702454058897,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011225702454058897,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step11": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 1.6247328589180654e-06,
+        "maximum_budget": 0.00011633438771141388,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.178856128384979e-07,
+        "maximum_budget": 0.00011086563229386672,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00011086563229386672,
+        "strict_codes_equal": false
+      }
+    },
+    "real0/step12": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.2063273525118063e-06,
+        "maximum_budget": 0.00021875197919791033,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.525191264617476e-06,
+        "maximum_budget": 0.00011223088275784225,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011223088275784225,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step13": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.6326501363360677e-06,
+        "maximum_budget": 0.0001912594464641387,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.202461798667571e-07,
+        "maximum_budget": 0.00011214813928687158,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011214813928687158,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step14": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.954571138691353e-06,
+        "maximum_budget": 0.00011640183297114681,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.4256046744825e-07,
+        "maximum_budget": 0.00011091978343937967,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011091978343937967,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step15": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.92823457925806e-06,
+        "maximum_budget": 0.00021868152841281297,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.4055772858956317e-06,
+        "maximum_budget": 0.00011204894906760448,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011204894906760448,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step16": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.637668605920407e-06,
+        "maximum_budget": 0.00019023935364539759,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.265522198902531e-07,
+        "maximum_budget": 0.00011227231579099486,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011227231579099486,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step17": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 1.7970504770925544e-06,
+        "maximum_budget": 0.0001167339720350476,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.087396299785496e-07,
+        "maximum_budget": 0.00011091374439573376,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011091374439573376,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step18": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.711190628224003e-06,
+        "maximum_budget": 0.00022081614547499878,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.403134539668116e-06,
+        "maximum_budget": 0.0001119019662771932,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001119019662771932,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step19": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.4965989535719046e-06,
+        "maximum_budget": 0.00020461147705150222,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.656387768228967e-07,
+        "maximum_budget": 0.00011207495481471796,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011207495481471796,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step20": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.29466719584115e-06,
+        "maximum_budget": 0.00011630342416809453,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.274738663160974e-07,
+        "maximum_budget": 0.00011080110741638758,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011080110741638758,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step21": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.4886600833440298e-06,
+        "maximum_budget": 0.0002203597004791557,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.3504299878341897e-06,
+        "maximum_budget": 0.00011199385640287132,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011199385640287132,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step22": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.2656329450310153e-06,
+        "maximum_budget": 0.000198125211045816,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.734313682838945e-07,
+        "maximum_budget": 0.0001125894127052894,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001125894127052894,
+        "strict_codes_equal": true
+      }
+    },
+    "real0/step23": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.325627455279644e-06,
+        "maximum_budget": 0.00011682306064063343,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.985502823380173e-07,
+        "maximum_budget": 0.00011097095752633534,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011097095752633534,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step0": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.3295612333894553e-06,
+        "maximum_budget": 0.0002316726550986873,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.6414711144219218e-06,
+        "maximum_budget": 0.00011904484632321075,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00011904484632321075,
+        "strict_codes_equal": false
+      }
+    },
+    "real1/step1": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 6.065768098029167e-06,
+        "maximum_budget": 0.0002899445602800954,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.9374182368414594e-06,
+        "maximum_budget": 0.00013578902100895945,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00013578902100895945,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step2": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.390249224521913e-06,
+        "maximum_budget": 0.00019929033506870856,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.955229190421576e-07,
+        "maximum_budget": 0.00013172451447272067,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00013172451447272067,
+        "strict_codes_equal": false
+      }
+    },
+    "real1/step3": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.837856461379573e-06,
+        "maximum_budget": 0.00022582486057716618,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.4090252449250329e-06,
+        "maximum_budget": 0.0001168947668264042,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001168947668264042,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step4": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.6240604005245416e-06,
+        "maximum_budget": 0.00022792570713100053,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.954969283880843e-07,
+        "maximum_budget": 0.00013050711295735327,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00013050711295735327,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step5": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.5135870599112273e-06,
+        "maximum_budget": 0.00018613334535712455,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 9.334507832248207e-07,
+        "maximum_budget": 0.00012877298423515397,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00012877298423515397,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step6": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.4295562477405497e-06,
+        "maximum_budget": 0.0002241208231411762,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.294480842517487e-06,
+        "maximum_budget": 0.00011551701256358816,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011551701256358816,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step7": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.3863245959692145e-06,
+        "maximum_budget": 0.00020516933718566687,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.0726966352125888e-06,
+        "maximum_budget": 0.00011993134822466102,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011993134822466102,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step8": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 4.145712976466598e-06,
+        "maximum_budget": 0.0001736282105882698,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.010333803397323e-06,
+        "maximum_budget": 0.00011924874043834878,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011924874043834878,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step9": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 6.139711907771073e-06,
+        "maximum_budget": 0.0002224393977514493,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 3.0172389592353355e-06,
+        "maximum_budget": 0.00011425316148258453,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011425316148258453,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step10": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.3731231848799226e-06,
+        "maximum_budget": 0.0002093469226189058,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.1121000197400477e-06,
+        "maximum_budget": 0.00011791827979949749,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011791827979949749,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step11": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.9145059552426744e-06,
+        "maximum_budget": 0.00013397674942338894,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.55687015185913e-07,
+        "maximum_budget": 0.00011533819573345614,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011533819573345614,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step12": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 6.752976742463446e-06,
+        "maximum_budget": 0.00022118495191157322,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 3.39356074785524e-06,
+        "maximum_budget": 0.00011488121283397263,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011488121283397263,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step13": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.8346254629108003e-06,
+        "maximum_budget": 0.00020067532926261848,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 9.072285037659e-07,
+        "maximum_budget": 0.00011542190728652819,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011542190728652819,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step14": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 6.276442490849021e-06,
+        "maximum_budget": 0.000131401865015862,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.6303183469901228e-06,
+        "maximum_budget": 0.00011468719344816899,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011468719344816899,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step15": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.533433258733453e-06,
+        "maximum_budget": 0.00022061318998538702,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.273851524263847e-06,
+        "maximum_budget": 0.00011443785554022662,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00011443785554022662,
+        "strict_codes_equal": false
+      }
+    },
+    "real1/step16": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.4366100002115587e-06,
+        "maximum_budget": 0.0001964268436871291,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.327117605981925e-07,
+        "maximum_budget": 0.0001134851961843472,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001134851961843472,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step17": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.2290074620512357e-06,
+        "maximum_budget": 0.0001216027541066411,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.713617992064712e-07,
+        "maximum_budget": 0.00011225824164269786,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011225824164269786,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step18": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.522446287400726e-06,
+        "maximum_budget": 0.00022011220390251993,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.3039041473206225e-06,
+        "maximum_budget": 0.00011412012393604793,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011412012393604793,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step19": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.3542444647084437e-06,
+        "maximum_budget": 0.0001910630698914294,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.043442818461699e-07,
+        "maximum_budget": 0.00011386682545257879,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011386682545257879,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step20": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 1.9049534843440519e-06,
+        "maximum_budget": 0.00012153499900809107,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.100698963200756e-07,
+        "maximum_budget": 0.0001120552527897574,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001120552527897574,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step21": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.7425749213882966e-06,
+        "maximum_budget": 0.00022167461016416224,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.3416095632212688e-06,
+        "maximum_budget": 0.00011368422547437949,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011368422547437949,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step22": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.280938448118164e-06,
+        "maximum_budget": 0.00018957418534406426,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.189318051992188e-07,
+        "maximum_budget": 0.00011357685531894996,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011357685531894996,
+        "strict_codes_equal": true
+      }
+    },
+    "real1/step23": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 1.787711968681549e-06,
+        "maximum_budget": 0.00011919262362989435,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.137788285924927e-07,
+        "maximum_budget": 0.00011159382073493114,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011159382073493114,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step0": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 5.795487430959589e-06,
+        "maximum_budget": 0.00023765494835123357,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 2.9034915799419636e-06,
+        "maximum_budget": 0.00012218345285295944,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00012218345285295944,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step1": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 4.530053254403477e-06,
+        "maximum_budget": 0.00029885163566210633,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.4257999397804255e-06,
+        "maximum_budget": 0.00014843148552184303,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00014843148552184303,
+        "strict_codes_equal": false
+      }
+    },
+    "synthetic3301/step2": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 5.4568620091455244e-06,
+        "maximum_budget": 0.0002648728130095575,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.4494936896314314e-06,
+        "maximum_budget": 0.00014908333836577344,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00014908333836577344,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step3": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.6001488029336883e-06,
+        "maximum_budget": 0.0002305324477810688,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.3845893045427715e-06,
+        "maximum_budget": 0.00011925644829108428,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00011925644829108428,
+        "strict_codes_equal": false
+      }
+    },
+    "synthetic3301/step4": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.6817405069934352e-06,
+        "maximum_budget": 0.0002702078798189262,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.36943311099958e-07,
+        "maximum_budget": 0.00014706274004005142,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00014706274004005142,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step5": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.3275950399591636e-06,
+        "maximum_budget": 0.0002635440361617641,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 9.013498152299348e-07,
+        "maximum_budget": 0.00014877258896319433,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00014877258896319433,
+        "strict_codes_equal": false
+      }
+    },
+    "synthetic3301/step6": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.5613377756528166e-06,
+        "maximum_budget": 0.00022298623501802029,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.3516417514125578e-06,
+        "maximum_budget": 0.00011489495027953872,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00011489495027953872,
+        "strict_codes_equal": false
+      }
+    },
+    "synthetic3301/step7": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.8547596198080782e-06,
+        "maximum_budget": 0.00022067487655857168,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 9.084943879411611e-07,
+        "maximum_budget": 0.00012819486894301106,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00012819486894301106,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step8": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 6.400602749812023e-06,
+        "maximum_budget": 0.0001839178005436432,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.6404004358205881e-06,
+        "maximum_budget": 0.00012811796335775324,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00012811796335775324,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step9": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.566862124186997e-06,
+        "maximum_budget": 0.0002204962041763248,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.3093734576585803e-06,
+        "maximum_budget": 0.00011373131336355955,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011373131336355955,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step10": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.7007794421995968e-06,
+        "maximum_budget": 0.0002050562457020549,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.46817285904411e-07,
+        "maximum_budget": 0.000119958610543258,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.000119958610543258,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step11": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.5121661553217933e-06,
+        "maximum_budget": 0.00015034118713613332,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.074057846168103e-07,
+        "maximum_budget": 0.0001194979662219372,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001194979662219372,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step12": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 5.9828063129208076e-06,
+        "maximum_budget": 0.0002196422614443509,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 2.9917112978616878e-06,
+        "maximum_budget": 0.00011331073247021286,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011331073247021286,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step13": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.8697882028527744e-06,
+        "maximum_budget": 0.00023197390571505933,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.934073212341076e-07,
+        "maximum_budget": 0.00011544043982765763,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011544043982765763,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step14": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.68653671459812e-06,
+        "maximum_budget": 0.000139264273135066,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 6.960863200289324e-07,
+        "maximum_budget": 0.00011678966421678813,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011678966421678813,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step15": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 6.20176695598218e-06,
+        "maximum_budget": 0.00022068644985249772,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 3.116426088189961e-06,
+        "maximum_budget": 0.00011250478918663558,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011250478918663558,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step16": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 6.803042252201408e-06,
+        "maximum_budget": 0.00019828723651971642,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 2.1825428107025147e-06,
+        "maximum_budget": 0.00011565052329413476,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011565052329413476,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step17": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 5.937985206094787e-06,
+        "maximum_budget": 0.00013432512061724254,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.4845288389686573e-06,
+        "maximum_budget": 0.00011551349741486989,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011551349741486989,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step18": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.8316962517038746e-06,
+        "maximum_budget": 0.00021897349217139947,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.4603376168320636e-06,
+        "maximum_budget": 0.0001128301986494794,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001128301986494794,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step19": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.348532353257937e-06,
+        "maximum_budget": 0.00018881424439719973,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.562087884771529e-07,
+        "maximum_budget": 0.00011445458034739641,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011445458034739641,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step20": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.950934082479595e-06,
+        "maximum_budget": 0.00012632407585142882,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.676523979815997e-07,
+        "maximum_budget": 0.00011351467668810269,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011351467668810269,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step21": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.032512141440402e-06,
+        "maximum_budget": 0.00021869521232925756,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.5115301612578236e-06,
+        "maximum_budget": 0.00011258318326789849,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011258318326789849,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step22": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.601172395921836e-06,
+        "maximum_budget": 0.00018693918562255846,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.108641376125547e-07,
+        "maximum_budget": 0.00011233106217422634,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011233106217422634,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3301/step23": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.148397821200021e-06,
+        "maximum_budget": 0.00011829398311332668,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.396040383964795e-07,
+        "maximum_budget": 0.00011127942771719787,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011127942771719787,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step0": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 5.403689785077326e-06,
+        "maximum_budget": 0.00023657587790523103,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 2.7008606341971664e-06,
+        "maximum_budget": 0.00012060800223540519,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00012060800223540519,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step1": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 5.3296896858068266e-06,
+        "maximum_budget": 0.0003157651772367871,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.6715778485831834e-06,
+        "maximum_budget": 0.00014836114588987205,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00014836114588987205,
+        "strict_codes_equal": false
+      }
+    },
+    "synthetic3302/step2": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 5.58693997726456e-06,
+        "maximum_budget": 0.000268556867465477,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.4337211082932066e-06,
+        "maximum_budget": 0.00015007492785996482,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00015007492785996482,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step3": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.7393374453232866e-06,
+        "maximum_budget": 0.00022872313028360214,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.3844472239732397e-06,
+        "maximum_budget": 0.00011884766652307036,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011884766652307036,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step4": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 4.138313597135124e-06,
+        "maximum_budget": 0.0002842491346134398,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.2919901204444528e-06,
+        "maximum_budget": 0.00014875785299026939,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00014875785299026939,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step5": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 5.3308945458241386e-06,
+        "maximum_budget": 0.000270403277949003,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.3619477851611883e-06,
+        "maximum_budget": 0.0001504678090996823,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001504678090996823,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step6": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 5.776707640126055e-06,
+        "maximum_budget": 0.0002229373024924553,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 2.876347795111034e-06,
+        "maximum_budget": 0.00011515062499946782,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011515062499946782,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step7": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 7.224134032424168e-06,
+        "maximum_budget": 0.00023154648923048504,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 2.297765102521332e-06,
+        "maximum_budget": 0.00012843522631121376,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00012843522631121376,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step8": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.3441274599189654e-06,
+        "maximum_budget": 0.0002224272900241741,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 6.244667776211799e-07,
+        "maximum_budget": 0.00012867028405782918,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00012867028405782918,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step9": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.6255485108261922e-06,
+        "maximum_budget": 0.0002208551838599792,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.319837310664873e-06,
+        "maximum_budget": 0.0001144663678231065,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001144663678231065,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step10": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.966815280739833e-06,
+        "maximum_budget": 0.00020153247094680625,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.2411072612406038e-06,
+        "maximum_budget": 0.00012044768807456906,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00012044768807456906,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step11": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 1.8672439441314026e-06,
+        "maximum_budget": 0.00014958564082831938,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.651174719289997e-07,
+        "maximum_budget": 0.00011951588264914179,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011951588264914179,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step12": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.839038101942748e-06,
+        "maximum_budget": 0.00022123310428554267,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.5311943053486488e-06,
+        "maximum_budget": 0.00011407580824445886,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011407580824445886,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step13": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.5687588445233445e-06,
+        "maximum_budget": 0.00019105915441648444,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.785876785515455e-07,
+        "maximum_budget": 0.00011640231948531951,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00011640231948531951,
+        "strict_codes_equal": false
+      }
+    },
+    "synthetic3302/step14": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.5266575887361586e-06,
+        "maximum_budget": 0.00013795709031785193,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 6.415984035723632e-07,
+        "maximum_budget": 0.00011633532339530463,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 1,
+        "max_code_difference": 1,
+        "outside_interval": 0,
+        "max_budget": 0.00011633532339530463,
+        "strict_codes_equal": false
+      }
+    },
+    "synthetic3302/step15": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 3.076097129572908e-06,
+        "maximum_budget": 0.0002205296027997591,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.4983710703297959e-06,
+        "maximum_budget": 0.00011293948286637583,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011293948286637583,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step16": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.406647077624058e-06,
+        "maximum_budget": 0.0001963962024172264,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 7.898976313036599e-07,
+        "maximum_budget": 0.0001165589910913754,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001165589910913754,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step17": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 1.6855252619740746e-06,
+        "maximum_budget": 0.00013997770203797808,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 4.791295917794258e-07,
+        "maximum_budget": 0.00011702091601089405,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011702091601089405,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step18": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 8.24645557928605e-06,
+        "maximum_budget": 0.00021949296639296612,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 4.064830255501306e-06,
+        "maximum_budget": 0.00011299094850745192,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011299094850745192,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step19": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.1886478804855614e-06,
+        "maximum_budget": 0.00018967898835553818,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 6.910537524440485e-07,
+        "maximum_budget": 0.00011450169519171669,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011450169519171669,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step20": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 1.6884120003224368e-06,
+        "maximum_budget": 0.00012915104861516044,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 4.56912330859538e-07,
+        "maximum_budget": 0.00011427193612629466,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011427193612629466,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step21": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.7447787118717315e-06,
+        "maximum_budget": 0.00022017506966794865,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 1.4204861591426976e-06,
+        "maximum_budget": 0.00011232775330986159,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011232775330986159,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step22": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.7301413068059333e-06,
+        "maximum_budget": 0.00019539821614745806,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 8.162945113188158e-07,
+        "maximum_budget": 0.00011328684968613788,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.00011328684968613788,
+        "strict_codes_equal": true
+      }
+    },
+    "synthetic3302/step23": {
+      "raw": {
+        "passed": true,
+        "maximum_error": 2.1542077806024906e-06,
+        "maximum_budget": 0.00011937409657776938,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "combined": {
+        "passed": true,
+        "maximum_error": 5.714558100056166e-07,
+        "maximum_budget": 0.0001116399450077503,
+        "outside_budget": 0,
+        "strict32_pass": true
+      },
+      "quantized": {
+        "passed": true,
+        "different_codes": 0,
+        "max_code_difference": 0,
+        "outside_interval": 0,
+        "max_budget": 0.0001116399450077503,
+        "strict_codes_equal": true
+      }
+    }
+  },
+  "passed": true,
+  "strict32_raw_failures": 0,
+  "strict_quantized_calls_differ": 11,
+  "different_quantized_values": 11,
+  "trace_manifest_sha256": "e51c060986569d73b3ada216b26d017a00002292927cfc5b82f51703c8051598",
+  "oracle_manifest_sha256": "06902c4553d44bc6e28af837206ca0ccb3b969c4251500de75695604ccaad0a3"
+}

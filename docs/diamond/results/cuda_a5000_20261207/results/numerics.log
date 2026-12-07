@@ -1,0 +1,19 @@
+Using needle backend
+{
+  "protocol_checks": {
+    "real0": true,
+    "real1": true,
+    "synthetic3301": true,
+    "synthetic3302": true
+  },
+  "policy": "docs/diamond/numerical_acceptance.md",
+  "backend": "nd",
+  "device": "cuda()",
+  "scope": "identical-input reference replay on own eight-frame rollout states; no reference substitution",
+  "passed": true,
+  "strict32_raw_failures": 0,
+  "strict_quantized_calls_differ": 11,
+  "different_quantized_values": 11,
+  "trace_manifest_sha256": "e51c060986569d73b3ada216b26d017a00002292927cfc5b82f51703c8051598",
+  "oracle_manifest_sha256": "06902c4553d44bc6e28af837206ca0ccb3b969c4251500de75695604ccaad0a3"
+}

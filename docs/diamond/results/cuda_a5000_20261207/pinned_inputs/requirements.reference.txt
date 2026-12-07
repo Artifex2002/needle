@@ -1,0 +1,6 @@
+# Separate CPU-only reference environment, Python 3.11.11.
+# Install torch==2.4.1 from https://download.pytorch.org/whl/cpu separately.
+numpy==1.26.0
+PyYAML==6.0.2
+omegaconf==2.3.0
+wandb==0.17.0

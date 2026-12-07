@@ -1,0 +1,13 @@
+Using needle backend
+Running measurement-tests...
+measurement-tests: PASS (measurement-tests.log)
+{
+  "passed": true,
+  "errors": [],
+  "limitations": [
+    "mechanism validation, not representative latency/throughput or a speedup",
+    "default-stream event envelope includes host gaps; not a sum of kernel time",
+    "native payload counters exclude context/event/allocator overhead and do not measure process VRAM peak",
+    "benchmark harness remains blocked pending review of this GPU evidence"
+  ]
+}

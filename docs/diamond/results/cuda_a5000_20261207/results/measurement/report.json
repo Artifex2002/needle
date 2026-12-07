@@ -1,0 +1,231 @@
+{
+  "passed": true,
+  "purpose": "User-run step 4 mechanism validation; not a throughput/performance campaign.",
+  "benchmark_performed": false,
+  "timing_validation_performed": true,
+  "native_payload_validation_performed": true,
+  "errors": [],
+  "commit": "6de3d5d1df66a7d730fbe074d2670808a269a70f",
+  "python": "3.11.11 (main, Mar 17 2025, 21:02:09) [Clang 20.1.0 ]",
+  "correctness_summary_sha256": "d7d34aa387e17a7da6cd5053c6bf4cd72f147c70c288258ada0c32009e719bce",
+  "tests": {
+    "name": "measurement-tests",
+    "command": [
+      "/data_new/vchandr2/needle_step4/needle-env/bin/python",
+      "-m",
+      "pytest",
+      "needle_implementation/tests/measurement",
+      "needle_implementation/tests/backend/test_measurement.py",
+      "needle_implementation/tests/backend/test_allocation_stats_header.py",
+      "-q",
+      "-ra",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=/data_new/vchandr2/needle_step4/results/measurement/measurement.xml"
+    ],
+    "cwd": "/data_new/vchandr2/needle_step4/needle",
+    "returncode": 0,
+    "passed": true,
+    "diagnostic_seconds": 1.0727430302649736,
+    "log": "measurement-tests.log",
+    "error": null
+  },
+  "driver_memory_at_start": {
+    "device_id": 0,
+    "free_bytes": 25199509504,
+    "total_bytes": 25425608704
+  },
+  "event_validation": {
+    "shape": [
+      256,
+      256,
+      256
+    ],
+    "matmuls_per_trial": 32,
+    "trials": [
+      {
+        "event_ms": 1.3056000471115112,
+        "completed_wall_ms": 1.3981759548187256
+      },
+      {
+        "event_ms": 1.3241599798202515,
+        "completed_wall_ms": 1.4009159058332443
+      },
+      {
+        "event_ms": 1.274399995803833,
+        "completed_wall_ms": 1.3196971267461777
+      },
+      {
+        "event_ms": 1.2857919931411743,
+        "completed_wall_ms": 1.340717077255249
+      },
+      {
+        "event_ms": 1.2645119428634644,
+        "completed_wall_ms": 1.3056006282567978
+      },
+      {
+        "event_ms": 1.2878079414367676,
+        "completed_wall_ms": 1.3280846178531647
+      },
+      {
+        "event_ms": 1.268447995185852,
+        "completed_wall_ms": 1.3127829879522324
+      }
+    ],
+    "interpretation": "default-stream event envelope includes host submission gaps; no speedup or isolated-kernel claim"
+  },
+  "model_memory_validation": {
+    "checkpoint_sha256": "08404d2c49d23c49c211243b11af1a0d57d467bf3b25b94bcca9eb3aef1c63db",
+    "case": "real0, first denoiser call, sigma 5",
+    "input_arrays_sha256": [
+      "c213d4361a65ae43fa9cb460a9f29ab5bc614df9c3bc85f05679c976c27c3b6f",
+      "fca31f1667a6aa1bba12fca4e4ea1becd503379d80da3213af07f6cc5702828d",
+      "b24123c1a5f69a4021af8ab63ca26ba8b71dab6d3087bb5c35426ef6c9ba1099",
+      "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4"
+    ],
+    "baseline": {
+      "live_bytes": 17870128,
+      "peak_bytes": 54229312,
+      "live_allocations": 241,
+      "peak_allocations": 473,
+      "total_allocations": 3846,
+      "total_frees": 3605,
+      "failed_allocations": 0,
+      "failed_frees": 0,
+      "peak_epoch": 0,
+      "device_id": 0
+    },
+    "waves": [
+      {
+        "timing": {
+          "event_ms": 100.64275360107422,
+          "completed_wall_ms": 100.72144493460655
+        },
+        "peak": {
+          "live_bytes": 17919280,
+          "peak_bytes": 54229312,
+          "live_allocations": 242,
+          "peak_allocations": 286,
+          "total_allocations": 6211,
+          "total_frees": 5969,
+          "failed_allocations": 0,
+          "failed_frees": 0,
+          "peak_epoch": 1,
+          "device_id": 0
+        },
+        "end": {
+          "live_bytes": 17870128,
+          "peak_bytes": 54229312,
+          "live_allocations": 241,
+          "peak_allocations": 286,
+          "total_allocations": 6211,
+          "total_frees": 5970,
+          "failed_allocations": 0,
+          "failed_frees": 0,
+          "peak_epoch": 1,
+          "device_id": 0
+        },
+        "extra_peak_payload_bytes": 36359184,
+        "output_sha256": "18e5a6555d6d1bd11990b8513c3d894bc7206b313631263ab829a9461d27df49"
+      },
+      {
+        "timing": {
+          "event_ms": 101.68281555175781,
+          "completed_wall_ms": 101.77617520093918
+        },
+        "peak": {
+          "live_bytes": 17919280,
+          "peak_bytes": 54229312,
+          "live_allocations": 242,
+          "peak_allocations": 286,
+          "total_allocations": 8576,
+          "total_frees": 8334,
+          "failed_allocations": 0,
+          "failed_frees": 0,
+          "peak_epoch": 2,
+          "device_id": 0
+        },
+        "end": {
+          "live_bytes": 17870128,
+          "peak_bytes": 54229312,
+          "live_allocations": 241,
+          "peak_allocations": 286,
+          "total_allocations": 8576,
+          "total_frees": 8335,
+          "failed_allocations": 0,
+          "failed_frees": 0,
+          "peak_epoch": 2,
+          "device_id": 0
+        },
+        "extra_peak_payload_bytes": 36359184,
+        "output_sha256": "18e5a6555d6d1bd11990b8513c3d894bc7206b313631263ab829a9461d27df49"
+      },
+      {
+        "timing": {
+          "event_ms": 100.59503936767578,
+          "completed_wall_ms": 100.66644102334976
+        },
+        "peak": {
+          "live_bytes": 17919280,
+          "peak_bytes": 54229312,
+          "live_allocations": 242,
+          "peak_allocations": 286,
+          "total_allocations": 10941,
+          "total_frees": 10699,
+          "failed_allocations": 0,
+          "failed_frees": 0,
+          "peak_epoch": 3,
+          "device_id": 0
+        },
+        "end": {
+          "live_bytes": 17870128,
+          "peak_bytes": 54229312,
+          "live_allocations": 241,
+          "peak_allocations": 286,
+          "total_allocations": 10941,
+          "total_frees": 10700,
+          "failed_allocations": 0,
+          "failed_frees": 0,
+          "peak_epoch": 3,
+          "device_id": 0
+        },
+        "extra_peak_payload_bytes": 36359184,
+        "output_sha256": "18e5a6555d6d1bd11990b8513c3d894bc7206b313631263ab829a9461d27df49"
+      }
+    ],
+    "scope": "native backend Array payload; excludes CUDA context/events, allocator padding, host arrays and other processes"
+  },
+  "native_payload_after_model_release": {
+    "live_bytes": 0,
+    "peak_bytes": 54229312,
+    "live_allocations": 0,
+    "peak_allocations": 286,
+    "total_allocations": 10941,
+    "total_frees": 10941,
+    "failed_allocations": 0,
+    "failed_frees": 0,
+    "peak_epoch": 3,
+    "device_id": 0
+  },
+  "driver_memory_at_end": {
+    "device_id": 0,
+    "free_bytes": 25199509504,
+    "total_bytes": 25425608704
+  },
+  "files_sha256": {
+    "needle_implementation/src/allocation_stats.h": "4e1ae9aa65a3cccf76f27f9814f1c1f54bcea4cabd9c0dc1f2a89a50b3ab8ad3",
+    "needle_implementation/src/ndarray_backend_cuda.cu": "7effce0f522349ec6844c5c2317846e5cb84c0c121642cf1cc1e75080920e7b5",
+    "needle_implementation/src/allocation_stats_pybind.h": "b9f122e480fa4deb5dcf4833cbb396ec6ea0ad02666c47fb15e94c4d4a311ceb",
+    "needle_implementation/src/ndarray_backend_cpu.cc": "07af579e8b8f0f231020a410ec93ba50311ddb82964b397e2b25db8761ed5072",
+    "needle_implementation/tools/diamond_measurement_check.py": "e01456cba5094f0e1467b582e7f19e2996dc8042572185b1cdf86f6d336ac868",
+    "needle_implementation/python/needle/measurement.py": "6bceb7c078e3a790f053e842deeb12aa7fbd57c89fe7803abdd6c16e6d33aa1a",
+    "needle_implementation/python/needle/backend_ndarray/ndarray_backend_cpu.cpython-311-x86_64-linux-gnu.so": "59433f21e1c11ce02b36e5364573b493afaeca3c7b5506b9d5c01e8d0bc63960",
+    "needle_implementation/python/needle/backend_ndarray/ndarray_backend_cuda.cpython-311-x86_64-linux-gnu.so": "02279a10c56e425bade68c22211a728938957626dc43476dc9e489e1486d25d2"
+  },
+  "limitations": [
+    "mechanism validation, not representative latency/throughput or a speedup",
+    "default-stream event envelope includes host gaps; not a sum of kernel time",
+    "native payload counters exclude context/event/allocator overhead and do not measure process VRAM peak",
+    "benchmark harness remains blocked pending review of this GPU evidence"
+  ]
+}

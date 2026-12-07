@@ -1,0 +1,53 @@
+Running gpu...
+gpu: PASS (gpu.log)
+Running toolkit...
+toolkit: PASS (toolkit.log)
+Running own_environment...
+own_environment: PASS (own_environment.log)
+Running reference_environment...
+reference_environment: PASS (reference_environment.log)
+Running compiler...
+compiler: PASS (compiler.log)
+Running cmake...
+cmake: PASS (cmake.log)
+Running configure...
+configure: PASS (configure.log)
+Running build...
+build: PASS (build.log)
+Running probe...
+probe: PASS (probe.log)
+Running primitives...
+primitives: PASS (primitives.log)
+Running state_ownership...
+state_ownership: PASS (state_ownership.log)
+Running collect...
+collect: PASS (collect.log)
+Running oracle...
+oracle: PASS (oracle.log)
+Running numerics...
+numerics: PASS (numerics.log)
+Running runtime_parity...
+runtime_parity: PASS (runtime_parity.log)
+Running lifecycle...
+lifecycle: PASS (lifecycle.log)
+{
+  "passed": true,
+  "missing_required_steps": [],
+  "cuda_tests_executed": true,
+  "junit": {
+    "primitives": {
+      "tests": 160,
+      "failed": 0,
+      "skipped": 7,
+      "executed_cuda_parameter_cases": 74,
+      "executed_cuda_kernel_cases": 12
+    },
+    "state_ownership": {
+      "tests": 15,
+      "failed": 0,
+      "skipped": 0,
+      "executed_cuda_parameter_cases": 2,
+      "executed_cuda_kernel_cases": 0
+    }
+  }
+}

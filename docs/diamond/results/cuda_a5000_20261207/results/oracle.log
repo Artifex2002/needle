@@ -1,0 +1,12 @@
+float32 replay real0
+float32 replay real1
+float32 replay synthetic3301
+float32 replay synthetic3302
+float64 replay real0
+float64 replay real1
+float64 replay synthetic3301
+float64 replay synthetic3302
+float32 independent free rollout real0
+float32 independent free rollout real1
+float32 independent free rollout synthetic3301
+float32 independent free rollout synthetic3302
