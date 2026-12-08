@@ -1,0 +1,9 @@
+{
+  "source_commit": "2fa7e7bc38c2ec8a3e045a87020ef8385519a8ae",
+  "notebook_sha256": "5168984941150444074e89aa3b70b0eab2a9eb4036e6d76a911bd8a32bc85618",
+  "schema_valid": true,
+  "code_cells_compile": true,
+  "default_profile": "standard",
+  "optional_shorter_profile": "report",
+  "gpu_experiment_performed": false
+}
