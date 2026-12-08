@@ -1,0 +1,21 @@
+{
+  "status": "published preparation; GPU benchmarks not executed locally",
+  "code_commit": "218482f5b1dec495bc1d42901675c09c9e1c528c",
+  "notebook_sha256": "28a01f5afa54a9532bfe29bda045ccc3adc3e5d767037e3c47fbb6be33af214e",
+  "schema_valid": true,
+  "all_python_cells_compile": true,
+  "own_environment_framework_free": true,
+  "baseline_separate_cuda_environment": true,
+  "profiles": {
+    "smoke": 4,
+    "standard": 28
+  },
+  "gpu_run_performed": false,
+  "performance_gain_claimed": false,
+  "required_outputs": [
+    "results/summary.json",
+    "results/measurement/report.json",
+    "results/benchmark_matrix/matrix.latest.json",
+    "results/benchmark_matrix/scorecard.csv"
+  ]
+}
