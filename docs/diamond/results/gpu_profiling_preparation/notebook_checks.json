@@ -1,0 +1,10 @@
+{
+  "status": "notebook prepared; GPU execution pending",
+  "source_commit": "7c62dd15f9ab45afb1b2ca82a3736e1baa7b503a",
+  "notebook_sha256": "3b7202a7baf22bfc2f65278f5ca839fa87f25b0187b47c6faef2ed25d5d44ce7",
+  "schema_valid": true,
+  "code_cells_compile": true,
+  "cells": 19,
+  "synthetic_zip_retains_profile_artifacts": true,
+  "gpu_experiment_performed": false
+}
