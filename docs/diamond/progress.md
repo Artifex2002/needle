@@ -120,3 +120,13 @@ work are checked on the same warmed observation workloads. Profiled timings do
 not enter the benchmark scorecard. See [coverage and interpretation](gpu_profiling.md).
 CPU controls are preparation evidence only; GPU captures and their analysis remain
 pending the user-run notebook. Nsight CLI availability is explicitly checked.
+
+## Shorter comparative report option
+
+The notebook now offers a 12-case `report` matrix with eight requests, up to two
+frames and three repeats. Four main modes, two ablations, fresh-process memory,
+original-framework baselines and separate profiling are retained. Standard
+coverage remains available unchanged. The shorter profile supports conclusions
+about its tested workloads only; it is not equivalent data or tail precision.
+See [profiles and limitations](gpu_benchmark.md). GPU elapsed-time savings remain
+unmeasured; local checks establish reduced declared work and unchanged controls.

@@ -43,6 +43,15 @@ Benchmark histories are seeded synthetic normalized inputs; the prerequisite
 correctness campaign separately includes real Breakout windows. This measures
 serving work, not Atari reward or perceptual quality.
 No-batching and same-step ablations accompany the four main Needle modes.
+`report` is the shorter option for an initial report: 12 configurations, caps
+(1,1), (4,1), (4,4), equal/mixed-horizon/mixed-budget/staggered workloads,
+eight requests, two-frame maximum horizons and three repeats. Staggered arrivals
+use a .2-second gap. All six Needle modes, four separate fresh-process memory
+passes, original-framework baselines, numerical gates and profiling remain.
+It excludes bursts, active capacity eight, four-frame horizons and the arrival
+rate sweep. It can answer the core batching/runtime comparison under these
+smaller workloads; its numbers and coverage are not the standard matrix's.
+With eight requests per repeat, p95 is especially coarse and descriptive.
 `smoke` has four small configurations and is only a plumbing check.
 
 Every Needle repetition requires exact result agreement and expected frame/row
@@ -75,7 +84,7 @@ not mixed into that comparison.
 ## Running and preserving evidence
 
 Run notebook cells in order on one GPU; the third venv downloads a CUDA framework
-wheel and the standard matrix is substantial. `START_CASE`/`STOP_CASE` split it
+wheel. The notebook keeps `standard` as the default. Choose `report` explicitly for shorter experiments with reduced coverage. `START_CASE`/`STOP_CASE` split it
 into chunks. Rerun the matrix cell with the same live runtime to resume: passed
 jobs are reused and failed attempts get new directories/logs. A changed plan or
 measurement source hash cannot silently resume. The last cell downloads the full
@@ -83,7 +92,9 @@ ZIP, including failures. Do not reset the runtime before saving it.
 
 `matrix.latest.json` describes the selected session; `complete_matrix` separately
 indicates whether every planned job has a passing report. A passing partial
-session is not a finished standard matrix. `scorecard.csv`, per-case PNG/SVG
+session is not a finished selected matrix. `complete_matrix` means completion
+of that named profile; `full_standard_matrix` is true only for a complete
+standard run. CSV rows and plot titles retain the selected profile. `scorecard.csv`, per-case PNG/SVG
 charts and source-hash manifests accompany raw repetition records and traces.
 Plots use within-case comparisons, throughput repeat ranges and descriptive
 first-frame/completion p95 values; missing cases stay visible in the manifest.
@@ -97,7 +108,7 @@ PYTHONPATH=needle_implementation/python NEEDLE_BACKEND=nd python \
   needle_implementation/tools/run_diamond_gpu_matrix.py \
   --measurement /path/to/results/measurement/report.json \
   --baseline-python /path/to/original-gpu-env/bin/python \
-  --out /path/to/matrix --profile standard
+  --out /path/to/matrix --profile report
 # Add --resume and optional --start-case/--stop-case for later chunks.
 python needle_implementation/tools/plot_gpu_matrix.py /path/to/matrix
 ```
@@ -114,3 +125,23 @@ with Python profiles, native binding counts/shapes and optional Nsight Systems
 kernel/API/transfer timelines. Instrumented data is stored separately from the
 comparison matrix. Missing Nsight coverage is explicit and does not manufacture
 a kernel-level conclusion.
+
+## Time versus coverage
+
+The compact profile reduces the number of declared model evaluations; it does
+not establish that throughput or tail latency will equal the longer workloads.
+Measured repeat counts and all controls are retained. Report the selected profile,
+request count, horizon and excluded loads with every conclusion. Expand to
+standard when longer horizons, burst sensitivity or capacity-eight behavior
+matter. Reusing a previous run from different hardware/source/evidence, running
+competing benchmark processes on one GPU, or removing correctness gates would
+compromise comparability. None of those shortcuts is used here.
+
+[Declared-work accounting](results/compact_matrix_preparation/declared_work.json)
+counts 152,448 own denoiser rows for standard versus 15,840 for report, including
+the current mode warmups, measured repeats and separate memory passes: 89.6%
+fewer declared rows. This is a CPU plan calculation, not an elapsed-time speedup.
+Downloads, correctness and profiling do not shrink in that proportion; batching
+also changes cost per row. A provisional budget of roughly 45–90 minutes on
+hardware comparable to the previous A5000 run needs a real notebook run to
+confirm. Slower hosts and profiler behavior can extend it.

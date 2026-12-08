@@ -1,0 +1,23 @@
+{
+  "status": "CPU-tested optional compact matrix; GPU runtime reduction unmeasured",
+  "parent_commit": "d49e308265b7be8624279b0d1807e299d0d32b07",
+  "cpu_tests": {
+    "ndarray": "433 passed, 25 skipped",
+    "numpy": "360 passed, 21 skipped"
+  },
+  "notebook_schema_valid": true,
+  "notebook_code_cells_compile": true,
+  "cpu_toy_plot_export_passed": true,
+  "csv_profile_labels_checked": true,
+  "standard_and_smoke_plans_unchanged": true,
+  "default_profile": "standard",
+  "optional_profile": "report",
+  "timed_repeats_preserved": 3,
+  "gpu_experiment_performed": false,
+  "elapsed_speedup_demonstrated": false,
+  "files_sha256": {
+    "needle_implementation/tools/run_diamond_gpu_matrix.py": "5e5ecc58cfddf9b06aed7cccd1b0ae7c724bc6a144354af6c929819438a8cb1a",
+    "needle_implementation/tools/plot_gpu_matrix.py": "f22877b43846ab71473fa59d39a20ad6decec8e8533e92fdbcc8f8fe2090c1bc",
+    "needle_implementation/tests/harness/test_gpu_matrix_profiles.py": "d395fd27183fee30d936d49873546f14d836ebe964cede0896bda7690a527c14"
+  }
+}

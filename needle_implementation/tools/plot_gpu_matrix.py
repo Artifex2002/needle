@@ -29,7 +29,7 @@ def main():
             summary=run['summary']
             memory,mpath=latest(args.root/f'case-{i:03d}-memory-{run["executor"]}')
             if mpath:sources[str(mpath.relative_to(args.root))]=hashlib.sha256(mpath.read_bytes()).hexdigest()
-            rows.append(dict(case=i,**case,mode=run['executor'],frames_per_s=summary['outputs_per_s'],
+            rows.append(dict(profile=plan['profile'],case=i,**case,mode=run['executor'],frames_per_s=summary['outputs_per_s'],
                 first_frame_p95_ms=summary['ttfo_p95_s']*1000,completion_p95_ms=summary['latency_p95_s']*1000,
                 calibration_us=summary['completion_calibration_width_s']*1e6,completed=summary['completed'],failed=summary['failed'],unfinished=summary['unfinished'],
                 native_payload_peak_mib=memory['peak']['peak_bytes']/2**20 if memory else None,
@@ -39,7 +39,7 @@ def main():
             if inputs!=baseline['input_manifest_sha256']:raise ValueError('framework input manifest mismatch')
             sources[str(bpath.relative_to(args.root))]=hashlib.sha256(bpath.read_bytes()).hexdigest()
             records=baseline['repeats']
-            rows.append(dict(case=i,**case,mode='original_serial',frames_per_s=statistics.median(r['outputs_per_s'] for r in records),
+            rows.append(dict(profile=plan['profile'],case=i,**case,mode='original_serial',frames_per_s=statistics.median(r['outputs_per_s'] for r in records),
                 first_frame_p95_ms=statistics.median(np.percentile([v['first_output']-v['arrival'] for v in r['records']],95)*1000 for r in records),
                 completion_p95_ms=statistics.median(np.percentile([v['finished']-v['arrival'] for v in r['records']],95)*1000 for r in records),
                 calibration_us=statistics.median(r['completion_calibration_width_s']*1e6 for r in records),completed=len(records[0]['records']),failed=0,unfinished=0,native_payload_peak_mib=None,
@@ -61,9 +61,9 @@ def main():
                 repeats=[json.loads(r['repeat_frames_per_s']) for r in values]
                 centers=[r[key] for r in values]
                 ax.errorbar(range(len(values)),centers,yerr=[[c-min(v) for c,v in zip(centers,repeats)],[max(v)-c for c,v in zip(centers,repeats)]],fmt='none',ecolor='black',capsize=3)
-        fig.suptitle(f'Case {i}: {plan["cases"][i]} | throughput median/range; descriptive tails, no universal speedup claim',fontsize=9)
+        fig.suptitle(f'{plan["profile"]} / case {i}: {plan["cases"][i]} | throughput median/range; descriptive tails, no universal speedup claim',fontsize=9)
         fig.savefig(args.root/f'case-{i:03d}.png',dpi=140);fig.savefig(args.root/f'case-{i:03d}.svg');plt.close(fig)
-    (args.root/'plot.manifest.json').write_text(json.dumps(dict(sources_sha256=sources,missing_needle_cases=missing,
+    (args.root/'plot.manifest.json').write_text(json.dumps(dict(profile=plan['profile'],sources_sha256=sources,missing_needle_cases=missing,
         scope='passed cases only; all failures remain in matrix job logs; compare within case; p95 descriptive at finite request counts'),indent=2)+'\n')
 
 

@@ -18,10 +18,16 @@ def cases(profile):
     if profile=='smoke':
         configs=[(2,1),(2,2)];workloads=['equal','mixed_budgets'];gaps=[.1]
         n,repeats,frames=4,2,2
-    else:
+    elif profile=='report':
+        configs=[(1,1),(4,1),(4,4)]
+        workloads=['equal','mixed_horizons','mixed_budgets','staggered'];gaps=[.2]
+        n,repeats,frames=8,3,2
+    elif profile=='standard':
         configs=[(1,1),(4,1),(4,4),(8,4)]
         workloads=['equal','mixed_horizons','mixed_budgets','staggered','bursts'];gaps=[.05,.5]
         n,repeats,frames=16,3,4
+    else:
+        raise ValueError(f'unknown benchmark profile: {profile}')
     return [dict(active=a,batch_cap=b,workload=w,gap=g,requests=n,repeats=repeats,frames=frames)
         for a,b in configs for w in workloads for g in (gaps if w in ('staggered','bursts') else [.1])]
 
@@ -31,7 +37,7 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--measurement',type=Path,required=True)
     p.add_argument('--baseline-python',type=Path,required=True)
-    p.add_argument('--profile',choices=['smoke','standard'],default='standard')
+    p.add_argument('--profile',choices=['smoke','report','standard'],default='standard')
     p.add_argument('--resume',action='store_true')
     p.add_argument('--start-case',type=int,default=0)
     p.add_argument('--stop-case',type=int)
@@ -91,11 +97,14 @@ def main():
         for mode in MODES:job(name+'-memory-'+mode,common+['--memory-mode',mode])
     summary=dict(passed=bool(records) and all(r['passed'] for r in records),jobs=records,
         profile=args.profile,planned_cases=len(plan),selected_range=[args.start_case,args.stop_case],
-        scope='smoke is plumbing only; standard is one representative matrix, not universal or statistical proof',
+        scope={'smoke':'plumbing only; not report evidence',
+            'report':'compact comparison: 8 requests, 1/2-frame horizons, caps up to 4, one staggered load; excludes bursts, active=8 and 4-frame horizons; descriptive tails only',
+            'standard':'expanded representative matrix; not universal or statistical proof'}[args.profile],
         baseline_scope='original serial framework baseline includes kernel/framework differences; own four modes isolate runtime effects',
         current_command=sys.argv)
     required=[f'case-{i:03d}-'+suffix for i in range(len(plan)) for suffix in ['inputs','needle','original']+['memory-'+m for m in MODES]]
     summary['complete_matrix']=all(any(json.loads(p.read_text()).get('passed') for p in (args.out/name).glob('attempt-*/report.json')) for name in required)
+    summary['full_standard_matrix']=args.profile=='standard' and summary['complete_matrix']
     (args.out/f'session-{session:03d}.json').write_text(json.dumps(summary,indent=2)+'\n')
     (args.out/'matrix.latest.json').write_text(json.dumps(summary,indent=2)+'\n')
     return 0 if summary['passed'] else 1

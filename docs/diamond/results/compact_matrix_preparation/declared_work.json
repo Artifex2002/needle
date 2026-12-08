@@ -1,0 +1,26 @@
+{
+  "purpose": "declared work only, not a measured elapsed-time speedup",
+  "profiles": {
+    "smoke": {
+      "configurations": 4,
+      "denoiser_rows_one_pass_per_case": 88,
+      "own_workload_passes_per_case": 26,
+      "own_rows_with_warmup_timing_memory": 2288
+    },
+    "report": {
+      "configurations": 12,
+      "denoiser_rows_one_pass_per_case": 495,
+      "own_workload_passes_per_case": 32,
+      "own_rows_with_warmup_timing_memory": 15840
+    },
+    "standard": {
+      "configurations": 28,
+      "denoiser_rows_one_pass_per_case": 4764,
+      "own_workload_passes_per_case": 32,
+      "own_rows_with_warmup_timing_memory": 152448
+    }
+  },
+  "report_to_standard_own_rows_ratio": 0.10390428211586902,
+  "report_row_reduction_fraction": 0.896095717884131,
+  "baseline_profiling_setup_costs_excluded": true
+}
