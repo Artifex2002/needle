@@ -107,3 +107,7 @@ performance workloads and the original-framework baseline on identical hardware.
 No CUDA experiments may run before notifying the user and providing the notebook.
 More CPU kernel work should follow a measured bottleneck; the rejected tiled
 candidate remains discarded. See [remaining work](remaining_work.md).
+
+## Comparative GPU notebook
+
+The [comparative observation-serving notebook](gpu_benchmark.md) now wires evidence-gated native workload fences, deferred GPU-ready first-frame/completion events, separate native-memory passes, four modes/ablations and an isolated original-framework CUDA serial baseline. CPU orchestration/regression checks pass; GPU matrix execution and performance conclusions remain pending. No reward/end or actor–critic port is required for this milestone.

@@ -76,6 +76,7 @@ class BenchConfig:
     memory: bool = False                      # extra tracemalloc pass for peak memory
     check_results: bool = True                # raise if executors disagree
     seed: int = 0
+    cuda_measurement_report: Optional[str] = None
 
 
 # ------------------------------------------------------------------------ plumbing
@@ -105,11 +106,13 @@ class Clock:
 
 
 def sync_device(device: str):
-    """CPU kernels are synchronous. Reject unsupported device timing up front.
-
-    Never use output-to-host copies as a timing fence. GPU timing remains
-    disabled until Needle exposes and validates its own synchronization API.
-    """
+    """CPU no-op or an evidence-scoped native GPU fence; never host readback."""
+    if str(device) in ('cuda','cuda()'):
+        from .gpu_timing import approved
+        if approved():
+            from needle.measurement import synchronize
+            synchronize('cuda')
+            return
     if str(device) not in ('cpu', 'cpu()', 'needle.cpu()', 'cpu_numpy()'):
         raise NotImplementedError('benchmark requires tested native synchronization; CPU timing only for now')
 
@@ -167,6 +170,8 @@ class RequestRecord:
     finished: Optional[float] = None
     status: str = "pending"
     digest: Optional[str] = None
+    first_output_enqueued: Optional[float] = None
+    finished_enqueued: Optional[float] = None
 
 
 @dataclass
@@ -191,6 +196,7 @@ class RunResult:
     expected_outputs: Optional[int] = None
     expected_evals: Optional[int] = None
     peak_python_memory_bytes: Optional[int] = None
+    completion_calibration_width_s: float = 0.0
 
 
 # --------------------------------------------------------------------- executors
@@ -228,9 +234,15 @@ class Executor:
             self.records[a.request.request_id] = RequestRecord(a.request.request_id, a.index, a.time)
         sync_device(self.spec.device)
         self.clock.start()
+        from .gpu_timing import approved,CompletionTimeline
+        self.timeline=CompletionTimeline(self.clock) if approved() else None
         self._loop(workload)
         sync_device(self.spec.device)
         wall = self.clock.now()
+        calibration=0.
+        if self.timeline is not None:
+            self.timeline.resolve(wall)
+            calibration=self.timeline.calibration_width_s
         for rid, rec in self.records.items():
             if rec.finished is None:
                 rec.status = "unfinished"
@@ -239,6 +251,7 @@ class Executor:
         return RunResult(
             executor=self.name, workload=workload.name, wall=wall, idle=self.clock.idle,
             records=list(self.records.values()), results=dict(self.results),
+            completion_calibration_width_s=calibration,
             forwards=self.instr.forwards if self.instr else None,
             forward_rows=self.instr.rows if self.instr else None,
             forward_time=self.instr.time if self.instr else None,
@@ -250,6 +263,13 @@ class Executor:
             expected_evals=sum(self.spec.work_counts(a.request)['evals'] for a in workload.arrivals) if self.spec.work_counts else None,
             outputs=self.outputs, traces=self._traces(), max_active=self._capacity(),
             max_batch=self.instr.max_eval_group if self.instr else (self.reference_max_rows if self.spec.reference_with_stream else None))
+
+    def _stamp(self,rec,field):
+        if getattr(self,'timeline',None) is not None:
+            setattr(rec,field+'_enqueued',self.clock.now())
+            self.timeline.mark(rec,field)
+        else:
+            setattr(rec,field,self.clock.now())
 
     def _traces(self) -> List[Dict[str, Any]]:
         return []
@@ -276,7 +296,7 @@ class Handwritten(Executor):
             def emit(value):
                 self.outputs += 1
                 if rec.first_output is None:
-                    rec.first_output = self.clock.now()
+                    self._stamp(rec,"first_output")
             def evaluated(rows):
                 if isinstance(rows, bool) or not isinstance(rows, int) or rows < 1:
                     raise ValueError("evaluation row count must be a positive integer")
@@ -291,8 +311,10 @@ class Handwritten(Executor):
                 value = self.spec.reference(a.request)
                 emit(value)
             self.results[a.request.request_id] = value
-            sync_device(self.spec.device)
-            rec.finished = self.clock.now()
+            from .gpu_timing import approved
+            if not approved():
+                sync_device(self.spec.device)
+            self._stamp(rec,"finished")
             rec.status = "completed"
 
 
@@ -332,17 +354,17 @@ class _Batched(Executor):
         if event.kind == "admitted":
             rec.admitted = self.clock.now()
         elif event.kind in ("completed", "failed", "cancelled"):
-            rec.finished = self.clock.now()
-            rec.status = event.kind
             if rec.first_output is None:
-                rec.first_output = rec.finished
+                self._stamp(rec,"first_output")
+            self._stamp(rec,"finished")
+            rec.status = event.kind
 
     def _on_commit(self, request, node, bundle):
         if self.model.stream(request, node, bundle) is not None:
             self.outputs += 1
             rec = self.records.get(request.request_id)
             if rec is not None and rec.first_output is None:
-                rec.first_output = self.clock.now()
+                self._stamp(rec,"first_output")
 
     def _submit(self, arrival) -> bool:
         if self.stack.try_submit(arrival.request) is None:
@@ -513,6 +535,7 @@ def summarize(run: RunResult) -> Dict[str, Any]:
         "max_batch_size": run.max_batch,
         "peak_python_memory_mb": run.peak_python_memory_bytes / 2**20 if run.peak_python_memory_bytes is not None else None,
         "peak_native_memory_mb": None, "peak_device_memory_mb": None,
+        "completion_calibration_width_s": run.completion_calibration_width_s,
     }
     return out
 
@@ -586,7 +609,26 @@ def _peak_memory(spec: ModelSpec, name: str, cfg: BenchConfig, workload: Workloa
         tracemalloc.stop()
 
 
-def run_benchmark(spec: ModelSpec, workloads: Sequence[Workload], cfg: Optional[BenchConfig] = None,
+def run_benchmark(spec,workloads,cfg=None,progress=None):
+    from .gpu_timing import benchmark_scope
+    cfg=cfg or BenchConfig()
+    gpu=str(spec.device) in ('cuda','cuda()')
+    with benchmark_scope(spec.device,cfg.cuda_measurement_report):
+        if gpu and (cfg.virtual_idle or cfg.memory):
+            raise ValueError('CUDA requires real arrival time; measure memory separately in a fresh process')
+        report=_run_benchmark(spec,workloads,cfg,progress)
+    if gpu:
+        report.meta.update(timing='GPU-ready completion estimates from deferred stream-0 events, final host correlation bracket; native device fences only at workload boundaries',
+            forward_time_scope='CPU submission time, not GPU work; scheduling overhead fraction suppressed',
+            memory='separate fresh-process native payload measurement; not total VRAM')
+        for run in report.runs:
+            for summary in [run.summary]+run.repeats:
+                summary['forward_time_s']=None
+                summary['scheduling_overhead_frac']=None
+    return report
+
+
+def _run_benchmark(spec: ModelSpec, workloads: Sequence[Workload], cfg: Optional[BenchConfig] = None,
                   progress: Optional[Callable[[str], None]] = None) -> BenchReport:
     cfg = cfg or BenchConfig()
     sync_device(spec.device)  # fail before loading/executing on unsupported hardware

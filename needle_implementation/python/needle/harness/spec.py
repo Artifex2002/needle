@@ -29,7 +29,7 @@ class ModelSpec:
     ``horizon_loop`` /     names of the outer (frames / rollout) and inner
     ``budget_loop``        (denoise / refinement) loops; the workload generators
                            vary these.
-    ``device``             Needle device name; current benchmark timing is CPU-only.
+    ``device``             Needle device name; GPU benchmarking requires matching measurement evidence.
     ``work_counts``        expected outputs/evaluation rows for a request.
     ``evaluation_nodes``   graph nodes whose rows count as evaluations (default: all).
     ``reference_with_stream`` ``(request, emit, evaluated) -> result``; emit each

@@ -1,0 +1,28 @@
+{
+  "status": "prepared and CPU-tested; GPU matrix not executed",
+  "parent_commit": "ebb54502ace47fbbd85ed0d0b38f7ba240bdcff9",
+  "cpu_tests": {
+    "ndarray": "425 passed, 25 skipped",
+    "numpy": "352 passed, 21 skipped",
+    "targeted_timing_and_benchmark": "25 passed"
+  },
+  "notebook_draft_schema_valid": true,
+  "notebook_code_cells_compile": true,
+  "plot_export_cpu_toy_checked": true,
+  "cases": {
+    "smoke": 4,
+    "standard": 28
+  },
+  "gpu_experiment_performed": false,
+  "speedup_demonstrated": false,
+  "scope": "DIAMOND observation generation; native payload memory; GPU-ready correlated latency estimates",
+  "files_sha256": {
+    "needle_implementation/python/needle/harness/bench.py": "e9f46c2b62ff1fc45c4d256fa93318bd7c1e4a20cb05130100e2a1923230e409",
+    "needle_implementation/python/needle/harness/gpu_timing.py": "de834a3a8b7b988171a5ac1009a350f3d63f87d05a9748b0860c34916828b3ce",
+    "needle_implementation/tools/diamond_gpu_benchmark.py": "bcc106da299bf0bd2eb9063c1f7250846bb606d45e71c8b0925e50eff53f44ff",
+    "needle_implementation/tools/run_diamond_gpu_matrix.py": "55dd93be1e4c0c442e2d60174196bed19f55924135f6b3e7019b063779d0a514",
+    "needle_implementation/tools/plot_gpu_matrix.py": "addaa2771fd5aeecd3738d8b0b331c5c886ac1c8caffd6421efba0f84d689cd2",
+    "needle_implementation/tools/reference/benchmark_diamond_cuda.py": "ade545a2313eca1c1a55f980bff0dd7e9482dc7f0f75bcea34caa9016649bc43",
+    "needle_implementation/tests/harness/test_gpu_bench_timing.py": "ab55b5d11a66704a75313d704e9ffbc1c3a99440f9dca59387bcfd50cc04224c"
+  }
+}
