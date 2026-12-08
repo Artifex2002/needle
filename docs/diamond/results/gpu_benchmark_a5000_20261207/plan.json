@@ -1,0 +1,115 @@
+{
+  "profile": "report",
+  "cases": [
+    {
+      "active": 1,
+      "batch_cap": 1,
+      "workload": "equal",
+      "gap": 0.1,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 1,
+      "batch_cap": 1,
+      "workload": "mixed_horizons",
+      "gap": 0.1,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 1,
+      "batch_cap": 1,
+      "workload": "mixed_budgets",
+      "gap": 0.1,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 1,
+      "batch_cap": 1,
+      "workload": "staggered",
+      "gap": 0.2,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 4,
+      "batch_cap": 1,
+      "workload": "equal",
+      "gap": 0.1,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 4,
+      "batch_cap": 1,
+      "workload": "mixed_horizons",
+      "gap": 0.1,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 4,
+      "batch_cap": 1,
+      "workload": "mixed_budgets",
+      "gap": 0.1,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 4,
+      "batch_cap": 1,
+      "workload": "staggered",
+      "gap": 0.2,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 4,
+      "batch_cap": 4,
+      "workload": "equal",
+      "gap": 0.1,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 4,
+      "batch_cap": 4,
+      "workload": "mixed_horizons",
+      "gap": 0.1,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 4,
+      "batch_cap": 4,
+      "workload": "mixed_budgets",
+      "gap": 0.1,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    },
+    {
+      "active": 4,
+      "batch_cap": 4,
+      "workload": "staggered",
+      "gap": 0.2,
+      "requests": 8,
+      "repeats": 3,
+      "frames": 2
+    }
+  ],
+  "measurement_sha256": "825fff07853bf361f9140a5cbf0bc126a756170b28a6cc06fea24a8e45b356f0",
+  "cuda_visible_devices": "0"
+}

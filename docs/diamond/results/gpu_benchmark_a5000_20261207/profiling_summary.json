@@ -1,0 +1,1142 @@
+{
+  "purpose": "Independent optional profiling experiments; never modifies benchmark reports.",
+  "host_native_profiles_passed": true,
+  "full_profiling_complete": true,
+  "nsys_executable": "/usr/local/cuda/bin/nsys",
+  "nsys_version": {
+    "name": "nsys-version",
+    "command": [
+      "/usr/local/cuda/bin/nsys",
+      "--version"
+    ],
+    "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+    "returncode": 0,
+    "passed": true,
+    "diagnostic_seconds": 0.31811282970011234,
+    "log": "nsys-version.log",
+    "error": null
+  },
+  "figures": {
+    "name": "profile-figures",
+    "command": [
+      "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+      "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/plot_gpu_profiles.py",
+      "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000"
+    ],
+    "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+    "returncode": 0,
+    "passed": true,
+    "diagnostic_seconds": 2.928938379511237,
+    "log": "profile-figures.log",
+    "error": null
+  },
+  "measurement_sha256": "825fff07853bf361f9140a5cbf0bc126a756170b28a6cc06fea24a8e45b356f0",
+  "experiments": [
+    {
+      "mode": "handwritten",
+      "workload": "equal",
+      "requests": 4,
+      "stages": {
+        "host": {
+          "name": "host",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "handwritten",
+            "--workload",
+            "equal",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "host",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/00-handwritten-equal/host"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 12.00786050222814,
+          "log": "host.log",
+          "error": null
+        },
+        "native": {
+          "name": "native",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "handwritten",
+            "--workload",
+            "equal",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "native",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/00-handwritten-equal/native"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 10.640336168929935,
+          "log": "native.log",
+          "error": null
+        }
+      },
+      "nsight": {
+        "status": "complete",
+        "stats_passed": true,
+        "stats_csv": {
+          "cuda_gpu_kern_sum": [
+            "stats_cuda_gpu_kern_sum.csv"
+          ],
+          "cuda_api_sum": [
+            "stats_cuda_api_sum.csv"
+          ],
+          "cuda_gpu_mem_time_sum": [
+            "stats_cuda_gpu_mem_time_sum.csv"
+          ],
+          "cuda_gpu_mem_size_sum": [
+            "stats_cuda_gpu_mem_size_sum.csv"
+          ]
+        },
+        "operations": [
+          {
+            "name": "nsys-capture",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "profile",
+              "--trace=cuda,osrt",
+              "--sample=none",
+              "--cpuctxsw=none",
+              "--capture-range=cudaProfilerApi",
+              "--capture-range-end=stop",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/00-handwritten-equal/capture",
+              "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+              "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+              "--measurement",
+              "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+              "--mode",
+              "handwritten",
+              "--workload",
+              "equal",
+              "--requests",
+              "4",
+              "--active",
+              "4",
+              "--batch-cap",
+              "4",
+              "--phase",
+              "nsys",
+              "--out",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/00-handwritten-equal/nsys-worker"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 18.111491456627846,
+            "log": "nsys-capture.log",
+            "error": null
+          },
+          {
+            "name": "nsys-export",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "export",
+              "--type=sqlite",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/00-handwritten-equal/capture.sqlite",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/00-handwritten-equal/capture.nsys-rep"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.6685045342892408,
+            "log": "nsys-export.log",
+            "error": null
+          },
+          {
+            "name": "nsys-stats",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "stats",
+              "--report=cuda_gpu_kern_sum,cuda_api_sum,cuda_gpu_mem_time_sum,cuda_gpu_mem_size_sum",
+              "--format=csv",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/00-handwritten-equal/stats",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/00-handwritten-equal/capture.sqlite"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.31803714483976364,
+            "log": "nsys-stats.log",
+            "error": null
+          }
+        ],
+        "activity_available": true,
+        "report": "00-handwritten-equal/capture.nsys-rep",
+        "sqlite": "00-handwritten-equal/capture.sqlite"
+      }
+    },
+    {
+      "mode": "serial_graph",
+      "workload": "equal",
+      "requests": 4,
+      "stages": {
+        "host": {
+          "name": "host",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "serial_graph",
+            "--workload",
+            "equal",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "host",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/01-serial_graph-equal/host"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 12.043852344155312,
+          "log": "host.log",
+          "error": null
+        },
+        "native": {
+          "name": "native",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "serial_graph",
+            "--workload",
+            "equal",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "native",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/01-serial_graph-equal/native"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 10.741097692400217,
+          "log": "native.log",
+          "error": null
+        }
+      },
+      "nsight": {
+        "status": "complete",
+        "stats_passed": true,
+        "stats_csv": {
+          "cuda_gpu_kern_sum": [
+            "stats_cuda_gpu_kern_sum.csv"
+          ],
+          "cuda_api_sum": [
+            "stats_cuda_api_sum.csv"
+          ],
+          "cuda_gpu_mem_time_sum": [
+            "stats_cuda_gpu_mem_time_sum.csv"
+          ],
+          "cuda_gpu_mem_size_sum": [
+            "stats_cuda_gpu_mem_size_sum.csv"
+          ]
+        },
+        "operations": [
+          {
+            "name": "nsys-capture",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "profile",
+              "--trace=cuda,osrt",
+              "--sample=none",
+              "--cpuctxsw=none",
+              "--capture-range=cudaProfilerApi",
+              "--capture-range-end=stop",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/01-serial_graph-equal/capture",
+              "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+              "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+              "--measurement",
+              "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+              "--mode",
+              "serial_graph",
+              "--workload",
+              "equal",
+              "--requests",
+              "4",
+              "--active",
+              "4",
+              "--batch-cap",
+              "4",
+              "--phase",
+              "nsys",
+              "--out",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/01-serial_graph-equal/nsys-worker"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 17.609177762642503,
+            "log": "nsys-capture.log",
+            "error": null
+          },
+          {
+            "name": "nsys-export",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "export",
+              "--type=sqlite",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/01-serial_graph-equal/capture.sqlite",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/01-serial_graph-equal/capture.nsys-rep"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.6684192027896643,
+            "log": "nsys-export.log",
+            "error": null
+          },
+          {
+            "name": "nsys-stats",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "stats",
+              "--report=cuda_gpu_kern_sum,cuda_api_sum,cuda_gpu_mem_time_sum,cuda_gpu_mem_size_sum",
+              "--format=csv",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/01-serial_graph-equal/stats",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/01-serial_graph-equal/capture.sqlite"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.31770945340394974,
+            "log": "nsys-stats.log",
+            "error": null
+          }
+        ],
+        "activity_available": true,
+        "report": "01-serial_graph-equal/capture.nsys-rep",
+        "sqlite": "01-serial_graph-equal/capture.sqlite"
+      }
+    },
+    {
+      "mode": "fixed_cohort",
+      "workload": "equal",
+      "requests": 4,
+      "stages": {
+        "host": {
+          "name": "host",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "fixed_cohort",
+            "--workload",
+            "equal",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "host",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/02-fixed_cohort-equal/host"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 6.9828216433525085,
+          "log": "host.log",
+          "error": null
+        },
+        "native": {
+          "name": "native",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "fixed_cohort",
+            "--workload",
+            "equal",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "native",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/02-fixed_cohort-equal/native"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 6.631982624530792,
+          "log": "native.log",
+          "error": null
+        }
+      },
+      "nsight": {
+        "status": "complete",
+        "stats_passed": true,
+        "stats_csv": {
+          "cuda_gpu_kern_sum": [
+            "stats_cuda_gpu_kern_sum.csv"
+          ],
+          "cuda_api_sum": [
+            "stats_cuda_api_sum.csv"
+          ],
+          "cuda_gpu_mem_time_sum": [
+            "stats_cuda_gpu_mem_time_sum.csv"
+          ],
+          "cuda_gpu_mem_size_sum": [
+            "stats_cuda_gpu_mem_size_sum.csv"
+          ]
+        },
+        "operations": [
+          {
+            "name": "nsys-capture",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "profile",
+              "--trace=cuda,osrt",
+              "--sample=none",
+              "--cpuctxsw=none",
+              "--capture-range=cudaProfilerApi",
+              "--capture-range-end=stop",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/02-fixed_cohort-equal/capture",
+              "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+              "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+              "--measurement",
+              "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+              "--mode",
+              "fixed_cohort",
+              "--workload",
+              "equal",
+              "--requests",
+              "4",
+              "--active",
+              "4",
+              "--batch-cap",
+              "4",
+              "--phase",
+              "nsys",
+              "--out",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/02-fixed_cohort-equal/nsys-worker"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 12.099038794636726,
+            "log": "nsys-capture.log",
+            "error": null
+          },
+          {
+            "name": "nsys-export",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "export",
+              "--type=sqlite",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/02-fixed_cohort-equal/capture.sqlite",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/02-fixed_cohort-equal/capture.nsys-rep"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.31790520809590816,
+            "log": "nsys-export.log",
+            "error": null
+          },
+          {
+            "name": "nsys-stats",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "stats",
+              "--report=cuda_gpu_kern_sum,cuda_api_sum,cuda_gpu_mem_time_sum,cuda_gpu_mem_size_sum",
+              "--format=csv",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/02-fixed_cohort-equal/stats",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/02-fixed_cohort-equal/capture.sqlite"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.16714430786669254,
+            "log": "nsys-stats.log",
+            "error": null
+          }
+        ],
+        "activity_available": true,
+        "report": "02-fixed_cohort-equal/capture.nsys-rep",
+        "sqlite": "02-fixed_cohort-equal/capture.sqlite"
+      }
+    },
+    {
+      "mode": "continuous",
+      "workload": "equal",
+      "requests": 4,
+      "stages": {
+        "host": {
+          "name": "host",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "continuous",
+            "--workload",
+            "equal",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "host",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/03-continuous-equal/host"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 6.931986818090081,
+          "log": "host.log",
+          "error": null
+        },
+        "native": {
+          "name": "native",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "continuous",
+            "--workload",
+            "equal",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "native",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/03-continuous-equal/native"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 6.582161456346512,
+          "log": "native.log",
+          "error": null
+        }
+      },
+      "nsight": {
+        "status": "complete",
+        "stats_passed": true,
+        "stats_csv": {
+          "cuda_gpu_kern_sum": [
+            "stats_cuda_gpu_kern_sum.csv"
+          ],
+          "cuda_api_sum": [
+            "stats_cuda_api_sum.csv"
+          ],
+          "cuda_gpu_mem_time_sum": [
+            "stats_cuda_gpu_mem_time_sum.csv"
+          ],
+          "cuda_gpu_mem_size_sum": [
+            "stats_cuda_gpu_mem_size_sum.csv"
+          ]
+        },
+        "operations": [
+          {
+            "name": "nsys-capture",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "profile",
+              "--trace=cuda,osrt",
+              "--sample=none",
+              "--cpuctxsw=none",
+              "--capture-range=cudaProfilerApi",
+              "--capture-range-end=stop",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/03-continuous-equal/capture",
+              "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+              "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+              "--measurement",
+              "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+              "--mode",
+              "continuous",
+              "--workload",
+              "equal",
+              "--requests",
+              "4",
+              "--active",
+              "4",
+              "--batch-cap",
+              "4",
+              "--phase",
+              "nsys",
+              "--out",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/03-continuous-equal/nsys-worker"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 12.048436231911182,
+            "log": "nsys-capture.log",
+            "error": null
+          },
+          {
+            "name": "nsys-export",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "export",
+              "--type=sqlite",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/03-continuous-equal/capture.sqlite",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/03-continuous-equal/capture.nsys-rep"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.36790125258266926,
+            "log": "nsys-export.log",
+            "error": null
+          },
+          {
+            "name": "nsys-stats",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "stats",
+              "--report=cuda_gpu_kern_sum,cuda_api_sum,cuda_gpu_mem_time_sum,cuda_gpu_mem_size_sum",
+              "--format=csv",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/03-continuous-equal/stats",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/03-continuous-equal/capture.sqlite"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.167371217161417,
+            "log": "nsys-stats.log",
+            "error": null
+          }
+        ],
+        "activity_available": true,
+        "report": "03-continuous-equal/capture.nsys-rep",
+        "sqlite": "03-continuous-equal/capture.sqlite"
+      }
+    },
+    {
+      "mode": "continuous",
+      "workload": "mixed_budgets",
+      "requests": 8,
+      "stages": {
+        "host": {
+          "name": "host",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "continuous",
+            "--workload",
+            "mixed_budgets",
+            "--requests",
+            "8",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "host",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/04-continuous-mixed_budgets/host"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 11.442598719149828,
+          "log": "host.log",
+          "error": null
+        },
+        "native": {
+          "name": "native",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "continuous",
+            "--workload",
+            "mixed_budgets",
+            "--requests",
+            "8",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "native",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/04-continuous-mixed_budgets/native"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 10.741233481094241,
+          "log": "native.log",
+          "error": null
+        }
+      },
+      "nsight": {
+        "status": "complete",
+        "stats_passed": true,
+        "stats_csv": {
+          "cuda_gpu_kern_sum": [
+            "stats_cuda_gpu_kern_sum.csv"
+          ],
+          "cuda_api_sum": [
+            "stats_cuda_api_sum.csv"
+          ],
+          "cuda_gpu_mem_time_sum": [
+            "stats_cuda_gpu_mem_time_sum.csv"
+          ],
+          "cuda_gpu_mem_size_sum": [
+            "stats_cuda_gpu_mem_size_sum.csv"
+          ]
+        },
+        "operations": [
+          {
+            "name": "nsys-capture",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "profile",
+              "--trace=cuda,osrt",
+              "--sample=none",
+              "--cpuctxsw=none",
+              "--capture-range=cudaProfilerApi",
+              "--capture-range-end=stop",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/04-continuous-mixed_budgets/capture",
+              "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+              "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+              "--measurement",
+              "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+              "--mode",
+              "continuous",
+              "--workload",
+              "mixed_budgets",
+              "--requests",
+              "8",
+              "--active",
+              "4",
+              "--batch-cap",
+              "4",
+              "--phase",
+              "nsys",
+              "--out",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/04-continuous-mixed_budgets/nsys-worker"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 16.85895653255284,
+            "log": "nsys-capture.log",
+            "error": null
+          },
+          {
+            "name": "nsys-export",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "export",
+              "--type=sqlite",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/04-continuous-mixed_budgets/capture.sqlite",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/04-continuous-mixed_budgets/capture.nsys-rep"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.5181791130453348,
+            "log": "nsys-export.log",
+            "error": null
+          },
+          {
+            "name": "nsys-stats",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "stats",
+              "--report=cuda_gpu_kern_sum,cuda_api_sum,cuda_gpu_mem_time_sum,cuda_gpu_mem_size_sum",
+              "--format=csv",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/04-continuous-mixed_budgets/stats",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/04-continuous-mixed_budgets/capture.sqlite"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.21784134022891521,
+            "log": "nsys-stats.log",
+            "error": null
+          }
+        ],
+        "activity_available": true,
+        "report": "04-continuous-mixed_budgets/capture.nsys-rep",
+        "sqlite": "04-continuous-mixed_budgets/capture.sqlite"
+      }
+    },
+    {
+      "mode": "continuous",
+      "workload": "staggered",
+      "requests": 4,
+      "stages": {
+        "host": {
+          "name": "host",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "continuous",
+            "--workload",
+            "staggered",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "host",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/05-continuous-staggered/host"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 8.986906047910452,
+          "log": "host.log",
+          "error": null
+        },
+        "native": {
+          "name": "native",
+          "command": [
+            "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+            "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+            "--measurement",
+            "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+            "--mode",
+            "continuous",
+            "--workload",
+            "staggered",
+            "--requests",
+            "4",
+            "--active",
+            "4",
+            "--batch-cap",
+            "4",
+            "--phase",
+            "native",
+            "--out",
+            "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/05-continuous-staggered/native"
+          ],
+          "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+          "returncode": 0,
+          "passed": true,
+          "diagnostic_seconds": 8.486398251727223,
+          "log": "native.log",
+          "error": null
+        }
+      },
+      "nsight": {
+        "status": "complete",
+        "stats_passed": true,
+        "stats_csv": {
+          "cuda_gpu_kern_sum": [
+            "stats_cuda_gpu_kern_sum.csv"
+          ],
+          "cuda_api_sum": [
+            "stats_cuda_api_sum.csv"
+          ],
+          "cuda_gpu_mem_time_sum": [
+            "stats_cuda_gpu_mem_time_sum.csv"
+          ],
+          "cuda_gpu_mem_size_sum": [
+            "stats_cuda_gpu_mem_size_sum.csv"
+          ]
+        },
+        "operations": [
+          {
+            "name": "nsys-capture",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "profile",
+              "--trace=cuda,osrt",
+              "--sample=none",
+              "--cpuctxsw=none",
+              "--capture-range=cudaProfilerApi",
+              "--capture-range-end=stop",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/05-continuous-staggered/capture",
+              "/tmp/needle-benchmark-j9n1iudh/needle-env/bin/python",
+              "/tmp/needle-benchmark-j9n1iudh/needle/needle_implementation/tools/diamond_gpu_profile.py",
+              "--measurement",
+              "/tmp/needle-benchmark-j9n1iudh/results/measurement/report.json",
+              "--mode",
+              "continuous",
+              "--workload",
+              "staggered",
+              "--requests",
+              "4",
+              "--active",
+              "4",
+              "--batch-cap",
+              "4",
+              "--phase",
+              "nsys",
+              "--out",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/05-continuous-staggered/nsys-worker"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 14.603760059922934,
+            "log": "nsys-capture.log",
+            "error": null
+          },
+          {
+            "name": "nsys-export",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "export",
+              "--type=sqlite",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/05-continuous-staggered/capture.sqlite",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/05-continuous-staggered/capture.nsys-rep"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.4681609831750393,
+            "log": "nsys-export.log",
+            "error": null
+          },
+          {
+            "name": "nsys-stats",
+            "command": [
+              "/usr/local/cuda/bin/nsys",
+              "stats",
+              "--report=cuda_gpu_kern_sum,cuda_api_sum,cuda_gpu_mem_time_sum,cuda_gpu_mem_size_sum",
+              "--format=csv",
+              "--output=/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/05-continuous-staggered/stats",
+              "/tmp/needle-benchmark-j9n1iudh/results/profiling/attempt-000/05-continuous-staggered/capture.sqlite"
+            ],
+            "cwd": "/tmp/needle-benchmark-j9n1iudh/needle",
+            "returncode": 0,
+            "passed": true,
+            "diagnostic_seconds": 0.21779954433441162,
+            "log": "nsys-stats.log",
+            "error": null
+          }
+        ],
+        "activity_available": true,
+        "report": "05-continuous-staggered/capture.nsys-rep",
+        "sqlite": "05-continuous-staggered/capture.sqlite"
+      }
+    }
+  ],
+  "files_sha256": {
+    "00-handwritten-equal/activity_span.json": "a98ba6231a46053e1c0a7410bd8da97d047ea6f85007e9c9ca683f094d3c6f46",
+    "00-handwritten-equal/capture.nsys-rep": "420097b2ef395b465eddb5f985844071b3ef263c8ad529c2dccc1127a7beff10",
+    "00-handwritten-equal/capture.sqlite": "1c5673590f2650a1fc25a37c937feb4d94ada4c308325dc47f1160719ad37d48",
+    "00-handwritten-equal/host/host.csv": "5257b2550d5ab00990f20a91efa8e0b490e992c59e3e41a6c5d7dac555527353",
+    "00-handwritten-equal/host/host.cumulative.txt": "eb83acac7835974286c1a6053a6f409e5472456d2e9942e0bbeb23c7b8fe547c",
+    "00-handwritten-equal/host/host.pstats": "f2c59f22d25d11399e6f4f8cde9c6e2d92fddff234e4509a1972cfb2142c31e2",
+    "00-handwritten-equal/host/report.json": "c79c95eea415f4a85e4b99ebdaa1d693da3e7d984de27475963f7b04f0653d51",
+    "00-handwritten-equal/host/scheduler-trace.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "00-handwritten-equal/host.log": "04b6a45e8e1dcf865097d9e13df016ae5850396c3148c162ae671e7ff2f39ee2",
+    "00-handwritten-equal/native/native_calls.csv": "78ebb5104a9ae5dc60fcebad49cef60eeb89b0167d2fb5abef7e9e67f75f4cc6",
+    "00-handwritten-equal/native/report.json": "1946e6f5213d7231eb953bd69fe54fd56d4efc44c9af532f232968adb45ea372",
+    "00-handwritten-equal/native/scheduler-trace.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "00-handwritten-equal/native.log": "b52f28e7b3b4758f26824339c203e652447c517dd96685b0282c4381099ea378",
+    "00-handwritten-equal/nsys-capture.log": "4e0608224c99a77b8bd335ccd98d9693e59aa653919355546e3c1d394c5174a6",
+    "00-handwritten-equal/nsys-export.log": "f72e2a14eb66c85e360e17b0975e9713436151289243a17e074fe137d294e397",
+    "00-handwritten-equal/nsys-stats.log": "fe8b0650a11c9383e42ebecf41f9970d06c6db1f8cbc39cb9ff216da5b66a439",
+    "00-handwritten-equal/nsys-worker/report.json": "b51257150bbfcc30e13c3740416eaf62d73d3b1850cbd42ba125498848897379",
+    "00-handwritten-equal/nsys-worker/scheduler-trace.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "00-handwritten-equal/stats_cuda_api_sum.csv": "88170b20b9d4e14480a65aef4f2d1c3c08f09812166b4e4b197d8762a7c4e124",
+    "00-handwritten-equal/stats_cuda_gpu_kern_sum.csv": "d62da28efb564e82c098387dabb7c9fa7501978ce4d6cc7d77ba6a1d57924979",
+    "00-handwritten-equal/stats_cuda_gpu_mem_size_sum.csv": "1121acb79d2bfe7d615df937fc3c12a6719a9aa1e2014d914f22d81a52c2f103",
+    "00-handwritten-equal/stats_cuda_gpu_mem_time_sum.csv": "e30984e23c0f57899c556b2fdcfb2d146db9dede7aae43764b1b310880b758f9",
+    "01-serial_graph-equal/activity_span.json": "89e2f9d6d7ab97149057d5229c62ddaa441539b56560d2348e13ac4bb9129e55",
+    "01-serial_graph-equal/capture.nsys-rep": "cf7c51bd26956dd397c5985295cd9332fcfefbc86a43d1e8c80e83e27e651b21",
+    "01-serial_graph-equal/capture.sqlite": "da7193c8d7587113232890b1e118d722f4b7270c92329b12d1087579f57f3d2e",
+    "01-serial_graph-equal/host/host.csv": "4d8ea6754a1bc771ea0e8084d9da034e79403d457940c31875efa77b0b4d40b8",
+    "01-serial_graph-equal/host/host.cumulative.txt": "8e11428e3fc5a32b02cdc694483ffb8e5ea42ae182f3319dba87a0de9f4859cf",
+    "01-serial_graph-equal/host/host.pstats": "c9bad59e36fc67dee8a26ac50180215ea089ee2a561129ca4a7cb52a766190e7",
+    "01-serial_graph-equal/host/report.json": "445da9cac8525247de7408dc7477ec2bcdb85deaabd004cd2b35013d9a173688",
+    "01-serial_graph-equal/host/scheduler-trace.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "01-serial_graph-equal/host.log": "6770584368ab08311f05e489a3e3158d083c5f5fca959a87f645ef888785c686",
+    "01-serial_graph-equal/native/native_calls.csv": "c87dbd6421e2132ba205e049d40757620c1c346d805f1dda2c985c97d9bc7f74",
+    "01-serial_graph-equal/native/report.json": "ee2f1f7c3f399171c017e4b1118c379855528b9800f1df365935ea1ba328818e",
+    "01-serial_graph-equal/native/scheduler-trace.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "01-serial_graph-equal/native.log": "61f65252228153e3dd1efb725892d35e957c6b99e91aa5cfc39d58154069e332",
+    "01-serial_graph-equal/nsys-capture.log": "e20077a6028c817f3b8e22bd855871da18ce8e71935a777a100c8b3ef567da22",
+    "01-serial_graph-equal/nsys-export.log": "ca6264acf7d68bec8609fef3dbf855f173024f756cecc398504276758088ddfa",
+    "01-serial_graph-equal/nsys-stats.log": "1e6bebbde630e05c7636519caa0b2986a5bbbac5f85f3bada2a0a96de86d07d6",
+    "01-serial_graph-equal/nsys-worker/report.json": "d5fe547c8c0fb217eb32952a8eefa242f0ae6a497081e9119f5f3d51fe1a2f45",
+    "01-serial_graph-equal/nsys-worker/scheduler-trace.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "01-serial_graph-equal/stats_cuda_api_sum.csv": "0d583e952ae2acd26c36cab21533be3a642e2deaa6da801a711cb54b5b5d8325",
+    "01-serial_graph-equal/stats_cuda_gpu_kern_sum.csv": "a7415b1ac4f0a0d92ef05e5419f98a448f0e1f54fa49c39005392cf47226482b",
+    "01-serial_graph-equal/stats_cuda_gpu_mem_size_sum.csv": "c92a21601c41415c25a43ec4c0cd5376600d32f3c3fa09e2da3c030a69fe4632",
+    "01-serial_graph-equal/stats_cuda_gpu_mem_time_sum.csv": "feb5185cfe8510ba7f2dbd4819c1dd80610c3ae6072dee524720f28acdb46b46",
+    "02-fixed_cohort-equal/activity_span.json": "2452a5ee06425b886b02535aca8f34bfa3070f03b6233c953d4a5af3533021a6",
+    "02-fixed_cohort-equal/capture.nsys-rep": "a1dc6c46150db218b8ee9586aea2ed4ef0d36bad7f4d3b09e1da33ab43ba877e",
+    "02-fixed_cohort-equal/capture.sqlite": "506bd671790eecced21644269b254ed5fd9794311e984519f07a80105ff4a19c",
+    "02-fixed_cohort-equal/host/host.csv": "ee843fdbabbf8b7e629dab6ae50f22ce2905a984a0d3577a75158c5f8cc315ce",
+    "02-fixed_cohort-equal/host/host.cumulative.txt": "18fde8a9cb4fe69ff5dfdb47fe2ab4eecf5f68173f33a83f0e163798f6408e39",
+    "02-fixed_cohort-equal/host/host.pstats": "8d031dcea3ad840040712fa74de9c6177889d11d4dc7669d2a5168fcfa3eeeb2",
+    "02-fixed_cohort-equal/host/report.json": "0f9738c6e4d53e07d263fb9d5f1cf4d05649e54e207f71bc99dda4e5922b406c",
+    "02-fixed_cohort-equal/host/scheduler-trace.json": "ae180380f71702202204305c6b9b41729b6a767aaff7f1df452440a9209a0ba0",
+    "02-fixed_cohort-equal/host.log": "a36102f454e3c8bc21055a0df1e0c8f549e314a78973dab8e629260e22d0d9d7",
+    "02-fixed_cohort-equal/native/native_calls.csv": "f25a43c5602eba23e450b41aa8b69993af4c225821a3e4a52e6ca0127bbce052",
+    "02-fixed_cohort-equal/native/report.json": "459e567242cd83a97433db1d30d9842548ae901c5b530f325e0a327e34044919",
+    "02-fixed_cohort-equal/native/scheduler-trace.json": "c2003951712e289f7e929e0feff2c51361a8922cafcd673f88a38ef90889612b",
+    "02-fixed_cohort-equal/native.log": "71196b03993fba7842623872d4d540d0e9d26f0d07e5a6dbe1ed31ea57e6a0df",
+    "02-fixed_cohort-equal/nsys-capture.log": "1d6087d42d0857825d0a77455e76752bee54599a4e842f018f7da8367db34894",
+    "02-fixed_cohort-equal/nsys-export.log": "f42fa0e7f88dcdf619fe9d1a3853b412f3f1fbb3f2894a9887f4000426bd1db3",
+    "02-fixed_cohort-equal/nsys-stats.log": "b6e84ed014ad1b263d956923ad462281147e7d43ded4ae16033f3836483142e8",
+    "02-fixed_cohort-equal/nsys-worker/report.json": "f6fe8cd72f9d8114c5b13e1598ddd3773684f7f000b1cb06446e62ced1770c5d",
+    "02-fixed_cohort-equal/nsys-worker/scheduler-trace.json": "57e62f5d215843ff3108ca6d5260927f4d1e93a4c2bcdbb32bee03ea0f6f0331",
+    "02-fixed_cohort-equal/stats_cuda_api_sum.csv": "64b4e451f22096f5ce841794e49500432fd1f9e42a13b6f04120cbddafc60445",
+    "02-fixed_cohort-equal/stats_cuda_gpu_kern_sum.csv": "60a57d5bfe642a05b56a631223f6e356c0d2e5204468cd3aa5049b7e26f8cf34",
+    "02-fixed_cohort-equal/stats_cuda_gpu_mem_size_sum.csv": "c92a21601c41415c25a43ec4c0cd5376600d32f3c3fa09e2da3c030a69fe4632",
+    "02-fixed_cohort-equal/stats_cuda_gpu_mem_time_sum.csv": "0ea234c6b85703926d4e3d47319693e866696310f757f145be0be18e18e2bced",
+    "03-continuous-equal/activity_span.json": "a86c06c8c613b4fd24fee92242b14d17261637ff30a4510d4d547fdd791611ca",
+    "03-continuous-equal/capture.nsys-rep": "15a1984b112637b74b262787e68731e4fce527c45dac438981dcb05097d26659",
+    "03-continuous-equal/capture.sqlite": "3a9e9d50215646c7176c0ea445063afca4ec5756434606fef9afc6ce19ec0b91",
+    "03-continuous-equal/host/host.csv": "6d5509171df9779dc31ad987ffe8a475db8e160b07c7529c136e67486bac2228",
+    "03-continuous-equal/host/host.cumulative.txt": "d9e14f60e23ad227b85d1a9fabe9cccb86694d2bfc89981d0cd2537b97232fe4",
+    "03-continuous-equal/host/host.pstats": "66088bfa73ef9ee4fd55f8877f468e7ad93ca6c84e116e295fcfbe4c4e48d164",
+    "03-continuous-equal/host/report.json": "503ea58cd030841ad894d925d371a3ba1cbda175ec65011edbe1c3caa4fbee7e",
+    "03-continuous-equal/host/scheduler-trace.json": "37e045f2f31b7f80459995483fae315ee66eaf2b1092335b05c98bd129193990",
+    "03-continuous-equal/host.log": "7c8b0063ab91cb50d0625ff59c46ddf3f3cb9e99f47eafe36b019f871e276ffd",
+    "03-continuous-equal/native/native_calls.csv": "15cd869293d7f0d6b7153ff5e902289c57eda8fcaafad3ff8d4faba46de19b6c",
+    "03-continuous-equal/native/report.json": "b877c395cfb4a8db55b19b834ed517e2ceb0421d2f62c406797388584b90086b",
+    "03-continuous-equal/native/scheduler-trace.json": "ac844b3577096fe1340b836fe30132dad46cba79a1044c30072fe3052a637ede",
+    "03-continuous-equal/native.log": "4f6d7aa5cab4ed9fbe9bb3cd823fbe172d0c8991ac6a75b5da3d2f3be0619cdb",
+    "03-continuous-equal/nsys-capture.log": "eb18b45202e293dfe644d6985673c8bf74f97e9805c2adbabe992d30091b2548",
+    "03-continuous-equal/nsys-export.log": "d33ba7ba1398dbd1c4d4ecca306eb3cdece6df7b399f9c4ae39af198160999eb",
+    "03-continuous-equal/nsys-stats.log": "ed9c5067fd8532be87947e8f3210103730b7c740a9fd17f3f3dea89c3f1e8013",
+    "03-continuous-equal/nsys-worker/report.json": "654e211c525d725872a783b99bd901310a1d50ab2bfa6751f3f772efa912d4d0",
+    "03-continuous-equal/nsys-worker/scheduler-trace.json": "883b8deb61ddb89f60f5e0e345f69f446006b5fa23fbc597be1b81016fd45638",
+    "03-continuous-equal/stats_cuda_api_sum.csv": "2567bfb533929c2204b236d4833490c670a79cad38c4b1d6b8585e6b1a535ad7",
+    "03-continuous-equal/stats_cuda_gpu_kern_sum.csv": "ed774b54647afecc91e03b61ed627833640cededbef294c295db19afe0a469a6",
+    "03-continuous-equal/stats_cuda_gpu_mem_size_sum.csv": "c92a21601c41415c25a43ec4c0cd5376600d32f3c3fa09e2da3c030a69fe4632",
+    "03-continuous-equal/stats_cuda_gpu_mem_time_sum.csv": "472c11a6da4ca53defaa44a430cc58310b319a60702cc77f40f3e6f54eb4f26f",
+    "04-continuous-mixed_budgets/activity_span.json": "ec44e77b686bc638991c80e6a341af802792e245955f8cbc82984d3c28360c3c",
+    "04-continuous-mixed_budgets/capture.nsys-rep": "08b47ca1e98edce2a3df45eb73d09a7dfd557c81e7ae61b699cbdb63100e9183",
+    "04-continuous-mixed_budgets/capture.sqlite": "db96ce5b84dbc18c37ee763fe274e13d24a07245773ed1d52c13c0380538ca5e",
+    "04-continuous-mixed_budgets/host/host.csv": "ec5624dac712a8285a0efe8e0f1305241cb8138fa90b0bb6c8d1af5e1d6f2446",
+    "04-continuous-mixed_budgets/host/host.cumulative.txt": "1443655416e63ddd3a8082dce7d827cfc93b0872f89df0051e5570cc846534a5",
+    "04-continuous-mixed_budgets/host/host.pstats": "702dc8fec46610ac69ba9f9e4b2314770a10b1d13bb02ddd200bfd5571792661",
+    "04-continuous-mixed_budgets/host/report.json": "54be5c2915b5ecd9297d07c4670a3f7eb3f51b4bfa8357d413139321363e10c0",
+    "04-continuous-mixed_budgets/host/scheduler-trace.json": "9f6d376085ee0bbcffbd16d4124866d832d293ab1e467840d73a31cd037f8296",
+    "04-continuous-mixed_budgets/host.log": "ef7f802bf768623bb344be0bead73f8dd8f13a7300a4c58bc0ab52c0162d0796",
+    "04-continuous-mixed_budgets/native/native_calls.csv": "5f0378a1328ac1cd997ffafc458417a02861432d906054e414ac8386b5b672f7",
+    "04-continuous-mixed_budgets/native/report.json": "f5119834d7d81a9f1da92aec047c6bc45f9768677cae20dbdffe120f566dbbbd",
+    "04-continuous-mixed_budgets/native/scheduler-trace.json": "7829291fdd09187d8688db2b685061d50b6f90ea80f248b4de79c84fc2a5d57b",
+    "04-continuous-mixed_budgets/native.log": "01e8ce56deb0ce805cc55af19ac1db533189dcbbd31c517f31d31582be1f8eda",
+    "04-continuous-mixed_budgets/nsys-capture.log": "f3d154378e912ff3fa56ac0751bfa973f73b7499aaee32c260eeee1533c6b1aa",
+    "04-continuous-mixed_budgets/nsys-export.log": "dc73020c2746c09a9ee1e3942142aa0d28516a45c1f7e8ae2ceaa48c862a578a",
+    "04-continuous-mixed_budgets/nsys-stats.log": "f4111bd9e68305dd8fa49c2d55a74f4fac2158ca4b06a15ab7f116711111900f",
+    "04-continuous-mixed_budgets/nsys-worker/report.json": "bc5d14fe9904a547942872475b105634a1b7011dfa2b18506299a5f58a563ebf",
+    "04-continuous-mixed_budgets/nsys-worker/scheduler-trace.json": "96341e08d6ad43129eda9ff8a423bb5da7759da8a24430838aea599da81a002c",
+    "04-continuous-mixed_budgets/stats_cuda_api_sum.csv": "9df29ddc0548421fc9c198dbca60aafbf824d47bfcdd08d4e82b1e92172fce0a",
+    "04-continuous-mixed_budgets/stats_cuda_gpu_kern_sum.csv": "293113d7a478f74852fa1a540c4a6b8734542f21dc33fb493ce2cc336d0ea12a",
+    "04-continuous-mixed_budgets/stats_cuda_gpu_mem_size_sum.csv": "8e5e43fa931474284b24f1eba5e9aa6a6be5073ff7824ea104d9a1f74b915391",
+    "04-continuous-mixed_budgets/stats_cuda_gpu_mem_time_sum.csv": "5bfb84234758da4d06085597874b68ded8474a3a3d852e6818f858afacf68c98",
+    "05-continuous-staggered/activity_span.json": "6e0c5da75dd8b9daf33cf19103bef04e5f89ae74dfff4d67824d34152a8ff3f0",
+    "05-continuous-staggered/capture.nsys-rep": "0ced73f8805f59ce5a4fbd2be8e71c7367247a8cb39ddc816688d599e6a8064b",
+    "05-continuous-staggered/capture.sqlite": "48dc1607d621d349df3eb8e30f98b4e96d449132ff5474f44dda4a8bb7c025e1",
+    "05-continuous-staggered/host/host.csv": "d55e4ea930bd90d46b1a8d587e6af468bd575c29f4ece4e3843c6845dc855524",
+    "05-continuous-staggered/host/host.cumulative.txt": "d274dae634f9a972c41b0461e55ffba194274e9bc9208873740b832dc9085ce6",
+    "05-continuous-staggered/host/host.pstats": "7b1e1941460c5f33b42639b9dfb4e44c7bde6dfec14c687c9bfe93c000a31c21",
+    "05-continuous-staggered/host/report.json": "e6869d4da138e7f89be5d09584f3cdb8c96173f9dcdc76f1bab0be6434a2b939",
+    "05-continuous-staggered/host/scheduler-trace.json": "ed4746164f82150b3e3f6f3e1bfe35a3b986f3780d979b2083c17444d0827f6f",
+    "05-continuous-staggered/host.log": "7c8b0063ab91cb50d0625ff59c46ddf3f3cb9e99f47eafe36b019f871e276ffd",
+    "05-continuous-staggered/native/native_calls.csv": "a86d6a65a945652c5dd0e3ec8e4ec4bbe3c3d2649e889c39f0bd800cbed9b458",
+    "05-continuous-staggered/native/report.json": "272ae1f8d7ed07a107c903a4efad08be3c006dfcdf25838318e3c764dcd164dc",
+    "05-continuous-staggered/native/scheduler-trace.json": "8cf99dfc4c80b7e97061ae5cb93be8d1c56d2c0b00f733e5ba9f0235bc0b6f29",
+    "05-continuous-staggered/native.log": "4f6d7aa5cab4ed9fbe9bb3cd823fbe172d0c8991ac6a75b5da3d2f3be0619cdb",
+    "05-continuous-staggered/nsys-capture.log": "0e2199a6f2dc95c95c1ec66293b4065a511898634cd81352753a537108fcd27a",
+    "05-continuous-staggered/nsys-export.log": "5190e223446a87445f18fc0b6d7eb1a54566f4c30d20f54c71eb3a7ff5637ef2",
+    "05-continuous-staggered/nsys-stats.log": "bee3367cb2232bddbb6f48fb14dc38d9b0288a2f997c55cc2416da465060ed23",
+    "05-continuous-staggered/nsys-worker/report.json": "6a13753ca0795cc09f07812fdd6f5d3e6d863833db0ec96034b0cba9fe402425",
+    "05-continuous-staggered/nsys-worker/scheduler-trace.json": "e31c735ee08c23bc6a9f1436ee1e2bb7d0783a9d03a391ef1f621aaa0c2a0ffd",
+    "05-continuous-staggered/stats_cuda_api_sum.csv": "db50fc41ed6d5dddc3b7ce8b1398a96d38b815157c82f3d40a1b2a3ac8a1ecce",
+    "05-continuous-staggered/stats_cuda_gpu_kern_sum.csv": "c5f1a1eec156d0bf0edd264668a38b934ab99e77abd0b5cc6b11d4c3ac43260d",
+    "05-continuous-staggered/stats_cuda_gpu_mem_size_sum.csv": "c92a21601c41415c25a43ec4c0cd5376600d32f3c3fa09e2da3c030a69fe4632",
+    "05-continuous-staggered/stats_cuda_gpu_mem_time_sum.csv": "5fbbe1ebcd6a71abb864dc8fc5a3fe0924b0d0a85ba7bf0f5649962cb0e58623",
+    "figures/00-handwritten-equal.png": "27d46c98435a04f00cb01c5c0f083d78e1b31f0117468948e9d677b5beee754b",
+    "figures/00-handwritten-equal.svg": "0a4d256a46e3229bc7349f3e09c6e87c97eb64af1d3595d012698ae7d775c2e3",
+    "figures/01-serial_graph-equal.png": "782b529626b318901bae3173e3b55c6bd58fdc29dc14434fde7e536ace22b22f",
+    "figures/01-serial_graph-equal.svg": "ebab294270187aabc69738c18672c87966862cefb458f1baad76f7812be9e609",
+    "figures/02-fixed_cohort-equal.png": "47e0fe063950e623790c668bba00f8891a354823830ecebac0f45586f96e5218",
+    "figures/02-fixed_cohort-equal.svg": "579f2098f7efc2c2bf9f0e874e91878dfd58e62a858067cf2ffd7f1fae5695d4",
+    "figures/03-continuous-equal.png": "a7c7713aefa8db1e5e7a005d6ace1224669c599f9dcb17ddb9423f6a5fbde418",
+    "figures/03-continuous-equal.svg": "0a2eea6150bfec79383dab04a1a629224e59e4e02eb1b427cacf8d5a2259fbde",
+    "figures/04-continuous-mixed_budgets.png": "3128847d256f8129e4e645c9b289458636a7440aefc6d12082faae67f2f98448",
+    "figures/04-continuous-mixed_budgets.svg": "60849a11c0e5ec7bf8f7bb0b7393adc3cdce0e2cefa3d6c4acf5e9772e68d735",
+    "figures/05-continuous-staggered.png": "663daad7aefe4c7b49e756839c49dc81a7bf9a8f9c97dbadbb437f1c50a6bd91",
+    "figures/05-continuous-staggered.svg": "cc10fb0512681d37778e11e0d667adeb244dccc5123cccb12c70477a0dda8a99",
+    "figures/activity-span.png": "dadccb0e5d3fba552f6cccb4f7f01e842c470b542fed706b5214e833e5b6619c",
+    "figures/activity-span.svg": "497a5b7f3581c2f815723c09da07d97cc84cc06dfd86870aaeb1ae526c39fb00",
+    "nsys-version.log": "682af1b28f45fe3b4f1e3e657e09590ab1d062cf4c5fbe32f9c09102e08878b6",
+    "profile-figures.log": "1b8cffaf8f4bd28620a2a1d491994ffcf4a8c6aec28cd686f68109d26dc094b9",
+    "profile_coverage.csv": "940e4349911d4c71a7a93969fde48bf1fb7a5df4d62f1dacda97efe3f5080710",
+    "progress.json": "674b7b4f8afcab2064f11cd38f0e24485d4aab33af22e28e36b2382384e09d26"
+  },
+  "limitations": [
+    "all profiler timings are perturbed diagnostics and remain separate from benchmark CSV/plots",
+    "kernel/API duration percentages have different denominators; do not add them or call them wall-time utilization",
+    "uncovered gaps inside captured activity span do not prove whole-GPU hardware idleness or an exclusively CPU-bound workload",
+    "Nsight availability, version-specific reports and host profiling permissions are not guaranteed; unavailable/partial stages are explicit"
+  ]
+}

@@ -1,0 +1,638 @@
+[
+  {
+    "job": "case-000-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-000-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-000-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-000-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-000-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-000-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-000-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-000-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-000-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-000-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-000-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-000-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-000-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-000-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-000-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-001-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-001-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-001-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-001-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-001-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-001-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-001-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-001-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-001-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-001-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-001-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-001-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-001-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-001-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-001-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-002-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-002-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-002-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-002-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-002-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-002-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-002-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-002-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-002-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-002-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-002-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-002-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-002-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-002-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-002-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-003-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-003-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-003-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-003-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-003-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-003-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-003-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-003-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-003-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-003-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-003-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-003-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-003-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-003-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-003-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-004-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-004-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-004-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-004-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-004-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-004-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-004-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-004-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-004-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-004-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-004-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-004-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-004-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-004-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-004-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-005-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-005-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-005-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-005-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-005-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-005-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-005-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-005-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-005-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-005-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-005-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-005-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-005-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-005-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-005-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-006-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-006-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-006-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-006-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-006-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-006-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-006-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-006-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-006-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-006-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-006-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-006-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-006-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-006-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-006-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-007-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-007-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-007-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-007-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-007-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-007-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-007-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-007-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-007-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-007-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-007-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-007-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-007-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-007-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-007-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-008-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-008-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-008-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-008-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-008-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-008-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-008-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-008-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-008-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-008-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-008-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-008-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-008-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-008-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-008-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-009-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-009-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-009-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-009-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-009-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-009-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-009-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-009-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-009-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-009-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-009-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-009-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-009-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-009-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-009-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-010-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-010-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-010-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-010-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-010-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-010-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-010-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-010-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-010-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-010-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-010-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-010-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-010-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-010-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-010-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-011-inputs",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-011-inputs/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-011-original",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-011-original/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-011-needle",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-011-needle/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-011-input-identity",
+    "passed": true
+  },
+  {
+    "job": "case-011-memory-handwritten",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-011-memory-handwritten/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-011-memory-serial_graph",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-011-memory-serial_graph/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-011-memory-fixed_cohort",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-011-memory-fixed_cohort/attempt-000",
+    "reused": false,
+    "returncode": 0
+  },
+  {
+    "job": "case-011-memory-continuous",
+    "passed": true,
+    "path": "/tmp/needle-benchmark-j9n1iudh/results/benchmark_matrix_report/case-011-memory-continuous/attempt-000",
+    "reused": false,
+    "returncode": 0
+  }
+]
