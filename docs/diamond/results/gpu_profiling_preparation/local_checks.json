@@ -1,0 +1,31 @@
+{
+  "status": "prepared and CPU-tested; GPU capture/compile not performed",
+  "parent_commit": "09a78a6c82e07bbc09a40d32298105970ce9b5ee",
+  "cpu_tests": {
+    "ndarray": "429 passed, 25 skipped",
+    "numpy": "356 passed, 21 skipped"
+  },
+  "cpu_profile_replays": 12,
+  "negative_controls_rejected": [
+    "captured host readback",
+    "perturbed output with matching work counts"
+  ],
+  "cpu_synthetic_plot_export_passed": true,
+  "notebook_schema_valid": true,
+  "notebook_code_cells_compile": true,
+  "notebook_cells": 19,
+  "new_python_ruff_check": "passed",
+  "cuda_compile_performed": false,
+  "gpu_experiment_performed": false,
+  "nsight_capture_performed": false,
+  "speedup_demonstrated": false,
+  "source_files_sha256": {
+    "needle_implementation/src/ndarray_backend_cuda.cu": "5c4824b4ac7eca92781abe7472a4c65553a5f810d222d4c0a8cf4aad29b78a5e",
+    "needle_implementation/tests/harness/test_nsight_summary.py": "3e7a4d7ddf996807d1156021508fed9af9de4147ae128ad07f068a4f4c101eec",
+    "needle_implementation/tools/diamond_gpu_profile.py": "bc6288b2a129db9f662107a9e602d1dc0f9ebf1363167bb45524ca48f252868a",
+    "needle_implementation/tools/diamond_profile.py": "0ebb112068ffa0ddcddd800c9dc35f29c5b2c9b98594a18e95e3234bbb84214d",
+    "needle_implementation/tools/run_diamond_gpu_profiles.py": "feb926a803dce665e1e4eb08898f64eeb7386c68e5c2afec963c7885e8bf2546",
+    "needle_implementation/tools/plot_gpu_profiles.py": "cc7abf78b7bddf3d3c54fe5ab7526334912ad564b4d0ae2a070361eb31eb6764",
+    "needle_implementation/tools/nsight_summary.py": "fe45656ff98d6efe207a5dc9b0ae6e959bd003a45e01ed49f8ded87c4379aa6d"
+  }
+}

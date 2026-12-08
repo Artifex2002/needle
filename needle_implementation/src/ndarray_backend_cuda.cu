@@ -1,4 +1,5 @@
 #include <cuda_runtime.h>
+#include <cuda_profiler_api.h>
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
@@ -530,6 +531,8 @@ PYBIND11_MODULE(ndarray_backend_cuda, m) {
     CheckCuda(cudaDeviceSynchronize());
   },
         py::call_guard<py::gil_scoped_release>());
+  m.def("profiler_start", [] { CheckCuda(cudaProfilerStart()); });
+  m.def("profiler_stop", [] { CheckCuda(cudaProfilerStop()); });
   m.def("allocation_stats", [] {
     auto d = AllocationStatsDict(CudaStats(CurrentDevice())->snapshot());
     d["device_id"] = CurrentDevice();

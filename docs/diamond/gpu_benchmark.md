@@ -106,3 +106,11 @@ The final conclusion must compare throughput against first-frame/completion
 latency and native payload cost, report failures and all tested load points, and
 separate a runtime/batching gain from a framework/kernel difference. No speedup
 is established until this GPU evidence exists and is reviewed.
+
+## Separate profiling experiments
+
+The notebook also includes [diagnostic profiling replays](gpu_profiling.md),
+with Python profiles, native binding counts/shapes and optional Nsight Systems
+kernel/API/transfer timelines. Instrumented data is stored separately from the
+comparison matrix. Missing Nsight coverage is explicit and does not manufacture
+a kernel-level conclusion.

@@ -111,3 +111,12 @@ candidate remains discarded. See [remaining work](remaining_work.md).
 ## Comparative GPU notebook
 
 The [comparative observation-serving notebook](gpu_benchmark.md) now wires evidence-gated native workload fences, deferred GPU-ready first-frame/completion events, separate native-memory passes, four modes/ablations and an isolated original-framework CUDA serial baseline. CPU orchestration/regression checks pass; GPU matrix execution and performance conclusions remain pending. No reward/end or actor–critic port is required for this milestone.
+
+## Diagnostic profiling notebook extension
+
+Separate host-call, native-binding/shape and optional Nsight Systems CUDA
+experiments now accompany the comparative notebook. Exact outputs and completed
+work are checked on the same warmed observation workloads. Profiled timings do
+not enter the benchmark scorecard. See [coverage and interpretation](gpu_profiling.md).
+CPU controls are preparation evidence only; GPU captures and their analysis remain
+pending the user-run notebook. Nsight CLI availability is explicitly checked.

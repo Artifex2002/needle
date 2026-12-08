@@ -1,0 +1,89 @@
+Using needle backend
+{
+  "passed": true,
+  "phase": "host",
+  "mode": "handwritten",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{
+  "passed": true,
+  "phase": "native",
+  "mode": "handwritten",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{
+  "passed": true,
+  "phase": "host",
+  "mode": "serial_graph",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{
+  "passed": true,
+  "phase": "native",
+  "mode": "serial_graph",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{
+  "passed": true,
+  "phase": "host",
+  "mode": "fixed_cohort",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{
+  "passed": true,
+  "phase": "native",
+  "mode": "fixed_cohort",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{
+  "passed": true,
+  "phase": "host",
+  "mode": "continuous",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{
+  "passed": true,
+  "phase": "native",
+  "mode": "continuous",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{
+  "passed": true,
+  "phase": "host",
+  "mode": "continuous",
+  "frames": 16,
+  "denoiser_rows": 36
+}
+{
+  "passed": true,
+  "phase": "native",
+  "mode": "continuous",
+  "frames": 16,
+  "denoiser_rows": 36
+}
+{
+  "passed": true,
+  "phase": "host",
+  "mode": "continuous",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{
+  "passed": true,
+  "phase": "native",
+  "mode": "continuous",
+  "frames": 8,
+  "denoiser_rows": 24
+}
+{"cpu_only_profile_replays": 12, "out": "/var/folders/r_/c1320v_s56nfy0zlddy3q7w40000gn/T/needle-profile-cpu-control-czzawddu", "cuda_experiment_performed": false}
+Expected failure verified: host-readback
+Expected failure verified: changed-output
+{"cpu_only_profile_replays": 12, "negative_controls_rejected": 2, "out": "/var/folders/r_/c1320v_s56nfy0zlddy3q7w40000gn/T/needle-profile-cpu-control-czzawddu", "cuda_experiment_performed": false}
